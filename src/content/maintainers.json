@@ -1,0 +1,4 @@
+{
+  "description": "GitHub handles whose issues and discussions may appear in the site's live activity feed even when their organization membership is private. GitHub's build token cannot see private memberships, so without this list maintainer posts are filtered out. Changes to this file go through review like any code change.",
+  "maintainers": ["JISSAL-GIGI"]
+}
