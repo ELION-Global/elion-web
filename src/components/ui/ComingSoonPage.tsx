@@ -9,7 +9,7 @@ interface Props {
 export function ComingSoonPage({ title, description, phase }: Props) {
   return (
     <div className="min-h-screen flex items-center justify-center pt-20 py-24 md:py-32 bg-star-subtle">
-      <div className="container-elion max-w-2xl">
+      <div className="container-elion !max-w-2xl">
         <div className="card-surface p-7 sm:p-10 text-center">
         {phase && (
           <p className="text-2xs font-mono uppercase tracking-widest text-gold-400 mb-4">

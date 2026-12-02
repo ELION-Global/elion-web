@@ -1,0 +1,185 @@
+// Refreshes src/content/live-snapshot.json with recent, public ELION activity
+// from GitHub. Runs in the Pages workflow before each build (including the
+// scheduled rebuild), so the site keeps itself current without anyone editing it.
+//
+// Moderation by construction: only maintainer-gated content is published.
+//   - merged pull requests (a maintainer approved the merge)
+//   - open issues and discussions authored by organization members
+//   - starter tasks, which carry a label only maintainers can apply
+// Arbitrary third-party issue or discussion titles never reach the site.
+//
+// Resilience: any failure keeps the existing snapshot and exits 0, so a GitHub
+// outage or rate limit can never break a deployment.
+
+import { readFile, writeFile } from 'node:fs/promises'
+
+const ORG = 'ELION-Global'
+const REPOS = ['elion-web', 'skybridge', 'love']
+const SNAPSHOT_URL = new URL('../src/content/live-snapshot.json', import.meta.url)
+const TRUSTED_ASSOCIATIONS = new Set(['OWNER', 'MEMBER', 'COLLABORATOR'])
+const LOGIN_PATTERN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/
+const URL_PREFIX = `https://github.com/${ORG}/`
+const MAX_ACTIVITY = 8
+const MAX_TASKS = 6
+const MAX_TITLE_LENGTH = 140
+
+const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || ''
+const headers = {
+  Accept: 'application/vnd.github+json',
+  'User-Agent': 'elion-web-live-data',
+  'X-GitHub-Api-Version': '2022-11-28',
+  ...(token ? { Authorization: `Bearer ${token}` } : {}),
+}
+
+async function rest(path) {
+  const response = await fetch(`https://api.github.com${path}`, { headers })
+  if (!response.ok) {
+    throw new Error(`GET ${path} -> ${response.status}`)
+  }
+  return response.json()
+}
+
+async function graphql(query, variables) {
+  const response = await fetch('https://api.github.com/graphql', {
+    method: 'POST',
+    headers: { ...headers, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query, variables }),
+  })
+  const body = await response.json()
+  if (!response.ok || body.errors) {
+    throw new Error(`GraphQL -> ${response.status} ${JSON.stringify(body.errors ?? '')}`)
+  }
+  return body.data
+}
+
+function cleanTitle(title) {
+  const singleLine = String(title ?? '')
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+  return singleLine.length > MAX_TITLE_LENGTH
+    ? `${singleLine.slice(0, MAX_TITLE_LENGTH - 1).trimEnd()}…`
+    : singleLine
+}
+
+function isHuman(user) {
+  return Boolean(user) && user.type !== 'Bot' && LOGIN_PATTERN.test(user.login ?? '')
+}
+
+function isElionUrl(url) {
+  return typeof url === 'string' && url.startsWith(URL_PREFIX)
+}
+
+async function mergedPullRequests(repo) {
+  const pulls = await rest(`/repos/${ORG}/${repo}/pulls?state=closed&sort=updated&direction=desc&per_page=30`)
+  return pulls
+    .filter((pull) => pull.merged_at && isHuman(pull.user) && isElionUrl(pull.html_url))
+    .map((pull) => ({
+      kind: 'merged',
+      repo,
+      title: cleanTitle(pull.title),
+      url: pull.html_url,
+      actor: pull.user.login,
+      date: pull.merged_at,
+    }))
+}
+
+async function openIssues(repo) {
+  const issues = await rest(`/repos/${ORG}/${repo}/issues?state=open&sort=created&direction=desc&per_page=50`)
+  return issues.filter((issue) => !issue.pull_request && isHuman(issue.user) && isElionUrl(issue.html_url))
+}
+
+function memberIssueActivity(repo, issues) {
+  return issues
+    .filter((issue) => TRUSTED_ASSOCIATIONS.has(issue.author_association))
+    .map((issue) => ({
+      kind: 'task',
+      repo,
+      title: cleanTitle(issue.title),
+      url: issue.html_url,
+      actor: issue.user.login,
+      date: issue.created_at,
+    }))
+}
+
+function starterTasks(repo, issues) {
+  return issues
+    .filter((issue) => issue.labels.some((label) => label.name === 'good first issue'))
+    .filter((issue) => !issue.assignee)
+    .map((issue) => ({
+      repo,
+      title: cleanTitle(issue.title),
+      url: issue.html_url,
+      date: issue.created_at,
+    }))
+}
+
+async function memberDiscussions() {
+  if (!token) {
+    console.warn('live-data: no GITHUB_TOKEN; skipping discussions (GraphQL requires authentication)')
+    return []
+  }
+  const data = await graphql(
+    `query($owner: String!, $name: String!) {
+      repository(owner: $owner, name: $name) {
+        discussions(first: 15, orderBy: { field: CREATED_AT, direction: DESC }) {
+          nodes { title url createdAt authorAssociation author { login } category { name } }
+        }
+      }
+    }`,
+    { owner: ORG, name: 'elion-web' },
+  )
+  return data.repository.discussions.nodes
+    .filter((node) => TRUSTED_ASSOCIATIONS.has(node.authorAssociation))
+    .filter((node) => node.author && LOGIN_PATTERN.test(node.author.login) && isElionUrl(node.url))
+    .map((node) => ({
+      kind: 'discussion',
+      repo: 'elion-web',
+      title: cleanTitle(node.title),
+      url: node.url,
+      actor: node.author.login,
+      date: node.createdAt,
+    }))
+}
+
+const byNewest = (a, b) => Date.parse(b.date) - Date.parse(a.date)
+
+async function buildSnapshot() {
+  const activity = []
+  const tasks = []
+
+  for (const repo of REPOS) {
+    const [merged, issues] = await Promise.all([mergedPullRequests(repo), openIssues(repo)])
+    activity.push(...merged, ...memberIssueActivity(repo, issues))
+    tasks.push(...starterTasks(repo, issues))
+  }
+  activity.push(...(await memberDiscussions()))
+
+  activity.sort(byNewest)
+  tasks.sort(byNewest)
+
+  const contributors = []
+  for (const item of activity) {
+    if (item.kind === 'merged' && !contributors.includes(item.actor)) {
+      contributors.push(item.actor)
+    }
+  }
+
+  return {
+    generatedAt: new Date().toISOString(),
+    activity: activity.slice(0, MAX_ACTIVITY),
+    starterTasks: tasks.slice(0, MAX_TASKS),
+    contributors,
+  }
+}
+
+try {
+  const snapshot = await buildSnapshot()
+  await writeFile(SNAPSHOT_URL, `${JSON.stringify(snapshot, null, 2)}\n`)
+  console.log(
+    `live-data: wrote ${snapshot.activity.length} activity items, ${snapshot.starterTasks.length} starter tasks, ${snapshot.contributors.length} contributors`,
+  )
+} catch (error) {
+  const existing = await readFile(SNAPSHOT_URL, 'utf8').catch(() => null)
+  console.warn(`live-data: refresh failed (${error.message}); ${existing ? 'keeping the previous snapshot' : 'no snapshot available'}`)
+}

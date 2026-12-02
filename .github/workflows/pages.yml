@@ -7,11 +7,20 @@ on:
   push:
     branches: [master]
   workflow_dispatch:
+  # Rebuild every 6 hours so the live activity feed stays current even when
+  # nobody pushes. (GitHub pauses schedules after 60 days without repository
+  # activity; any push or a manual run re-enables them.)
+  schedule:
+    - cron: '23 */6 * * *'
 
 permissions:
   contents: read
   pages: write
   id-token: write
+  # Read-only access for scripts/fetch-live-data.mjs.
+  issues: read
+  pull-requests: read
+  discussions: read
 
 # Never run two deployments at once, and never cancel one half-way: a
 # cancelled deploy can leave the live site serving a partial upload.
@@ -31,6 +40,13 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      # Refresh the public activity snapshot. On any API failure the script
+      # keeps the committed snapshot and exits 0, so it cannot break a deploy.
+      - name: Refresh live activity data
+        run: node scripts/fetch-live-data.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # A project site is served from /<repo>/, so the canonical URL and the
       # asset base path both carry that prefix.
