@@ -6,7 +6,7 @@
 
 **ELION is a global, open engineering initiative building peaceful technologies that improve human life** — from orbital infrastructure to humanitarian systems. International and open to everyone, regardless of nationality, background or belief.
 
-[**Live site**](https://elion-static-poc.pages.dev) · [**Start here**](START_HERE.md) · [**Good first issues**](https://github.com/ELION-Global/elion-web/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [**Discussions**](https://github.com/ELION-Global/elion-web/discussions)
+[**Live site**](https://elion-global.github.io/elion-web) · [**Start here**](START_HERE.md) · [**Good first issues**](https://github.com/ELION-Global/elion-web/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [**Discussions**](https://github.com/ELION-Global/elion-web/discussions)
 
 </div>
 
