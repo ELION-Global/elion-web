@@ -80,3 +80,33 @@ test('join and community pages do not imply an ELION account or application syst
   assert.match(pages[0], /does not yet have accounts, applications or paid roles of its own/)
   assert.match(pages[0], /COMMUNITY_LINKS\.contributing/)
 })
+
+test('the live activity snapshot only publishes safe, ELION-owned links', async () => {
+  const snapshot = JSON.parse(await readSource('src/content/live-snapshot.json'))
+  const loginPattern = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/
+
+  assert.ok(!Number.isNaN(Date.parse(snapshot.generatedAt)), 'generatedAt must be a date')
+  for (const item of snapshot.activity) {
+    assert.ok(['merged', 'task', 'discussion'].includes(item.kind), `unknown kind ${item.kind}`)
+    assert.match(item.url, /^https:\/\/github\.com\/ELION-Global\//)
+    assert.match(item.actor, loginPattern)
+    assert.ok(item.title.length > 0 && item.title.length <= 140)
+    assert.ok(!Number.isNaN(Date.parse(item.date)))
+  }
+  for (const task of snapshot.starterTasks) {
+    assert.match(task.url, /^https:\/\/github\.com\/ELION-Global\//)
+  }
+  for (const login of snapshot.contributors) {
+    assert.match(login, loginPattern)
+  }
+})
+
+test('the live-data fetcher publishes only maintainer-gated content and never fails a build', async () => {
+  const fetcher = await readSource('scripts/fetch-live-data.mjs')
+
+  assert.match(fetcher, /TRUSTED_ASSOCIATIONS = new Set\(\['OWNER', 'MEMBER', 'COLLABORATOR'\]\)/)
+  assert.match(fetcher, /pull\.merged_at/)
+  assert.match(fetcher, /good first issue/)
+  assert.match(fetcher, /keeping the previous snapshot/)
+  assert.doesNotMatch(fetcher, /process\.exit\(1\)/)
+})

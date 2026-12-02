@@ -101,7 +101,10 @@ body {
   }
 
   .container-elion {
-    @apply mx-auto max-w-7xl section-padding;
+    /* w-full: when the container is a flex item (hero, join, coming-soon
+       pages) it would otherwise size to its longest line and overflow
+       narrow screens. Harmless for normal block layout. */
+    @apply mx-auto w-full max-w-7xl section-padding;
   }
 
   /* Subtle star-field texture via CSS — no image dependency */

@@ -1,7 +1,11 @@
 import { Button } from '@/components/ui/Button'
 import { ElionLogo } from '@/components/ui/ElionLogo'
+import { RelativeTime } from '@/components/ui/RelativeTime'
+import { ACTIVITY_LABELS, LIVE } from '@/lib/live-data'
 
 export function HeroSection() {
+  const latest = LIVE.activity[0]
+
   return (
     <section
       aria-labelledby="hero-heading"
@@ -23,7 +27,9 @@ export function HeroSection() {
         className="absolute top-1/2 left-[68%] -translate-x-1/2 -translate-y-1/2 w-[820px] h-[520px] rounded-[50%] border border-elion-blue/10 pointer-events-none hidden lg:block"
       />
 
-      <div className="container-elion relative z-10 py-28 md:py-32">
+      {/* A centred column on wide screens. `!` is needed because
+          .container-elion's own max-width otherwise takes precedence. */}
+      <div className="container-elion !max-w-3xl relative z-10 py-28 md:py-32">
         <div className="max-w-3xl">
           <ElionLogo
             size="lg"
@@ -70,6 +76,24 @@ export function HeroSection() {
               Explore projects
             </Button>
           </div>
+
+          {/* Live pulse: the most recent public activity */}
+          {latest && (
+            <a
+              href="#workshop"
+              className="group mt-8 inline-flex max-w-full items-center gap-3 rounded-full border border-space-600 bg-space-800/60 py-1.5 pl-2 pr-4 text-xs text-silver-300 hover:border-gold-400/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elion-blue"
+            >
+              <span className="relative flex w-2 h-2 shrink-0" aria-hidden="true">
+                <span className="absolute inline-flex w-full h-full rounded-full bg-gold-400 opacity-60 motion-safe:animate-ping" />
+                <span className="relative inline-flex w-2 h-2 rounded-full bg-gold-400" />
+              </span>
+              <span className="font-mono uppercase tracking-wider text-gold-400 shrink-0">
+                {ACTIVITY_LABELS[latest.kind]}
+              </span>
+              <span className="truncate group-hover:text-silver-100">{latest.title}</span>
+              <RelativeTime dateTime={latest.date} className="shrink-0 text-silver-500" />
+            </a>
+          )}
         </div>
       </div>
 
