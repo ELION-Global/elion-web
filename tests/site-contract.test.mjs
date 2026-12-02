@@ -54,9 +54,29 @@ test('the official logo asset is available to the public site', async () => {
   await access(new URL('../public/branding/elion-logo-blend.png', import.meta.url), constants.R_OK)
 })
 
-test('the join page does not imply a live contributor-registration flow', async () => {
-  const joinPage = await readSource('src/app/join/page.tsx')
+test('participation links point only to real ELION-Global GitHub surfaces', async () => {
+  const community = await readSource('src/content/community.ts')
+  const urls = community.match(/https:\/\/[^'`\s]+/g) ?? []
 
-  assert.match(joinPage, /There is no application or interest form at this stage/)
-  assert.doesNotMatch(joinPage, /No commitment is required to register interest/)
+  assert.ok(urls.length > 0, 'expected participation URLs in src/content/community.ts')
+  for (const url of urls) {
+    assert.match(url, /^https:\/\/github\.com\/(ELION-Global|signup)/, `unexpected participation URL: ${url}`)
+  }
+  assert.match(community, /contributor-interest\.yml/)
+  assert.match(community, /good\+first\+issue/)
+})
+
+test('join and community pages do not imply an ELION account or application system', async () => {
+  const pages = [
+    await readSource('src/app/join/page.tsx'),
+    await readSource('src/app/community/page.tsx'),
+    await readSource('src/components/sections/CommunitySection.tsx'),
+  ]
+
+  for (const page of pages) {
+    assert.doesNotMatch(page, /create an ELION account|sign up for ELION|ELION ID login|applications (?:are|will) open/i)
+    assert.doesNotMatch(page, /<form/i)
+  }
+  assert.match(pages[0], /does not yet have accounts, applications or paid roles of its own/)
+  assert.match(pages[0], /COMMUNITY_LINKS\.contributing/)
 })

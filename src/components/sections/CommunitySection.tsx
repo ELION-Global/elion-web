@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/Button'
+import { COMMUNITY_LINKS } from '@/content/community'
 
 const domains = [
   'Aerospace Engineering',
@@ -61,14 +62,19 @@ export function CommunitySection() {
             Interested in contributing?
           </h3>
           <p className="text-sm text-silver-400 mb-6 leading-relaxed">
-            ELION is in its earliest phase. Contributor applications will open as the platform
-            develops. Learn about the mission now, then return when applications become available.
+            ELION is in its earliest phase, and you can take part now. Introduce yourself, pick a
+            starter task, or propose an idea. No application is needed and beginners are welcome.
           </p>
-          <Button href="/join" variant="primary" size="md">
-            Join ELION
-          </Button>
+          <div className="flex flex-wrap gap-4 justify-center">
+            <Button href="/join" variant="primary" size="md">
+              Join ELION
+            </Button>
+            <Button href={COMMUNITY_LINKS.discussions} variant="secondary" size="md">
+              Join the discussion
+            </Button>
+          </div>
           <p className="mt-4 text-2xs text-silver-500">
-            Contributor infrastructure is coming in a future platform phase.
+            All work happens in the open on GitHub.
           </p>
         </div>
       </div>

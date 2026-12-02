@@ -1,0 +1,80 @@
+name: Welcome
+
+# Greets first-time participants and routes unlabeled issues to triage, so a
+# newcomer always gets a useful reply even when no maintainer is online.
+#
+# Security: `pull_request_target` runs in the base repository with a write
+# token. This workflow therefore never checks out or executes pull-request
+# code, and passes all user-controlled text through environment variables
+# rather than interpolating it into shell commands.
+
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: welcome-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  welcome:
+    if: github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+      EVENT: ${{ github.event_name }}
+      NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+      AUTHOR: ${{ github.event.issue.user.login || github.event.pull_request.user.login }}
+      ASSOCIATION: ${{ github.event.issue.author_association || github.event.pull_request.author_association }}
+      LABEL_COUNT: ${{ github.event.issue && toJSON(github.event.issue.labels) || '[]' }}
+    steps:
+      - name: Label new issues for triage
+        if: github.event_name == 'issues'
+        run: |
+          if [ "$(jq 'length' <<< "$LABEL_COUNT")" = "0" ]; then
+            gh issue edit "$NUMBER" --repo "$REPO" --add-label "needs triage"
+          fi
+
+      - name: Welcome first-time participants
+        run: |
+          case "$ASSOCIATION" in
+            OWNER|MEMBER|COLLABORATOR) exit 0 ;;
+          esac
+
+          if [ "$EVENT" = "issues" ]; then
+            previous=$(gh issue list --repo "$REPO" --author "$AUTHOR" --state all --limit 2 --json number --jq 'length')
+            if [ "$previous" -gt 1 ]; then
+              exit 0
+            fi
+            cat > body.md <<EOF
+          Welcome to ELION, @${AUTHOR}, and thank you for opening your first issue! 🚀
+
+          A maintainer will review it soon. While you wait:
+
+          - Say hello and ask questions in [Discussions](https://github.com/${REPO}/discussions).
+          - Looking for something to work on? Browse the [good first issues](https://github.com/${REPO}/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and comment on one you would like to take.
+          - Please read the [contributing guide](https://github.com/ELION-Global/.github/blob/main/CONTRIBUTING.md) and the [Code of Conduct](https://github.com/ELION-Global/.github/blob/main/CODE_OF_CONDUCT.md).
+          EOF
+            gh issue comment "$NUMBER" --repo "$REPO" --body-file body.md
+          else
+            case "$ASSOCIATION" in
+              FIRST_TIMER|FIRST_TIME_CONTRIBUTOR|NONE) ;;
+              *) exit 0 ;;
+            esac
+            cat > body.md <<EOF
+          Thank you for your first pull request to ELION, @${AUTHOR}! 🎉
+
+          A maintainer will review it soon. The automated checks (type-check, lint, tests, build) run on every pull request; if one fails, its log explains why, and you are welcome to ask for help right here.
+
+          Please make sure the pull request links the issue it resolves (for example \`Fixes #123\`).
+          EOF
+            gh pr comment "$NUMBER" --repo "$REPO" --body-file body.md
+          fi
