@@ -1,73 +1,91 @@
 {
-  "generatedAt": "2026-12-02T16:58:40.407Z",
+  "generatedAt": "2026-12-02T18:58:02.733Z",
   "activity": [
     {
       "kind": "merged",
       "repo": "elion-web",
-      "title": "Open the doors: real Join and Community pages, newcomer automation",
-      "url": "https://github.com/ELION-Global/elion-web/pull/26",
+      "title": "Make the site live: Orbit Explorer, live workshop feed, self-refresh",
+      "url": "https://github.com/ELION-Global/elion-web/pull/32",
       "actor": "JISSAL-GIGI",
-      "date": "2026-12-02T16:41:35Z"
-    },
-    {
-      "kind": "merged",
-      "repo": "elion-web",
-      "title": "Fix header logo visibility on dark background (#9)",
-      "url": "https://github.com/ELION-Global/elion-web/pull/20",
-      "actor": "panosfrantzolas",
-      "date": "2026-12-02T15:36:11Z"
-    },
-    {
-      "kind": "task",
-      "repo": "love",
-      "title": "Research brief: long-duration orbital vehicle subsystem challenges",
-      "url": "https://github.com/ELION-Global/love/issues/2",
-      "actor": "JISSAL-GIGI",
-      "date": "2026-08-26T19:11:09Z"
-    },
-    {
-      "kind": "task",
-      "repo": "love",
-      "title": "Define what \"for Everyone\" means operationally: design values to requirements",
-      "url": "https://github.com/ELION-Global/love/issues/1",
-      "actor": "JISSAL-GIGI",
-      "date": "2026-08-26T19:11:07Z"
+      "date": "2026-12-02T18:41:14Z"
     },
     {
       "kind": "task",
       "repo": "skybridge",
-      "title": "Research brief: reusable orbital transportation concepts overview",
-      "url": "https://github.com/ELION-Global/skybridge/issues/3",
+      "title": "Toolkit: Python port that passes the same reference vectors",
+      "url": "https://github.com/ELION-Global/skybridge/issues/13",
       "actor": "JISSAL-GIGI",
-      "date": "2026-08-26T19:11:00Z"
+      "date": "2026-12-02T17:35:51Z"
     },
     {
       "kind": "task",
       "repo": "skybridge",
-      "title": "Draft Phase-A mission architecture: transportation problem, use cases, mission classes",
-      "url": "https://github.com/ELION-Global/skybridge/issues/2",
+      "title": "Verification: run the SGP4 harness against python-sgp4 and satellite.js",
+      "url": "https://github.com/ELION-Global/skybridge/issues/12",
       "actor": "JISSAL-GIGI",
-      "date": "2026-08-26T19:10:59Z"
+      "date": "2026-12-02T17:35:48Z"
     },
     {
       "kind": "task",
       "repo": "skybridge",
-      "title": "Research brief: survey of autonomous rendezvous & docking approaches",
-      "url": "https://github.com/ELION-Global/skybridge/issues/1",
+      "title": "Toolkit: Lambert solver (transfer between two positions in a given time)",
+      "url": "https://github.com/ELION-Global/skybridge/issues/11",
       "actor": "JISSAL-GIGI",
-      "date": "2026-08-26T19:10:57Z"
+      "date": "2026-12-02T17:35:46Z"
     },
     {
-      "kind": "discussion",
-      "repo": "elion-web",
-      "title": "Welcome to ELION 🌍",
-      "url": "https://github.com/ELION-Global/elion-web/discussions/15",
+      "kind": "task",
+      "repo": "skybridge",
+      "title": "Toolkit: RF link budget (free-space path loss, EIRP, Eb/N0)",
+      "url": "https://github.com/ELION-Global/skybridge/issues/10",
       "actor": "JISSAL-GIGI",
-      "date": "2026-08-24T14:31:10Z"
+      "date": "2026-12-02T17:35:44Z"
+    },
+    {
+      "kind": "task",
+      "repo": "skybridge",
+      "title": "Toolkit: ground-station visibility (maximum pass duration)",
+      "url": "https://github.com/ELION-Global/skybridge/issues/9",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-02T17:35:41Z"
+    },
+    {
+      "kind": "task",
+      "repo": "skybridge",
+      "title": "Toolkit: rendezvous phasing (lead angle, wait time, synodic period)",
+      "url": "https://github.com/ELION-Global/skybridge/issues/8",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-02T17:35:39Z"
+    },
+    {
+      "kind": "task",
+      "repo": "skybridge",
+      "title": "Toolkit: bi-elliptic transfer and when it beats Hohmann",
+      "url": "https://github.com/ELION-Global/skybridge/issues/7",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-02T17:35:37Z"
     }
   ],
   "starterTasks": [
     {
+      "repo": "skybridge",
+      "title": "Toolkit: ground-station visibility (maximum pass duration)",
+      "url": "https://github.com/ELION-Global/skybridge/issues/9",
+      "date": "2026-12-02T17:35:41Z"
+    },
+    {
+      "repo": "skybridge",
+      "title": "Toolkit: Tsiolkovsky rocket equation (mass ratio and propellant fraction)",
+      "url": "https://github.com/ELION-Global/skybridge/issues/6",
+      "date": "2026-12-02T17:35:34Z"
+    },
+    {
+      "repo": "skybridge",
+      "title": "Toolkit: plane-change delta-v (pure and combined with a Hohmann burn)",
+      "url": "https://github.com/ELION-Global/skybridge/issues/5",
+      "date": "2026-12-02T17:35:31Z"
+    },
+    {
       "repo": "love",
       "title": "Research brief: long-duration orbital vehicle subsystem challenges",
       "url": "https://github.com/ELION-Global/love/issues/2",
@@ -84,24 +102,6 @@
       "title": "Research brief: survey of autonomous rendezvous & docking approaches",
       "url": "https://github.com/ELION-Global/skybridge/issues/1",
       "date": "2026-08-26T19:10:57Z"
-    },
-    {
-      "repo": "elion-web",
-      "title": "Add a test asserting canonical URL and Open Graph metadata output",
-      "url": "https://github.com/ELION-Global/elion-web/issues/14",
-      "date": "2026-08-24T14:30:53Z"
-    },
-    {
-      "repo": "elion-web",
-      "title": "Accessibility review and fixes for the Mission page",
-      "url": "https://github.com/ELION-Global/elion-web/issues/11",
-      "date": "2026-08-24T14:30:43Z"
-    },
-    {
-      "repo": "elion-web",
-      "title": "Add a \"Getting started: run the site locally\" section to the README",
-      "url": "https://github.com/ELION-Global/elion-web/issues/10",
-      "date": "2026-08-24T14:30:41Z"
     }
   ],
   "contributors": [

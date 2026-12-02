@@ -17,6 +17,12 @@ const ORG = 'ELION-Global'
 const REPOS = ['elion-web', 'skybridge', 'love']
 const SNAPSHOT_URL = new URL('../src/content/live-snapshot.json', import.meta.url)
 const TRUSTED_ASSOCIATIONS = new Set(['OWNER', 'MEMBER', 'COLLABORATOR'])
+// Build tokens cannot see private organization memberships, so maintainers
+// listed here are trusted explicitly (see src/content/maintainers.json).
+const MAINTAINERS = new Set(
+  JSON.parse(await readFile(new URL('../src/content/maintainers.json', import.meta.url), 'utf8')).maintainers,
+)
+const isTrusted = (association, login) => TRUSTED_ASSOCIATIONS.has(association) || MAINTAINERS.has(login)
 const LOGIN_PATTERN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/
 const URL_PREFIX = `https://github.com/${ORG}/`
 const MAX_ACTIVITY = 8
@@ -91,7 +97,7 @@ async function openIssues(repo) {
 
 function memberIssueActivity(repo, issues) {
   return issues
-    .filter((issue) => TRUSTED_ASSOCIATIONS.has(issue.author_association))
+    .filter((issue) => isTrusted(issue.author_association, issue.user.login))
     .map((issue) => ({
       kind: 'task',
       repo,
@@ -130,8 +136,8 @@ async function memberDiscussions() {
     { owner: ORG, name: 'elion-web' },
   )
   return data.repository.discussions.nodes
-    .filter((node) => TRUSTED_ASSOCIATIONS.has(node.authorAssociation))
     .filter((node) => node.author && LOGIN_PATTERN.test(node.author.login) && isElionUrl(node.url))
+    .filter((node) => isTrusted(node.authorAssociation, node.author.login))
     .map((node) => ({
       kind: 'discussion',
       repo: 'elion-web',

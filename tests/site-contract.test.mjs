@@ -105,6 +105,7 @@ test('the live-data fetcher publishes only maintainer-gated content and never fa
   const fetcher = await readSource('scripts/fetch-live-data.mjs')
 
   assert.match(fetcher, /TRUSTED_ASSOCIATIONS = new Set\(\['OWNER', 'MEMBER', 'COLLABORATOR'\]\)/)
+  assert.match(fetcher, /src\/content\/maintainers\.json/)
   assert.match(fetcher, /pull\.merged_at/)
   assert.match(fetcher, /good first issue/)
   assert.match(fetcher, /keeping the previous snapshot/)
