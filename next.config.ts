@@ -1,6 +1,9 @@
 import type { NextConfig } from 'next'
 
 const isStaticExport = process.env.ELION_BUILD_TARGET === 'static'
+// Set when the static export is hosted under a sub-path (e.g. GitHub Pages
+// project sites serve at /<repo>/). Empty for root-hosted deployments.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 
 const securityHeaders = [
   { key: 'X-DNS-Prefetch-Control', value: 'on' },
@@ -37,6 +40,10 @@ const nextConfig: NextConfig = {
   // The normal build remains a portable Docker/AWS artifact. The static target is
   // intentionally opt-in for the Cloudflare Pages compatibility proof of concept.
   output: isStaticExport ? 'export' : 'standalone',
+
+  // `next/link` and `next/image` prefix this automatically; raw absolute
+  // asset paths (see src/app/manifest.ts) must prefix it themselves.
+  ...(isStaticExport && basePath ? { basePath } : {}),
 
   // Static hosts do not execute Next.js header rules. The static build copies
   // the equivalent Cloudflare Pages `_headers` file into `out/` instead.

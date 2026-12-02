@@ -1,0 +1,65 @@
+# Publishes the static export to GitHub Pages, which is the public, indexable
+# home for the site. The Cloudflare Pages preview stays `noindex` by design
+# (see cloudflare/pages/_headers), so it can never serve as production.
+name: Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never run two deployments at once, and never cancel one half-way: a
+# cancelled deploy can leave the live site serving a partial upload.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20.19.0
+          cache: npm
+
+      - run: npm ci
+
+      # A project site is served from /<repo>/, so the canonical URL and the
+      # asset base path both carry that prefix.
+      - name: Build the static export for Pages
+        run: npm run build:static
+        env:
+          NEXT_PUBLIC_SITE_URL: https://elion-global.github.io/elion-web
+          NEXT_PUBLIC_BASE_PATH: /elion-web
+
+      - name: Prepare the Pages artifact
+        run: |
+          # Without this, Jekyll strips every underscore-prefixed directory and
+          # the whole _next/ bundle disappears from the deployed site.
+          touch out/.nojekyll
+          # Cloudflare-only control files. GitHub Pages cannot act on them, and
+          # _headers carries the pages.dev noindex rule we must not ship here.
+          rm -f out/_headers out/_redirects
+          test -d out/_next || { echo "out/_next missing"; exit 1; }
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

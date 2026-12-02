@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { asset } from '@/lib/constants'
 
 type Size = 'sm' | 'md' | 'lg'
 type Variant = 'official' | 'blend'
@@ -33,7 +34,7 @@ export function ElionLogo({
 
   return (
     <Image
-      src={variant === 'blend' ? '/branding/elion-logo-blend.png' : '/branding/elion-logo.png'}
+      src={asset(variant === 'blend' ? '/branding/elion-logo-blend.png' : '/branding/elion-logo.png')}
       alt="ELION"
       width={width}
       height={height}
