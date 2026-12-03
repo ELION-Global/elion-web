@@ -25,8 +25,8 @@ export interface MeasuredResult {
  * ELION: nothing here (or anywhere in this repository) grants access.
  */
 export interface ProductDetails {
-  /** Legal operator of the service, exactly as the service itself states it. */
-  operator: string
+  /** Optional: operator, if the product page should name one. */
+  operator?: string
   /** The one public entry point, used under the service's normal public plans. */
   serviceUrl: string
   serviceLabel: string
@@ -106,11 +106,10 @@ export const projects: Project[] = [
     domain: 'Earth Observation',
     href: '/projects/scope',
     product: {
-      operator: 'Jissal Gigi (sole proprietor), Kerala, India',
       serviceUrl: 'https://app.scopesatellite.com',
       serviceLabel: 'Open SCOPE (public plans and daily limits apply)',
       commercialTerms:
-        'SCOPE is an ELION product, operated by Jissal Gigi as sole proprietor; ELION itself is not a registered entity. Hosted use is free up to a daily allowance and paid beyond it. Additional access is granted individually, per person, by Jissal Gigi.',
+        'SCOPE is an ELION product. Hosted use is free up to a daily allowance and paid beyond it. Additional access is granted individually, per person, by a person who reviews each request.',
       measures: [
         'Land clearing and bare soil appearing',
         'New construction and earthworks',
@@ -163,7 +162,7 @@ export const projects: Project[] = [
         publicUse:
           'Anyone, including people arriving from ELION, uses SCOPE under its normal public plans and daily limits. There is no separate ELION entry path, quota or exception.',
         individualAccess:
-          'Additional access is decided personally by Jissal Gigi, for each person individually, with an amount set per person. It is never unlimited and never automatic. Contributing to ELION, a role, a label or any number of merged pull requests does not grant SCOPE access, and ELION has no means to grant it.',
+          'Additional access is decided by a person, for each person individually, with an amount set per person. It is never unlimited and never automatic. Contributing to ELION, a role, a label or any number of merged pull requests does not grant SCOPE access, and ELION has no means to grant it.',
         requestFormUrl:
           'https://github.com/ELION-Global/elion-web/issues/new?template=scope-access-request.yml',
       },

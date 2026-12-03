@@ -64,7 +64,7 @@ function ProductSections({ project, product }: { project: Project; product: Prod
           <h2 id="status-heading" className="text-2xs font-mono uppercase tracking-wider text-silver-500 mb-3">Status</h2>
           <StatusBadge status={project.status} className="mb-3" />
           <p className="text-sm text-silver-400 leading-relaxed">{STATUS[project.status].meaning}</p>
-          <p className="text-xs text-silver-500 mt-3">Operated by {product.operator}.</p>
+          {product.operator && <p className="text-xs text-silver-500 mt-3">Operated by {product.operator}.</p>}
         </section>
 
         <section className="card-surface p-6 lg:col-span-2" aria-labelledby="results-heading">

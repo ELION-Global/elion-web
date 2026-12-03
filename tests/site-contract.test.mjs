@@ -128,7 +128,7 @@ test('every project declares its kind, and products carry their facts', async ()
       assert.notEqual(status, 'operational', `${id}: a research program is never shown as operational`)
     } else {
       assert.equal(status, 'operational', `${id}: a product must be operational`)
-      for (const field of ['operator:', 'serviceUrl:', 'commercialTerms:', 'limitations:', 'missionInstrument:', 'measuredResultsSource:', 'requestFormUrl:']) {
+      for (const field of ['serviceUrl:', 'commercialTerms:', 'limitations:', 'missionInstrument:', 'measuredResultsSource:', 'requestFormUrl:']) {
         assert.ok(entry.includes(field), `${id}: product is missing ${field}`)
       }
     }

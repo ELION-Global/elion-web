@@ -2,9 +2,8 @@
 
 **Kind:** ELION product · **Status:** operational (a working, hosted service that runs today)
 
-SCOPE is an ELION product, operated by Jissal Gigi as sole proprietor (Kerala, India);
-ELION itself is not a registered entity. Hosted use is free up to a daily allowance and paid
-beyond it. Additional access is granted individually, per person, by Jissal Gigi.
+SCOPE is an ELION product. Hosted use is free up to a daily allowance and paid beyond it.
+Additional access is granted individually, per person, by a person who reviews each request.
 
 - Service: <https://app.scopesatellite.com> (used under SCOPE's normal public plans and daily limits)
 - Product site, terms and limitations: <https://scopesatellite.com>
@@ -98,8 +97,8 @@ happened. Until then no example mission is described, because none exists
 **Public use.** Anyone, including people arriving from ELION, uses SCOPE under its normal public
 plans and daily limits. There is no separate ELION entry path, quota or exception.
 
-**Individual access.** Additional access is decided personally by Jissal Gigi, for each person
-individually, with an amount set per person. It is never unlimited and never automatic.
+**Individual access.** Additional access is decided by a person, for each person individually,
+with an amount set per person. It is never unlimited and never automatic.
 
 - No ELION rule, label, role, contributor status or number of merged pull requests grants SCOPE
   access. ELION has no power to grant SCOPE access and must never acquire one.
@@ -108,7 +107,8 @@ individually, with an amount set per person. It is never unlimited and never aut
 - The only thing ELION provides is a request record: the
   [SCOPE access request](https://github.com/ELION-Global/elion-web/issues/new?template=scope-access-request.yml)
   issue form, which states that the request goes to a person and may be declined. Requests are
-  public GitHub issues; the form says so and offers a private way to give an email address.
+  public GitHub issues; the form says so and offers a private way to give an email address,
+  through SCOPE's contact page.
 - Any future change that would automate granting access must be refused.
 
 ## Privacy
