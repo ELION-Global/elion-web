@@ -1,17 +1,6 @@
 import Link from 'next/link'
 import type { Project } from '@/content/projects'
-
-const statusLabel: Record<Project['status'], string> = {
-  active: 'Active',
-  planning: 'Planning',
-  research: 'Research',
-}
-
-const statusColor: Record<Project['status'], string> = {
-  active: 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20',
-  planning: 'text-elion-blue-light bg-elion-blue/10 border-elion-blue/20',
-  research: 'text-gold-400 bg-gold-400/10 border-gold-400/20',
-}
+import { StatusBadge } from '@/components/ui/StatusBadge'
 
 interface Props {
   project: Project
@@ -29,11 +18,7 @@ export function ProjectCard({ project }: Props) {
             {project.name}
           </h3>
         </div>
-        <span
-          className={`shrink-0 text-2xs font-semibold uppercase tracking-wider px-2 py-1 rounded border ${statusColor[project.status]}`}
-        >
-          {statusLabel[project.status]}
-        </span>
+        <StatusBadge status={project.status} />
       </header>
 
       <p className="text-silver-300 text-sm leading-relaxed flex-1">{project.description}</p>

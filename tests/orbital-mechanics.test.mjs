@@ -6,7 +6,7 @@ import {
   hohmannTransfer,
   orbitalPeriod,
   sliderFromAltitude,
-} from '../src/lib/orbital-mechanics.mjs'
+} from '../vendor/skybridge/toolkit/src/orbits.mjs'
 
 // Reference values are independent, well-known results for two-body motion.
 const GEO_ALTITUDE_KM = 35786

@@ -10,8 +10,8 @@ import {
   orbitalPeriod,
   radiusFromAltitude,
   sliderFromAltitude,
-} from '@/lib/orbital-mechanics.mjs'
-import { STARTER_TASKS } from '@/content/community'
+} from '@skybridge/orbits.mjs'
+import Link from 'next/link'
 
 const MIN_ALTITUDE_KM = PARKING_ALTITUDE_KM
 const MAX_ALTITUDE_KM = 40000
@@ -380,14 +380,13 @@ export function OrbitExplorer() {
             <p className="text-xs text-silver-500 leading-relaxed">
               Idealised two-body model: circular, coplanar orbits, no drag and no plane change. Real
               missions add margins on top. This is the seed of the open SKYBRIDGE Orbit Planner.{' '}
-              <a
-                href={STARTER_TASKS[1].href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gold-400 hover:text-gold-300 underline underline-offset-4"
-              >
-                Help build it<span className="sr-only"> (opens in a new tab)</span>
-              </a>
+              <Link href="/console" className="text-gold-400 hover:text-gold-300 underline underline-offset-4">
+                Design full missions in 3D in the Mission Console
+              </Link>
+              {' or '}
+              <Link href="/work" className="text-gold-400 hover:text-gold-300 underline underline-offset-4">
+                help build the next one
+              </Link>
               .
             </p>
           </div>

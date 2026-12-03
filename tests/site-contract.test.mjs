@@ -54,7 +54,7 @@ test('the official logo asset is available to the public site', async () => {
   await access(new URL('../public/branding/elion-logo-blend.png', import.meta.url), constants.R_OK)
 })
 
-test('participation links point only to real ELION-Global GitHub surfaces', async () => {
+test('external participation links point only to real ELION-Global GitHub surfaces', async () => {
   const community = await readSource('src/content/community.ts')
   const urls = community.match(/https:\/\/[^'`\s]+/g) ?? []
 
@@ -63,7 +63,7 @@ test('participation links point only to real ELION-Global GitHub surfaces', asyn
     assert.match(url, /^https:\/\/github\.com\/(ELION-Global|signup)/, `unexpected participation URL: ${url}`)
   }
   assert.match(community, /contributor-interest\.yml/)
-  assert.match(community, /good\+first\+issue/)
+  assert.match(community, /'\/work/, 'starter tasks must point to the on-site Work page')
 })
 
 test('join and community pages do not imply an ELION account or application system', async () => {

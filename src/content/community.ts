@@ -1,13 +1,11 @@
 // Single source for every public participation channel linked from the site.
-// All channels are real, public GitHub surfaces of the ELION-Global
-// organization. ELION has no account or application system of its own yet
+// Exploring happens on the site itself (/work, /tools); conversations and the
+// final contribution step use real, public GitHub surfaces of the ELION-Global
+// organization, ELION's engineering backbone. ELION has no account or application system of its own yet
 // (ELION ID is a Phase 2 item), so the site must never imply one.
 
 const ORG_URL = 'https://github.com/ELION-Global'
 const WEB_REPO_URL = `${ORG_URL}/elion-web`
-
-const goodFirstIssues = (repo: string) =>
-  `${ORG_URL}/${repo}/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22`
 
 export const COMMUNITY_LINKS = {
   organization: ORG_URL,
@@ -24,17 +22,17 @@ export const STARTER_TASKS = [
   {
     name: 'Website',
     description: 'Accessibility, tests, documentation and front-end tasks on this site.',
-    href: goodFirstIssues('elion-web'),
+    href: '/work#program-elion-web',
   },
   {
     name: 'SKYBRIDGE',
     description: 'Research briefs on orbital transportation and rendezvous.',
-    href: goodFirstIssues('skybridge'),
+    href: '/work#program-skybridge',
   },
   {
     name: 'LOVE',
     description: 'Research briefs on long-duration orbital vehicle subsystems.',
-    href: goodFirstIssues('love'),
+    href: '/work#program-love',
   },
 ] as const
 
@@ -56,9 +54,9 @@ export const JOIN_STEPS = [
   {
     title: 'Pick a starter task',
     description:
-      'Choose a “good first issue”, comment that you would like to take it, and a maintainer will assign it to you.',
-    linkLabel: 'Browse website starter tasks',
-    href: STARTER_TASKS[0].href,
+      'Every task states what to build, the values it must reproduce and how it is verified. Starter tasks are designed for a first contribution.',
+    linkLabel: 'Browse open work',
+    href: '/work',
   },
   {
     title: 'Propose an idea',

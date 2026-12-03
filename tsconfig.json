@@ -25,6 +25,9 @@
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "@skybridge/*": [
+        "./vendor/skybridge/toolkit/src/*"
       ]
     }
   },

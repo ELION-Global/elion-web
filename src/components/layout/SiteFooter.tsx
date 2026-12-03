@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { ElionLogo } from '@/components/ui/ElionLogo'
-import { navItems } from '@/content/navigation'
+import { footerItems, navItems } from '@/content/navigation'
 import { SITE } from '@/lib/constants'
 
 export function SiteFooter() {
@@ -26,7 +26,7 @@ export function SiteFooter() {
               Platform
             </p>
             <ul className="flex flex-col gap-2" role="list">
-              {navItems.map((item) => (
+              {[...navItems, ...footerItems].map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}

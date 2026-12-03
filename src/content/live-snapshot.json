@@ -1,6 +1,38 @@
 {
-  "generatedAt": "2026-12-02T18:58:02.733Z",
+  "generatedAt": "2026-12-03T05:33:57.346Z",
   "activity": [
+    {
+      "kind": "merged",
+      "repo": "skybridge",
+      "title": "Richer tool catalogue for the website; SGP4 results export",
+      "url": "https://github.com/ELION-Global/skybridge/pull/14",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-03T05:30:17Z"
+    },
+    {
+      "kind": "merged",
+      "repo": "elion-web",
+      "title": "docs: ELION platform build plan (approved)",
+      "url": "https://github.com/ELION-Global/elion-web/pull/34",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-03T05:29:08Z"
+    },
+    {
+      "kind": "merged",
+      "repo": "elion-web",
+      "title": "Fix live feed: trust listed maintainers with private org membership",
+      "url": "https://github.com/ELION-Global/elion-web/pull/33",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-02T19:18:23Z"
+    },
+    {
+      "kind": "merged",
+      "repo": "skybridge",
+      "title": "Mission Toolkit v0.1 and SGP4 verification suite",
+      "url": "https://github.com/ELION-Global/skybridge/pull/4",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-02T19:08:34Z"
+    },
     {
       "kind": "merged",
       "repo": "elion-web",
@@ -12,6 +44,7 @@
     {
       "kind": "task",
       "repo": "skybridge",
+      "workUnitId": "skybridge-13",
       "title": "Toolkit: Python port that passes the same reference vectors",
       "url": "https://github.com/ELION-Global/skybridge/issues/13",
       "actor": "JISSAL-GIGI",
@@ -20,6 +53,7 @@
     {
       "kind": "task",
       "repo": "skybridge",
+      "workUnitId": "skybridge-12",
       "title": "Verification: run the SGP4 harness against python-sgp4 and satellite.js",
       "url": "https://github.com/ELION-Global/skybridge/issues/12",
       "actor": "JISSAL-GIGI",
@@ -28,80 +62,716 @@
     {
       "kind": "task",
       "repo": "skybridge",
+      "workUnitId": "skybridge-11",
       "title": "Toolkit: Lambert solver (transfer between two positions in a given time)",
       "url": "https://github.com/ELION-Global/skybridge/issues/11",
       "actor": "JISSAL-GIGI",
       "date": "2026-12-02T17:35:46Z"
-    },
-    {
-      "kind": "task",
-      "repo": "skybridge",
-      "title": "Toolkit: RF link budget (free-space path loss, EIRP, Eb/N0)",
-      "url": "https://github.com/ELION-Global/skybridge/issues/10",
-      "actor": "JISSAL-GIGI",
-      "date": "2026-12-02T17:35:44Z"
-    },
-    {
-      "kind": "task",
-      "repo": "skybridge",
-      "title": "Toolkit: ground-station visibility (maximum pass duration)",
-      "url": "https://github.com/ELION-Global/skybridge/issues/9",
-      "actor": "JISSAL-GIGI",
-      "date": "2026-12-02T17:35:41Z"
-    },
-    {
-      "kind": "task",
-      "repo": "skybridge",
-      "title": "Toolkit: rendezvous phasing (lead angle, wait time, synodic period)",
-      "url": "https://github.com/ELION-Global/skybridge/issues/8",
-      "actor": "JISSAL-GIGI",
-      "date": "2026-12-02T17:35:39Z"
-    },
-    {
-      "kind": "task",
-      "repo": "skybridge",
-      "title": "Toolkit: bi-elliptic transfer and when it beats Hohmann",
-      "url": "https://github.com/ELION-Global/skybridge/issues/7",
-      "actor": "JISSAL-GIGI",
-      "date": "2026-12-02T17:35:37Z"
     }
   ],
   "starterTasks": [
     {
       "repo": "skybridge",
+      "workUnitId": "skybridge-9",
       "title": "Toolkit: ground-station visibility (maximum pass duration)",
       "url": "https://github.com/ELION-Global/skybridge/issues/9",
       "date": "2026-12-02T17:35:41Z"
     },
     {
       "repo": "skybridge",
+      "workUnitId": "skybridge-6",
       "title": "Toolkit: Tsiolkovsky rocket equation (mass ratio and propellant fraction)",
       "url": "https://github.com/ELION-Global/skybridge/issues/6",
       "date": "2026-12-02T17:35:34Z"
     },
     {
       "repo": "skybridge",
+      "workUnitId": "skybridge-5",
       "title": "Toolkit: plane-change delta-v (pure and combined with a Hohmann burn)",
       "url": "https://github.com/ELION-Global/skybridge/issues/5",
       "date": "2026-12-02T17:35:31Z"
     },
     {
       "repo": "love",
+      "workUnitId": "love-2",
       "title": "Research brief: long-duration orbital vehicle subsystem challenges",
       "url": "https://github.com/ELION-Global/love/issues/2",
       "date": "2026-08-26T19:11:09Z"
     },
     {
       "repo": "skybridge",
+      "workUnitId": "skybridge-3",
       "title": "Research brief: reusable orbital transportation concepts overview",
       "url": "https://github.com/ELION-Global/skybridge/issues/3",
       "date": "2026-08-26T19:11:00Z"
     },
     {
       "repo": "skybridge",
+      "workUnitId": "skybridge-1",
       "title": "Research brief: survey of autonomous rendezvous & docking approaches",
       "url": "https://github.com/ELION-Global/skybridge/issues/1",
       "date": "2026-08-26T19:10:57Z"
+    }
+  ],
+  "workUnits": [
+    {
+      "id": "skybridge-13",
+      "repo": "skybridge",
+      "number": 13,
+      "title": "Toolkit: Python port that passes the same reference vectors",
+      "url": "https://github.com/ELION-Global/skybridge/issues/13",
+      "createdAt": "2026-12-02T17:35:51Z",
+      "updatedAt": "2026-12-03T05:30:45Z",
+      "comments": 0,
+      "assignees": [],
+      "labels": [
+        "help wanted",
+        "type: task",
+        "area: toolkit"
+      ],
+      "structured": true,
+      "fields": {
+        "summary": "Most aerospace engineers work in Python. The toolkit's reference vectors are plain JSON precisely so a Python port can be held to the identical standard.",
+        "deliverable": [
+          "`toolkit/python/` package, standard library only, implementing `orbits` (circular speed, period, Hohmann transfer)",
+          "A test runner that loads every file in `toolkit/test-vectors/` and checks the Python functions against them",
+          "A CI job in `.github/workflows/verify.yml` that runs it",
+          "README section on keeping JavaScript and Python in step: new vectors go in once and both languages must pass them"
+        ],
+        "referenceNote": "",
+        "referenceRows": [],
+        "verification": [
+          "All existing vectors pass in Python with the same tolerances",
+          "The CI job passes"
+        ],
+        "skills": [
+          "Python",
+          "testing"
+        ],
+        "difficulty": "Intermediate",
+        "effort": "A few days",
+        "requirement": null
+      }
+    },
+    {
+      "id": "skybridge-12",
+      "repo": "skybridge",
+      "number": 12,
+      "title": "Verification: run the SGP4 harness against python-sgp4 and satellite.js",
+      "url": "https://github.com/ELION-Global/skybridge/issues/12",
+      "createdAt": "2026-12-02T17:35:48Z",
+      "updatedAt": "2026-12-03T05:30:43Z",
+      "comments": 0,
+      "assignees": [],
+      "labels": [
+        "help wanted",
+        "type: task",
+        "area: verification"
+      ],
+      "structured": true,
+      "fields": {
+        "summary": "The SGP4 verification proves a C++ build of Vallado's SGP4 against the official Fortran, MATLAB and Java outputs (within 0.12 mm over 666 state vectors on Linux CI). Engineers mostly use SGP4 through libraries; the same harness can verify the two most popular ones.",
+        "deliverable": [
+          "A driver for the `sgp4` Python package that writes output in the `out/tcppver.out` format (WGS-72, AFSPC mode, as the official driver uses)",
+          "The same for `satellite.js` (JavaScript)",
+          "A results table per library in the README, with library version and date run"
+        ],
+        "referenceNote": "",
+        "referenceRows": [],
+        "verification": [
+          "`verify_sgp4.py` compares each library's output unchanged and passes, or every disagreement is investigated and explained",
+          "Library bugs are reported upstream and linked"
+        ],
+        "skills": [
+          "Python",
+          "JavaScript",
+          "astrodynamics"
+        ],
+        "difficulty": "Intermediate",
+        "effort": "A few days",
+        "requirement": null
+      }
+    },
+    {
+      "id": "skybridge-11",
+      "repo": "skybridge",
+      "number": 11,
+      "title": "Toolkit: Lambert solver (transfer between two positions in a given time)",
+      "url": "https://github.com/ELION-Global/skybridge/issues/11",
+      "createdAt": "2026-12-02T17:35:46Z",
+      "updatedAt": "2026-12-03T05:30:41Z",
+      "comments": 0,
+      "assignees": [],
+      "labels": [
+        "help wanted",
+        "type: research",
+        "area: toolkit"
+      ],
+      "structured": true,
+      "fields": {
+        "summary": "Lambert's problem (find the orbit connecting two position vectors in a given time) underlies rendezvous targeting, interplanetary trajectories and transfer planning. This is the toolkit's first advanced algorithm.",
+        "deliverable": [
+          "`lambert(r1Km, r2Km, timeOfFlightS, { prograde = true })` returning departure and arrival velocity vectors in km/s",
+          "Universal-variable formulation or Izzo's method, with the choice explained in the pull request",
+          "Documentation of the singular 180° case and how the solver handles it"
+        ],
+        "referenceNote": "",
+        "referenceRows": [],
+        "verification": [
+          "Reproduce at least one published worked example, cite it, and add it as a reference vector",
+          "Self-consistency test: propagate the departure state for the time of flight with a two-body propagator; it must arrive within 1 m of r2",
+          "`cd toolkit && npm test` passes in CI"
+        ],
+        "skills": [
+          "JavaScript",
+          "astrodynamics",
+          "numerical methods"
+        ],
+        "difficulty": "Advanced",
+        "effort": "A week or more",
+        "requirement": null
+      }
+    },
+    {
+      "id": "skybridge-10",
+      "repo": "skybridge",
+      "number": 10,
+      "title": "Toolkit: RF link budget (free-space path loss, EIRP, Eb/N0)",
+      "url": "https://github.com/ELION-Global/skybridge/issues/10",
+      "createdAt": "2026-12-02T17:35:44Z",
+      "updatedAt": "2026-12-03T05:30:39Z",
+      "comments": 0,
+      "assignees": [],
+      "labels": [
+        "help wanted",
+        "type: task",
+        "area: toolkit"
+      ],
+      "structured": true,
+      "fields": {
+        "summary": "Every spacecraft has to talk to the ground. A link budget answers whether the signal closes, and with what margin.",
+        "deliverable": [
+          "`freeSpacePathLossDb(distanceKm, frequencyMHz)`: FSPL = 20·log₁₀(d) + 20·log₁₀(f) + 32.44, with d in km and f in MHz",
+          "`linkMarginDb({ eirpDbW, pathLossDb, otherLossesDb, gOverTDbK, dataRateBps, requiredEbN0Db })` with Eb/N0 = EIRP − L + G/T − k − 10·log₁₀(R_b) and k = −228.6 dBW/K/Hz"
+        ],
+        "referenceNote": "Values computed independently by a maintainer from the closed-form equations. Confirm them against a published source and cite it in your vectors.",
+        "referenceRows": [
+          {
+            "case": "FSPL, 1000 km at 437 MHz (UHF amateur band)",
+            "expected": "145.25 dB"
+          },
+          {
+            "case": "FSPL, 2000 km at 2245 MHz (S-band)",
+            "expected": "165.485 dB"
+          }
+        ],
+        "verification": [
+          "Reference vectors in `toolkit/test-vectors/` with cited, implementation-independent sources",
+          "Catalogue entry complete (contract test passes)",
+          "`cd toolkit && npm test` passes in CI",
+          "At least one vector from a published worked link budget, cited"
+        ],
+        "skills": [
+          "JavaScript",
+          "RF engineering"
+        ],
+        "difficulty": "Intermediate",
+        "effort": "A few days",
+        "requirement": null
+      }
+    },
+    {
+      "id": "skybridge-9",
+      "repo": "skybridge",
+      "number": 9,
+      "title": "Toolkit: ground-station visibility (maximum pass duration)",
+      "url": "https://github.com/ELION-Global/skybridge/issues/9",
+      "createdAt": "2026-12-02T17:35:41Z",
+      "updatedAt": "2026-12-03T05:30:37Z",
+      "comments": 0,
+      "assignees": [],
+      "labels": [
+        "good first issue",
+        "type: task",
+        "area: toolkit"
+      ],
+      "structured": true,
+      "fields": {
+        "summary": "How long a ground station can talk to a satellite on its best pass drives communication and operations planning.",
+        "deliverable": [
+          "`maxPassDuration(altitudeKm, minElevationDeg)`: duration of an overhead pass of a circular orbit, in seconds, assuming a non-rotating Earth (state this in the catalogue assumptions)",
+          "Earth central angle: λ = arccos(R⊕·cos ε / r) − ε"
+        ],
+        "referenceNote": "Values computed independently by a maintainer from the closed-form equations. Confirm them against a published source and cite it in your vectors. Non-rotating Earth.",
+        "referenceRows": [
+          {
+            "case": "400 km, 10° elevation mask",
+            "expected": "6.209 min"
+          },
+          {
+            "case": "800 km, 10° elevation mask",
+            "expected": "10.619 min"
+          }
+        ],
+        "verification": [
+          "Reference vectors in `toolkit/test-vectors/` with cited, implementation-independent sources",
+          "Catalogue entry complete (contract test passes)",
+          "`cd toolkit && npm test` passes in CI",
+          "Follow-up welcome: include Earth's rotation"
+        ],
+        "skills": [
+          "JavaScript",
+          "geometry"
+        ],
+        "difficulty": "Starter",
+        "effort": "A few hours",
+        "requirement": null
+      }
+    },
+    {
+      "id": "skybridge-8",
+      "repo": "skybridge",
+      "number": 8,
+      "title": "Toolkit: rendezvous phasing (lead angle, wait time, synodic period)",
+      "url": "https://github.com/ELION-Global/skybridge/issues/8",
+      "createdAt": "2026-12-02T17:35:39Z",
+      "updatedAt": "2026-12-03T05:30:36Z",
+      "comments": 0,
+      "assignees": [],
+      "labels": [
+        "help wanted",
+        "type: task",
+        "area: toolkit"
+      ],
+      "structured": true,
+      "fields": {
+        "summary": "Rendezvous is central to SKYBRIDGE: a chaser must leave at the right moment to arrive where the target will be.",
+        "deliverable": [
+          "`phasingLeadAngle(chaserAltitudeKm, targetAltitudeKm)`: how far ahead the target must be at departure, in degrees",
+          "`synodicPeriod(altitude1Km, altitude2Km)`: time between repeated phasing opportunities",
+          "`waitTime(currentPhaseDeg, chaserAltitudeKm, targetAltitudeKm)`: time until the next departure window"
+        ],
+        "referenceNote": "Values computed independently by a maintainer from the closed-form equations. Confirm them against a published source and cite it in your vectors. Coplanar Hohmann transfer between circular orbits.",
+        "referenceRows": [
+          {
+            "case": "Chaser 200 km to target 400 km: required lead angle",
+            "expected": "3.969°"
+          },
+          {
+            "case": "Same: transfer time",
+            "expected": "45.26 min"
+          },
+          {
+            "case": "Synodic period, 200 km vs 400 km",
+            "expected": "33.5725 h"
+          }
+        ],
+        "verification": [
+          "Reference vectors in `toolkit/test-vectors/` with cited, implementation-independent sources",
+          "Catalogue entry complete (contract test passes)",
+          "`cd toolkit && npm test` passes in CI"
+        ],
+        "skills": [
+          "JavaScript",
+          "orbital mechanics"
+        ],
+        "difficulty": "Intermediate",
+        "effort": "A few days",
+        "requirement": null
+      }
+    },
+    {
+      "id": "skybridge-7",
+      "repo": "skybridge",
+      "number": 7,
+      "title": "Toolkit: bi-elliptic transfer and when it beats Hohmann",
+      "url": "https://github.com/ELION-Global/skybridge/issues/7",
+      "createdAt": "2026-12-02T17:35:37Z",
+      "updatedAt": "2026-12-03T05:30:34Z",
+      "comments": 0,
+      "assignees": [],
+      "labels": [
+        "help wanted",
+        "type: task",
+        "area: toolkit"
+      ],
+      "structured": true,
+      "fields": {
+        "summary": "For large orbit-radius ratios a three-burn bi-elliptic transfer uses less delta-v than Hohmann, at the cost of much longer flight time. A transport planner needs both options.",
+        "deliverable": [
+          "`biEllipticTransfer(fromAltitudeKm, toAltitudeKm, intermediateAltitudeKm)` returning the three burns, total delta-v and total transfer time"
+        ],
+        "referenceNote": "Values computed independently by a maintainer from the closed-form equations. Confirm them against a published source and cite it in your vectors. Normalised: r₁ = 1, μ = 1, Δv in units of the initial circular speed.",
+        "referenceRows": [
+          {
+            "case": "Hohmann Δv at r₂/r₁ = 15",
+            "expected": "0.536218"
+          },
+          {
+            "case": "Bi-elliptic at r₂/r₁ = 15, r_b/r₁ = 30",
+            "expected": "0.533858 (cheaper than Hohmann)"
+          },
+          {
+            "case": "Crossover ratio, Hohmann equals bi-elliptic with r_b → ∞",
+            "expected": "11.9388 (classic textbook value ≈ 11.94)"
+          }
+        ],
+        "verification": [
+          "Reference vectors in `toolkit/test-vectors/` with cited, implementation-independent sources",
+          "Catalogue entry complete (contract test passes)",
+          "`cd toolkit && npm test` passes in CI"
+        ],
+        "skills": [
+          "JavaScript",
+          "orbital mechanics"
+        ],
+        "difficulty": "Intermediate",
+        "effort": "A few days",
+        "requirement": null
+      }
+    },
+    {
+      "id": "skybridge-6",
+      "repo": "skybridge",
+      "number": 6,
+      "title": "Toolkit: Tsiolkovsky rocket equation (mass ratio and propellant fraction)",
+      "url": "https://github.com/ELION-Global/skybridge/issues/6",
+      "createdAt": "2026-12-02T17:35:34Z",
+      "updatedAt": "2026-12-03T05:30:32Z",
+      "comments": 0,
+      "assignees": [],
+      "labels": [
+        "good first issue",
+        "type: task",
+        "area: toolkit"
+      ],
+      "structured": true,
+      "fields": {
+        "summary": "Delta-v means nothing to a vehicle designer until it becomes propellant mass. This turns every delta-v the toolkit computes into a mass budget.",
+        "deliverable": [
+          "`massRatio(deltaVKmS, ispS)`: m₀/m_f = exp(Δv / (Isp·g₀)), with g₀ = 9.80665 m/s²",
+          "`propellantFraction(deltaVKmS, ispS)`: 1 − m_f/m₀",
+          "`deltaVFromMassRatio(massRatio, ispS)`: the inverse"
+        ],
+        "referenceNote": "Values computed independently by a maintainer from the closed-form equations. Confirm them against a published source and cite it in your vectors.",
+        "referenceRows": [
+          {
+            "case": "Δv = 3.93186 km/s (200 km to GEO Hohmann), Isp = 320 s",
+            "expected": "m₀/m_f = 3.5006, propellant fraction = 0.7143"
+          },
+          {
+            "case": "Δv = 0",
+            "expected": "m₀/m_f = 1 exactly"
+          }
+        ],
+        "verification": [
+          "Reference vectors in `toolkit/test-vectors/` with cited, implementation-independent sources",
+          "Catalogue entry complete (contract test passes)",
+          "`cd toolkit && npm test` passes in CI"
+        ],
+        "skills": [
+          "JavaScript",
+          "propulsion basics"
+        ],
+        "difficulty": "Starter",
+        "effort": "A few hours",
+        "requirement": null
+      }
+    },
+    {
+      "id": "skybridge-5",
+      "repo": "skybridge",
+      "number": 5,
+      "title": "Toolkit: plane-change delta-v (pure and combined with a Hohmann burn)",
+      "url": "https://github.com/ELION-Global/skybridge/issues/5",
+      "createdAt": "2026-12-02T17:35:31Z",
+      "updatedAt": "2026-12-03T05:30:30Z",
+      "comments": 0,
+      "assignees": [],
+      "labels": [
+        "good first issue",
+        "type: task",
+        "area: toolkit"
+      ],
+      "structured": true,
+      "fields": {
+        "summary": "Changing an orbit's inclination is one of the most expensive manoeuvres in spaceflight, and SKYBRIDGE logistics depends on budgeting it correctly.",
+        "deliverable": [
+          "`planeChangeDv(speedKmS, deltaInclinationDeg)`: pure plane change, Δv = 2v·sin(Δi/2)",
+          "`combinedPlaneChangeDv(v1KmS, v2KmS, deltaInclinationDeg)`: single burn changing speed and inclination, Δv = √(v₁² + v₂² − 2v₁v₂·cos Δi)"
+        ],
+        "referenceNote": "Values computed independently by a maintainer from the closed-form equations. Confirm them against a published source and cite it in your vectors.",
+        "referenceRows": [
+          {
+            "case": "Pure 28.5° plane change at GEO (v = 3.07466 km/s)",
+            "expected": "1.5137 km/s"
+          },
+          {
+            "case": "200 km to GEO Hohmann with 28.5° removed at apogee, combined with circularisation",
+            "expected": "1.8365 km/s (total mission 4.2911 km/s)"
+          }
+        ],
+        "verification": [
+          "Reference vectors in `toolkit/test-vectors/` with cited, implementation-independent sources",
+          "Catalogue entry complete (contract test passes)",
+          "`cd toolkit && npm test` passes in CI"
+        ],
+        "skills": [
+          "JavaScript",
+          "orbital mechanics"
+        ],
+        "difficulty": "Starter",
+        "effort": "A few hours",
+        "requirement": null
+      }
+    },
+    {
+      "id": "love-2",
+      "repo": "love",
+      "number": 2,
+      "title": "Research brief: long-duration orbital vehicle subsystem challenges",
+      "url": "https://github.com/ELION-Global/love/issues/2",
+      "createdAt": "2026-08-26T19:11:09Z",
+      "updatedAt": "2026-08-26T19:11:09Z",
+      "comments": 0,
+      "assignees": [],
+      "labels": [
+        "good first issue",
+        "type: research"
+      ],
+      "structured": false,
+      "fields": {
+        "summary": "Phase: A (mission definition) · Type: research",
+        "deliverable": [],
+        "referenceNote": "",
+        "referenceRows": [],
+        "verification": [],
+        "skills": [],
+        "difficulty": "Starter",
+        "effort": null,
+        "requirement": null
+      }
+    },
+    {
+      "id": "love-1",
+      "repo": "love",
+      "number": 1,
+      "title": "Define what \"for Everyone\" means operationally: design values to requirements",
+      "url": "https://github.com/ELION-Global/love/issues/1",
+      "createdAt": "2026-08-26T19:11:07Z",
+      "updatedAt": "2026-08-26T19:11:07Z",
+      "comments": 0,
+      "assignees": [],
+      "labels": [
+        "help wanted",
+        "type: research"
+      ],
+      "structured": false,
+      "fields": {
+        "summary": "Phase: A (mission definition) · Type: research / requirements",
+        "deliverable": [],
+        "referenceNote": "",
+        "referenceRows": [],
+        "verification": [],
+        "skills": [],
+        "difficulty": null,
+        "effort": null,
+        "requirement": null
+      }
+    },
+    {
+      "id": "skybridge-3",
+      "repo": "skybridge",
+      "number": 3,
+      "title": "Research brief: reusable orbital transportation concepts overview",
+      "url": "https://github.com/ELION-Global/skybridge/issues/3",
+      "createdAt": "2026-08-26T19:11:00Z",
+      "updatedAt": "2026-08-26T19:11:00Z",
+      "comments": 0,
+      "assignees": [],
+      "labels": [
+        "good first issue",
+        "type: research"
+      ],
+      "structured": false,
+      "fields": {
+        "summary": "Phase: A (mission architecture) · Type: research",
+        "deliverable": [],
+        "referenceNote": "",
+        "referenceRows": [],
+        "verification": [],
+        "skills": [],
+        "difficulty": "Starter",
+        "effort": null,
+        "requirement": null
+      }
+    },
+    {
+      "id": "skybridge-2",
+      "repo": "skybridge",
+      "number": 2,
+      "title": "Draft Phase-A mission architecture: transportation problem, use cases, mission classes",
+      "url": "https://github.com/ELION-Global/skybridge/issues/2",
+      "createdAt": "2026-08-26T19:10:59Z",
+      "updatedAt": "2026-08-26T19:10:59Z",
+      "comments": 0,
+      "assignees": [],
+      "labels": [
+        "help wanted",
+        "type: research"
+      ],
+      "structured": false,
+      "fields": {
+        "summary": "Phase: A (mission architecture) · Type: research / systems",
+        "deliverable": [],
+        "referenceNote": "",
+        "referenceRows": [],
+        "verification": [],
+        "skills": [],
+        "difficulty": null,
+        "effort": null,
+        "requirement": null
+      }
+    },
+    {
+      "id": "skybridge-1",
+      "repo": "skybridge",
+      "number": 1,
+      "title": "Research brief: survey of autonomous rendezvous & docking approaches",
+      "url": "https://github.com/ELION-Global/skybridge/issues/1",
+      "createdAt": "2026-08-26T19:10:57Z",
+      "updatedAt": "2026-08-26T19:10:57Z",
+      "comments": 0,
+      "assignees": [],
+      "labels": [
+        "good first issue",
+        "type: research"
+      ],
+      "structured": false,
+      "fields": {
+        "summary": "Phase: A (mission architecture) · Type: research",
+        "deliverable": [],
+        "referenceNote": "",
+        "referenceRows": [],
+        "verification": [],
+        "skills": [],
+        "difficulty": "Starter",
+        "effort": null,
+        "requirement": null
+      }
+    },
+    {
+      "id": "elion-web-14",
+      "repo": "elion-web",
+      "number": 14,
+      "title": "Add a test asserting canonical URL and Open Graph metadata output",
+      "url": "https://github.com/ELION-Global/elion-web/issues/14",
+      "createdAt": "2026-08-24T14:30:53Z",
+      "updatedAt": "2026-08-24T14:30:53Z",
+      "comments": 0,
+      "assignees": [],
+      "labels": [
+        "good first issue",
+        "area: web",
+        "type: task"
+      ],
+      "structured": false,
+      "fields": {
+        "summary": "Add a test that guards the site's SEO/metadata output, so a future change can't silently break the canonical URL or social sharing tags.",
+        "deliverable": [],
+        "referenceNote": "",
+        "referenceRows": [],
+        "verification": [],
+        "skills": [],
+        "difficulty": "Starter",
+        "effort": null,
+        "requirement": null
+      }
+    },
+    {
+      "id": "elion-web-13",
+      "repo": "elion-web",
+      "number": 13,
+      "title": "Set up a basic internationalization (i18n) structure for the homepage tagline",
+      "url": "https://github.com/ELION-Global/elion-web/issues/13",
+      "createdAt": "2026-08-24T14:30:52Z",
+      "updatedAt": "2026-08-24T14:30:52Z",
+      "comments": 0,
+      "assignees": [],
+      "labels": [
+        "help wanted",
+        "area: web",
+        "type: task"
+      ],
+      "structured": false,
+      "fields": {
+        "summary": "Lay the groundwork for translating the site by extracting the homepage hero/tagline copy into a structured, translatable form. ELION is international, so this matters — but keep it lightweight: no heavy i18n framework yet, just a clean structure we can grow.",
+        "deliverable": [],
+        "referenceNote": "",
+        "referenceRows": [],
+        "verification": [],
+        "skills": [],
+        "difficulty": null,
+        "effort": null,
+        "requirement": null
+      }
+    },
+    {
+      "id": "elion-web-11",
+      "repo": "elion-web",
+      "number": 11,
+      "title": "Accessibility review and fixes for the Mission page",
+      "url": "https://github.com/ELION-Global/elion-web/issues/11",
+      "createdAt": "2026-08-24T14:30:43Z",
+      "updatedAt": "2026-08-24T14:30:43Z",
+      "comments": 0,
+      "assignees": [],
+      "labels": [
+        "good first issue",
+        "help wanted",
+        "area: web",
+        "type: task"
+      ],
+      "structured": false,
+      "fields": {
+        "summary": "Do an accessibility review of the Mission page (`/mission`) and fix the clear issues.",
+        "deliverable": [],
+        "referenceNote": "",
+        "referenceRows": [],
+        "verification": [],
+        "skills": [],
+        "difficulty": "Starter",
+        "effort": null,
+        "requirement": null
+      }
+    },
+    {
+      "id": "elion-web-10",
+      "repo": "elion-web",
+      "number": 10,
+      "title": "Add a \"Getting started: run the site locally\" section to the README",
+      "url": "https://github.com/ELION-Global/elion-web/issues/10",
+      "createdAt": "2026-08-24T14:30:41Z",
+      "updatedAt": "2026-08-24T14:30:41Z",
+      "comments": 0,
+      "assignees": [],
+      "labels": [
+        "good first issue",
+        "type: docs",
+        "area: web"
+      ],
+      "structured": false,
+      "fields": {
+        "summary": "New contributors need a clear, accurate way to run the site locally. Add a \"Getting started: run the site locally\" section to `README.md`.",
+        "deliverable": [],
+        "referenceNote": "",
+        "referenceRows": [],
+        "verification": [],
+        "skills": [],
+        "difficulty": "Starter",
+        "effort": null,
+        "requirement": null
+      }
     }
   ],
   "contributors": [

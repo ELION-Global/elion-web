@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/metadata'
 import { Button } from '@/components/ui/Button'
+import { SmartLink } from '@/components/ui/SmartLink'
 import { COMMUNITY_LINKS, JOIN_STEPS } from '@/content/community'
 
 export const metadata: Metadata = buildMetadata({
@@ -39,15 +40,12 @@ export default function JoinPage() {
               <div>
                 <h2 className="text-sm font-semibold text-silver-100 mb-1">{step.title}</h2>
                 <p className="text-sm text-silver-400 leading-relaxed mb-2">{step.description}</p>
-                <a
+                <SmartLink
                   href={step.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="text-sm font-medium text-gold-400 hover:text-gold-300 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elion-blue rounded"
                 >
                   {step.linkLabel}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
+                </SmartLink>
               </div>
             </li>
           ))}
