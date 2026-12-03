@@ -12,6 +12,7 @@
 // outage or rate limit can never break a deployment.
 
 import { readFile, writeFile } from 'node:fs/promises'
+import { fallbackSummary, parseWorkUnitBody } from './lib/work-units.mjs'
 
 const ORG = 'ELION-Global'
 const REPOS = ['elion-web', 'skybridge', 'love']
@@ -27,7 +28,12 @@ const LOGIN_PATTERN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/
 const URL_PREFIX = `https://github.com/${ORG}/`
 const MAX_ACTIVITY = 8
 const MAX_TASKS = 6
+const MAX_WORK_UNITS = 60
 const MAX_TITLE_LENGTH = 140
+const CONTRIBUTOR_LABELS = new Set(['good first issue', 'help wanted'])
+
+// ELION Work Unit id: stable, provider-neutral form of "<repo>#<number>".
+const workUnitId = (repo, number) => `${repo}-${number}`
 
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || ''
 const headers = {
@@ -101,6 +107,7 @@ function memberIssueActivity(repo, issues) {
     .map((issue) => ({
       kind: 'task',
       repo,
+      workUnitId: workUnitId(repo, issue.number),
       title: cleanTitle(issue.title),
       url: issue.html_url,
       actor: issue.user.login,
@@ -114,10 +121,46 @@ function starterTasks(repo, issues) {
     .filter((issue) => !issue.assignee)
     .map((issue) => ({
       repo,
+      workUnitId: workUnitId(repo, issue.number),
       title: cleanTitle(issue.title),
       url: issue.html_url,
       date: issue.created_at,
     }))
+}
+
+// Contributor-facing work, authored by trusted maintainers. Structured fields
+// come from the Work Unit form; older issues fall back to a plain summary.
+function workUnits(repo, issues) {
+  return issues
+    .filter((issue) => isTrusted(issue.author_association, issue.user.login))
+    .filter((issue) => issue.labels.some((label) => CONTRIBUTOR_LABELS.has(label.name)))
+    .map((issue) => {
+      const fields = parseWorkUnitBody(issue.body)
+      return {
+        id: workUnitId(repo, issue.number),
+        repo,
+        number: issue.number,
+        title: cleanTitle(issue.title),
+        url: issue.html_url,
+        createdAt: issue.created_at,
+        updatedAt: issue.updated_at,
+        comments: issue.comments,
+        assignees: (issue.assignees ?? []).map((user) => user.login).filter((login) => LOGIN_PATTERN.test(login)),
+        labels: issue.labels.map((label) => label.name).filter((name) => /^[\w :.-]{1,40}$/.test(name)),
+        structured: fields !== null,
+        fields: fields ?? {
+          summary: fallbackSummary(issue.body),
+          deliverable: [],
+          referenceNote: '',
+          referenceRows: [],
+          verification: [],
+          skills: [],
+          difficulty: issue.labels.some((label) => label.name === 'good first issue') ? 'Starter' : null,
+          effort: null,
+          requirement: null,
+        },
+      }
+    })
 }
 
 async function memberDiscussions() {
@@ -153,11 +196,13 @@ const byNewest = (a, b) => Date.parse(b.date) - Date.parse(a.date)
 async function buildSnapshot() {
   const activity = []
   const tasks = []
+  const units = []
 
   for (const repo of REPOS) {
     const [merged, issues] = await Promise.all([mergedPullRequests(repo), openIssues(repo)])
     activity.push(...merged, ...memberIssueActivity(repo, issues))
     tasks.push(...starterTasks(repo, issues))
+    units.push(...workUnits(repo, issues))
   }
   activity.push(...(await memberDiscussions()))
 
@@ -175,6 +220,7 @@ async function buildSnapshot() {
     generatedAt: new Date().toISOString(),
     activity: activity.slice(0, MAX_ACTIVITY),
     starterTasks: tasks.slice(0, MAX_TASKS),
+    workUnits: units.sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)).slice(0, MAX_WORK_UNITS),
     contributors,
   }
 }

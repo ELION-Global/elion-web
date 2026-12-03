@@ -30,6 +30,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          submodules: true
+        with:
           ref: ${{ inputs.git_ref || github.sha }}
           fetch-depth: 1
       - id: release

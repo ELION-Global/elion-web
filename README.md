@@ -41,11 +41,14 @@ More will open as they take shape. Anyone can propose a project in [Discussions]
 **Prerequisites:** Node.js **20.19.0** or newer (20.9+ required). That's all — no database, no API keys, no accounts.
 
 ```bash
-git clone https://github.com/ELION-Global/elion-web.git
+git clone --recurse-submodules https://github.com/ELION-Global/elion-web.git
 cd elion-web
 npm ci
 npm run dev
 ```
+
+Already cloned without `--recurse-submodules`? Run `git submodule update --init` once. The
+SKYBRIDGE Mission Toolkit lives in `vendor/skybridge` and powers the Tools and Verification pages.
 
 Then open <http://localhost:3000>.
 
@@ -88,6 +91,7 @@ All four should pass. If something fails and you can't tell why, open the PR any
 - `public/branding/` — **brand assets. Please don't modify these**; the logo is treated as an immutable asset. Need a visual change? Open an issue and we'll discuss it.
 - `tests/` — automated tests
 - `scripts/` — build, static-export and verification scripts
+- `vendor/skybridge/` — the [SKYBRIDGE](https://github.com/ELION-Global/skybridge) repository as a git submodule, pinned to an exact commit. The website imports the Mission Toolkit from here; it never keeps its own copy of a tool. Update it through the Dependabot pull request, whose CI re-runs every reference check.
 
 Deployment notes live in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md); quality gates and the performance budget in [`docs/QUALITY.md`](docs/QUALITY.md).
 

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { buildMetadata } from '@/lib/metadata'
 import { Button } from '@/components/ui/Button'
+import { SmartLink } from '@/components/ui/SmartLink'
 import { COMMUNITY_LINKS, STARTER_TASKS } from '@/content/community'
 
 export const metadata: Metadata = buildMetadata({
@@ -31,16 +32,13 @@ const channels = [
 function ExternalCard({ name, description, href }: { name: string; description: string; href: string }) {
   return (
     <li>
-      <a
+      <SmartLink
         href={href}
-        target="_blank"
-        rel="noopener noreferrer"
         className="block h-full card-surface p-6 hover:border-silver-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elion-blue"
       >
         <span className="block text-base font-semibold text-silver-100 mb-2">{name}</span>
         <span className="block text-sm text-silver-400 leading-relaxed">{description}</span>
-        <span className="sr-only"> (opens in a new tab)</span>
-      </a>
+      </SmartLink>
     </li>
   )
 }

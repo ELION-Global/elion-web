@@ -18,3 +18,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+  # The SKYBRIDGE toolkit (vendor/skybridge). Each update is a pull request whose
+  # CI re-runs every reference vector before the website can publish it.
+  - package-ecosystem: gitsubmodule
+    directory: /
+    schedule:
+      interval: daily

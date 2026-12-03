@@ -1,6 +1,21 @@
 ﻿# ELION Platform Build Plan: everything on the ELION website
 
-**Status: APPROVED by the owner on 2026-12-03. Phase A in progress.**
+**Status: APPROVED by the owner on 2026-12-03. Phase A delivered on 2026-12-03; Phase B next.**
+
+### Phase A delivery notes
+
+- Delivered: SKYBRIDGE submodule and Dependabot updates; `/tools` hub and auto-generated
+  tool pages (calculator, KaTeX equations, assumptions, build-time proof table, code snippet,
+  shareable URL, JSON export); `/verification` with SGP4 re-verified on every Pages build;
+  `/work` and `/work/[id]` from structured Work Units; status badges; new navigation;
+  program pages showing tools, verification and open work.
+- Deferred to Phase B: per-route JavaScript budgets (the global budget still applies and
+  passes); "show your work" step-by-step values on tool pages; `/updates` (merged work and
+  discussions in the live feed still link to GitHub until then); a Python snippet (with the
+  Python port).
+- New tool modules must be registered in two loaders (`src/lib/toolkit-server.ts` and
+  `ToolCalculator`); the site's `toolkit-vectors` test fails with instructions if one is
+  missing.
 Owner: Jissal Gigi · Prepared: 2026-12-03
 
 ## 1. The goal in one sentence

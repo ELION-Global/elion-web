@@ -9,6 +9,8 @@ export type ActivityKind = 'merged' | 'task' | 'discussion'
 export interface ActivityItem {
   kind: ActivityKind
   repo: string
+  /** Present for tasks: links to the site's own Work Unit page. */
+  workUnitId?: string
   title: string
   url: string
   actor: string
@@ -17,15 +19,47 @@ export interface ActivityItem {
 
 export interface StarterTask {
   repo: string
+  workUnitId: string
   title: string
   url: string
   date: string
+}
+
+export type Difficulty = 'Starter' | 'Intermediate' | 'Advanced'
+
+export interface WorkUnitFields {
+  summary: string
+  deliverable: string[]
+  referenceNote: string
+  referenceRows: { case: string; expected: string }[]
+  verification: string[]
+  skills: string[]
+  difficulty: Difficulty | null
+  effort: string | null
+  requirement: string | null
+}
+
+/** ELION Work Unit (north star §3.3), backed today by a GitHub issue. */
+export interface WorkUnit {
+  id: string
+  repo: string
+  number: number
+  title: string
+  url: string
+  createdAt: string
+  updatedAt: string
+  comments: number
+  assignees: string[]
+  labels: string[]
+  structured: boolean
+  fields: WorkUnitFields
 }
 
 export interface LiveSnapshot {
   generatedAt: string
   activity: ActivityItem[]
   starterTasks: StarterTask[]
+  workUnits: WorkUnit[]
   contributors: string[]
 }
 
@@ -41,6 +75,10 @@ const REPO_LABELS: Record<string, string> = {
   'elion-web': 'Website',
   skybridge: 'SKYBRIDGE',
   love: 'LOVE',
+}
+
+export function workUnitById(id: string): WorkUnit | undefined {
+  return LIVE.workUnits.find((unit) => unit.id === id)
 }
 
 export function repoLabel(repo: string): string {

@@ -1,7 +1,8 @@
 import { Button } from '@/components/ui/Button'
 import { RelativeTime } from '@/components/ui/RelativeTime'
 import { COMMUNITY_LINKS } from '@/content/community'
-import { ACTIVITY_LABELS, LIVE, repoLabel, type ActivityKind } from '@/lib/live-data'
+import { ACTIVITY_LABELS, LIVE, repoLabel, workUnitById, type ActivityKind } from '@/lib/live-data'
+import { SmartLink } from '@/components/ui/SmartLink'
 
 const KIND_STYLES: Record<ActivityKind, string> = {
   merged: 'bg-gold-400',
@@ -9,13 +10,9 @@ const KIND_STYLES: Record<ActivityKind, string> = {
   discussion: 'bg-silver-300',
 }
 
-function ExternalLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
-      {children}
-      <span className="sr-only"> (opens in a new tab)</span>
-    </a>
-  )
+// On-site page when one exists (Work Units); otherwise the public source.
+function siteHref(workUnitId: string | undefined, fallback: string): string {
+  return workUnitId && workUnitById(workUnitId) ? `/work/${workUnitId}` : fallback
 }
 
 export function LiveWorkshopSection() {
@@ -61,12 +58,12 @@ export function LiveWorkshopSection() {
                       {ACTIVITY_LABELS[item.kind]} · {repoLabel(item.repo)} ·{' '}
                       <RelativeTime dateTime={item.date} />
                     </p>
-                    <ExternalLink
-                      href={item.url}
+                    <SmartLink
+                      href={siteHref(item.workUnitId, item.url)}
                       className="text-sm font-medium text-silver-100 hover:text-gold-300 leading-snug focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elion-blue rounded"
                     >
                       {item.title}
-                    </ExternalLink>
+                    </SmartLink>
                     <p className="text-xs text-silver-500 mt-0.5">by @{item.actor}</p>
                   </li>
                 ))}
@@ -87,12 +84,12 @@ export function LiveWorkshopSection() {
                       <p className="text-2xs font-mono uppercase tracking-wider text-elion-blue-light mb-0.5">
                         {repoLabel(task.repo)}
                       </p>
-                      <ExternalLink
-                        href={task.url}
+                      <SmartLink
+                        href={siteHref(task.workUnitId, task.url)}
                         className="text-sm text-silver-200 hover:text-gold-300 leading-snug focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elion-blue rounded"
                       >
                         {task.title}
-                      </ExternalLink>
+                      </SmartLink>
                     </li>
                   ))}
                 </ul>
@@ -105,7 +102,7 @@ export function LiveWorkshopSection() {
                 <ul className="flex flex-wrap gap-2">
                   {contributors.map((login) => (
                     <li key={login}>
-                      <ExternalLink
+                      <SmartLink
                         href={`https://github.com/${login}`}
                         className="inline-flex items-center gap-2 pl-1 pr-3 py-1 rounded-full bg-space-700 border border-space-600 text-xs text-silver-200 hover:border-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elion-blue"
                       >
@@ -116,7 +113,7 @@ export function LiveWorkshopSection() {
                           {login.slice(0, 1)}
                         </span>
                         @{login}
-                      </ExternalLink>
+                      </SmartLink>
                     </li>
                   ))}
                 </ul>
@@ -131,8 +128,8 @@ export function LiveWorkshopSection() {
             Refreshed from GitHub · <RelativeTime dateTime={generatedAt} />
           </p>
           <div className="flex flex-wrap gap-3">
-            <Button href="/join" variant="primary" size="sm">
-              Take a task
+            <Button href="/work" variant="primary" size="sm">
+              See all open work
             </Button>
             <Button href={COMMUNITY_LINKS.discussions} variant="secondary" size="sm">
               Join the discussion

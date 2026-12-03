@@ -33,6 +33,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          submodules: true
 
       - uses: actions/setup-node@v7
         with:
@@ -47,6 +49,18 @@ jobs:
         run: node scripts/fetch-live-data.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Re-prove SGP4 against the three official references on this runner and
+      # publish the result. A failed verification fails the deploy, so the
+      # site can never show a verification that did not just pass.
+      - name: Re-verify SGP4 and export the results for the site
+        working-directory: vendor/skybridge/verification/sgp4
+        run: |
+          mkdir -p out
+          g++ -O2 -std=c++11 -Ivendor -o sgp4ver sgp4ver.cpp vendor/SGP4.cpp
+          ./sgp4ver vendor/SGP4-VER.TLE out/tcppver.out
+          python3 verify_sgp4.py
+          python3 export_results.py "$GITHUB_WORKSPACE/src/content/sgp4-verification.json" "GCC $(gcc -dumpfullversion) (Linux, website build)"
 
       # A project site is served from /<repo>/, so the canonical URL and the
       # asset base path both carry that prefix.

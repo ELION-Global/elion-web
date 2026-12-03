@@ -1,0 +1,3 @@
+[submodule "vendor/skybridge"]
+	path = vendor/skybridge
+	url = https://github.com/ELION-Global/skybridge.git

@@ -1,0 +1,382 @@
+{
+  "generatedAt": "2026-12-03T05:28:51+00:00",
+  "build": {
+    "compiler": "MinGW-w64 GCC (Windows)",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.8"
+  },
+  "tolerance": {
+    "positionKm": 1e-05,
+    "velocityKmS": 1e-08
+  },
+  "ourBuild": {
+    "blocks": 33,
+    "distinctSatellites": 32,
+    "stateVectors": 666,
+    "stoppedEarly": [
+      {
+        "satellite": "22312",
+        "atMinutes": [
+          494.202867
+        ]
+      },
+      {
+        "satellite": "28350",
+        "atMinutes": [
+          1560.0
+        ]
+      },
+      {
+        "satellite": "28872",
+        "atMinutes": [
+          55.0
+        ]
+      },
+      {
+        "satellite": "29141",
+        "atMinutes": [
+          440.0
+        ]
+      },
+      {
+        "satellite": "33333",
+        "atMinutes": [
+          25.0
+        ]
+      },
+      {
+        "satellite": "20413",
+        "atMinutes": [
+          1844345.0
+        ]
+      }
+    ]
+  },
+  "references": [
+    {
+      "name": "Fortran",
+      "statesCompared": 666,
+      "maxPositionKm": 6.999471224844456e-08,
+      "maxVelocityKmS": 0.0,
+      "pass": true
+    },
+    {
+      "name": "MATLAB",
+      "statesCompared": 666,
+      "maxPositionKm": 0.0,
+      "maxVelocityKmS": 0.0,
+      "pass": true
+    },
+    {
+      "name": "Java",
+      "statesCompared": 650,
+      "maxPositionKm": 1.0000803740695119e-08,
+      "maxVelocityKmS": 0.0,
+      "pass": true
+    }
+  ],
+  "satellites": [
+    {
+      "satellite": "5",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "4632",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "6251",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "8195",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "9880",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "9998",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "11801",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "14128",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "16925",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "20413",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 9.998984751291573e-09,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "21897",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "22312",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "22674",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "23177",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "23333",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 6.999471224844456e-08,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "23599",
+      "lyddaneWindowOnly": true,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "24208",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "25954",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "26900",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "26975",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "28057",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "28129",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "28350",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "28623",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "28626",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "28872",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "29141",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "29238",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "88888",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "33333",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "33334",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "33335",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 0.0,
+        "MATLAB": 0.0,
+        "Java": 0.0
+      }
+    },
+    {
+      "satellite": "20413",
+      "lyddaneWindowOnly": false,
+      "maxPositionKm": {
+        "Fortran": 5.999754648655653e-08,
+        "MATLAB": 0.0,
+        "Java": 1.0000803740695119e-08
+      }
+    }
+  ],
+  "lyddaneCase": {
+    "satellite": "23599",
+    "documentedAfterMinutes": 280.5
+  },
+  "pass": true
+}

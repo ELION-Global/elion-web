@@ -1,5 +1,5 @@
 import { copyFile, cp, mkdir, rm, writeFile } from 'node:fs/promises'
-import { spawn } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 
@@ -29,6 +29,10 @@ await mkdir(staticSourceDirectory, { recursive: true })
 for (const directory of ['src', 'public']) {
   await cp(path.join(root, directory), path.join(staticSourceDirectory, directory), { recursive: true })
 }
+// The SKYBRIDGE toolkit is a git submodule (vendor/skybridge); pages import it
+// directly. Only the toolkit is needed for the site build.
+await cp(path.join(root, 'vendor', 'skybridge', 'toolkit'), path.join(staticSourceDirectory, 'vendor', 'skybridge', 'toolkit'), { recursive: true })
+const skybridgeCommit = spawnSync('git', ['-C', path.join(root, 'vendor', 'skybridge'), 'rev-parse', 'HEAD'], { encoding: 'utf8' }).stdout?.trim() || 'unknown'
 for (const file of ['next.config.ts', 'next-env.d.ts', 'package.json', 'postcss.config.mjs', 'tailwind.config.ts', 'tsconfig.json']) {
   await copyFile(path.join(root, file), path.join(staticSourceDirectory, file))
 }
@@ -39,6 +43,7 @@ await run(process.execPath, [nextCli, 'build', '--webpack'], {
   ...process.env,
   npm_config_local_prefix: staticSourceDirectory,
   ELION_BUILD_TARGET: 'static',
+  SKYBRIDGE_COMMIT: skybridgeCommit,
   NEXT_PUBLIC_SITE_URL: siteUrl,
 }, staticSourceDirectory)
 
