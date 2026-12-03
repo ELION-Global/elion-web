@@ -171,3 +171,13 @@ test('personal access requests are never published on the site', async () => {
   const fetcher = await readSource('scripts/fetch-live-data.mjs')
   assert.match(fetcher, /PRIVATE_LABELS = new Set\(\['scope-access-request'\]\)/)
 })
+
+test('product brand and imagery are local files that exist, with attribution', async () => {
+  const projects = await readSource('src/content/projects.ts')
+  const assetPaths = [...projects.matchAll(/(?:mark|image|thumbnail): '(\/[^']+)'/g)].map((match) => match[1])
+  assert.ok(assetPaths.length >= 13, 'product mark plus before/after imagery are declared')
+  for (const assetPath of assetPaths) {
+    await access(new URL(`../public${assetPath}`, import.meta.url), constants.R_OK)
+  }
+  assert.match(projects, /imageryCredit:\s*'Contains modified Copernicus Sentinel data/)
+})
