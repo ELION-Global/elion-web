@@ -380,8 +380,8 @@ export function OrbitExplorer() {
             <p className="text-xs text-silver-500 leading-relaxed">
               Idealised two-body model: circular, coplanar orbits, no drag and no plane change. Real
               missions add margins on top. This is the seed of the open SKYBRIDGE Orbit Planner.{' '}
-              <Link href="/tools" className="text-gold-400 hover:text-gold-300 underline underline-offset-4">
-                Explore all tools
+              <Link href="/console" className="text-gold-400 hover:text-gold-300 underline underline-offset-4">
+                Design full missions in 3D in the Mission Console
               </Link>
               {' or '}
               <Link href="/work" className="text-gold-400 hover:text-gold-300 underline underline-offset-4">

@@ -6,15 +6,11 @@ import { toolById } from '@/lib/toolkit'
 import { toolkitCommit, vectorsForTool } from '@/lib/toolkit-server'
 import { MissionConsole, type ConsoleProof } from '@/components/console/MissionConsole'
 
-export const metadata: Metadata = {
-  ...buildMetadata({
-    title: 'Mission Console',
-    description: 'Design orbital missions directly on a live 3D Earth, computed by the verified SKYBRIDGE toolkit.',
-    path: '/console',
-  }),
-  // Prototype: keep it out of search results until it is approved for release.
-  robots: { index: false, follow: false },
-}
+export const metadata: Metadata = buildMetadata({
+  title: 'Mission Console',
+  description: 'Design orbital missions directly on a live 3D Earth, computed by the verified SKYBRIDGE toolkit.',
+  path: '/console',
+})
 
 // Proof shown under every number: equations typeset at build time (no client
 // KaTeX), assumptions from the catalogue, and the reference checks this build ran.

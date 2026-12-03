@@ -40,14 +40,14 @@ export default function ToolsPage() {
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 mb-16">
           <Link
-            href="/#orbit-explorer"
+            href="/console"
             className="lg:col-span-1 card-surface p-6 border-gold-400/40 hover:border-gold-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elion-blue"
           >
-            <p className="text-2xs font-mono uppercase tracking-widest text-gold-400 mb-2">Interactive</p>
-            <h2 className="text-xl font-bold text-silver-100 mb-2">Orbit Explorer</h2>
+            <p className="text-2xs font-mono uppercase tracking-widest text-gold-400 mb-2">3D · Interactive</p>
+            <h2 className="text-xl font-bold text-silver-100 mb-2">Mission Console</h2>
             <p className="text-sm text-silver-400 leading-relaxed">
-              Move a satellite, watch speed, period and the fuel budget respond, and see why geostationary
-              satellites appear to hover.
+              Design orbital missions on a live 3D Earth: drag orbits, type missions, and see the proof under
+              every number.
             </p>
           </Link>
           <div className="lg:col-span-2 card-surface p-6 grid sm:grid-cols-3 gap-6">

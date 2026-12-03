@@ -278,7 +278,7 @@ export function MissionConsole({ proof }: { proof: ConsoleProof | null }) {
       <header className="absolute top-0 inset-x-0 flex items-center justify-between px-5 py-4 pointer-events-none">
         <div className="flex items-center gap-3 pointer-events-auto">
           <Link href="/" className="text-sm font-semibold tracking-[0.3em] text-silver-100 hover:text-gold-400">ELION</Link>
-          <span className="text-2xs font-mono uppercase tracking-[0.25em] text-silver-500">Mission Console · prototype</span>
+          <span className="text-2xs font-mono uppercase tracking-[0.25em] text-silver-500">Mission Console · beta</span>
         </div>
         <Link href="/" className="pointer-events-auto text-2xs font-mono uppercase tracking-wider text-silver-500 hover:text-silver-200">
           Exit ✕

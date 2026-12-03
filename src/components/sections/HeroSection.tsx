@@ -69,11 +69,11 @@ export function HeroSection() {
 
           {/* CTAs */}
           <div className="flex flex-wrap gap-4">
-            <Button href="/join" variant="primary" size="lg">
-              Join ELION
+            <Button href="/console" variant="primary" size="lg">
+              Open Mission Console
             </Button>
-            <Button href="/projects" variant="secondary" size="lg">
-              Explore projects
+            <Button href="/join" variant="secondary" size="lg">
+              Join ELION
             </Button>
           </div>
 

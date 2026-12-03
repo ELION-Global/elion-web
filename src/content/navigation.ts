@@ -4,9 +4,10 @@ export interface NavItem {
   external?: boolean
 }
 
-// Primary navigation (docs/ELION_PLATFORM_BUILD_PLAN.md §2). "Live Sky" joins
-// in Phase B, when that page exists.
+// Primary navigation (docs/ELION_PLATFORM_BUILD_PLAN.md §2). The Mission
+// Console is ELION's front door. "Live Sky" joins when that view exists.
 export const navItems: NavItem[] = [
+  { label: 'Console', href: '/console' },
   { label: 'Mission', href: '/mission' },
   { label: 'Projects', href: '/projects' },
   { label: 'Tools', href: '/tools' },
