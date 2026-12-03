@@ -1,9 +1,12 @@
 // One status language for every mission, project, tool and claim on the site.
 // See docs/ELION_PLATFORM_BUILD_PLAN.md §6.
 
-export type Status = 'concept' | 'study' | 'prototype' | 'built' | 'verified'
+// The first five describe engineering maturity of research and tools.
+// 'operational' describes a product: a working, hosted service that runs today
+// and has measured results (see docs/ELION_PLATFORM.md, Research programs and products).
+export type Status = 'concept' | 'study' | 'prototype' | 'built' | 'verified' | 'operational'
 
-export const STATUS_ORDER: Status[] = ['concept', 'study', 'prototype', 'built', 'verified']
+export const STATUS_ORDER: Status[] = ['concept', 'study', 'prototype', 'built', 'verified', 'operational']
 
 export const STATUS: Record<Status, { label: string; meaning: string; className: string }> = {
   concept: {
@@ -30,5 +33,10 @@ export const STATUS: Record<Status, { label: string; meaning: string; className:
     label: 'Verified',
     meaning: 'Backed by published evidence that ELION re-checks automatically on every change.',
     className: 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20',
+  },
+  operational: {
+    label: 'Operational',
+    meaning: 'A working, hosted service that runs today and has measured results.',
+    className: 'text-sky-300 bg-sky-400/10 border-sky-400/25',
   },
 }

@@ -96,9 +96,15 @@ async function mergedPullRequests(repo) {
     }))
 }
 
+// Personal requests (for example SCOPE access requests) are never published on
+// the site, whoever opened them.
+const PRIVATE_LABELS = new Set(['scope-access-request'])
+
 async function openIssues(repo) {
   const issues = await rest(`/repos/${ORG}/${repo}/issues?state=open&sort=created&direction=desc&per_page=50`)
-  return issues.filter((issue) => !issue.pull_request && isHuman(issue.user) && isElionUrl(issue.html_url))
+  return issues
+    .filter((issue) => !issue.pull_request && isHuman(issue.user) && isElionUrl(issue.html_url))
+    .filter((issue) => !issue.labels.some((label) => PRIVATE_LABELS.has(label.name)))
 }
 
 function memberIssueActivity(repo, issues) {

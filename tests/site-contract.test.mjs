@@ -111,3 +111,63 @@ test('the live-data fetcher publishes only maintainer-gated content and never fa
   assert.match(fetcher, /keeping the previous snapshot/)
   assert.doesNotMatch(fetcher, /process\.exit\(1\)/)
 })
+
+
+// ── Research programs and products ─────────────────────────────────────────
+
+test('every project declares its kind, and products carry their facts', async () => {
+  const source = await readSource('src/content/projects.ts')
+  const entries = source.replace(/\r\n/g, '\n').split(/\n  \{\n    id: '/).slice(1)
+  assert.ok(entries.length >= 3, 'expected at least three projects')
+  for (const entry of entries) {
+    const id = entry.slice(0, entry.indexOf("'"))
+    const kind = entry.match(/\n    kind: '(research|product)'/)?.[1]
+    const status = entry.match(/\n    status: '([a-z]+)'/)?.[1]
+    assert.ok(kind, `${id}: kind must be 'research' or 'product'`)
+    if (kind === 'research') {
+      assert.notEqual(status, 'operational', `${id}: a research program is never shown as operational`)
+    } else {
+      assert.equal(status, 'operational', `${id}: a product must be operational`)
+      for (const field of ['operator:', 'serviceUrl:', 'commercialTerms:', 'limitations:', 'missionInstrument:', 'measuredResultsSource:', 'requestFormUrl:']) {
+        assert.ok(entry.includes(field), `${id}: product is missing ${field}`)
+      }
+    }
+  }
+  // Existing programs keep their order and their charter status.
+  assert.ok(source.indexOf("id: 'skybridge'") < source.indexOf("id: 'love'"))
+  assert.ok(source.indexOf("id: 'love'") < source.indexOf("id: 'scope'"))
+})
+
+test('no page or component special-cases a particular product', async () => {
+  const { readdir } = await import('node:fs/promises')
+  const walk = async (dir) =>
+    (await readdir(new URL(`../${dir}/`, import.meta.url), { withFileTypes: true, recursive: true }))
+      .filter((entry) => entry.isFile() && /\.(ts|tsx)$/.test(entry.name))
+      .map((entry) => `${(entry.parentPath ?? entry.path).replace(/\\/g, '/').split('/').slice(-10).join('/')}/${entry.name}`)
+  const files = [...(await walk('src/app')), ...(await walk('src/components'))]
+  for (const file of files) {
+    const relative = file.slice(file.indexOf('src/'))
+    const content = await readSource(relative)
+    assert.doesNotMatch(content, /scopesatellite|\bSCOPE\b|['"]scope['"]/, `${relative} must read product facts from src/content/projects.ts`)
+  }
+})
+
+test('ELION holds no SCOPE credentials, endpoints or access logic', async () => {
+  const { execFileSync } = await import('node:child_process')
+  const tracked = execFileSync('git', ['ls-files'], { encoding: 'utf8', cwd: new URL('..', import.meta.url) })
+    .split('\n')
+    .filter((file) => file && !file.startsWith('vendor/') && !file.endsWith('package-lock.json') && /\.(ts|tsx|mjs|js|json|yml|yaml|md)$/.test(file))
+  for (const file of tracked) {
+    const content = await readSource(file)
+    assert.doesNotMatch(content, /scopesatellite\.com\/(api|admin|v\d)\b/i, `${file}: no SCOPE API or admin endpoints in ELION`)
+    assert.doesNotMatch(content, /SCOPE_(API|ADMIN|TOKEN|KEY|SECRET)|secrets\.SCOPE/i, `${file}: no SCOPE credentials in ELION`)
+  }
+  const projects = await readSource('src/content/projects.ts')
+  assert.equal((projects.match(/serviceUrl: '/g) ?? []).length, 1, 'one public SCOPE link')
+  assert.match(projects, /serviceUrl: 'https:\/\/app\.scopesatellite\.com'/)
+})
+
+test('personal access requests are never published on the site', async () => {
+  const fetcher = await readSource('scripts/fetch-live-data.mjs')
+  assert.match(fetcher, /PRIVATE_LABELS = new Set\(\['scope-access-request'\]\)/)
+})
