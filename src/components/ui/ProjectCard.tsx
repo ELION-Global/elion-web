@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import type { Project } from '@/content/projects'
+import { PROJECT_KIND_LABEL, type Project } from '@/content/projects'
 import { StatusBadge } from '@/components/ui/StatusBadge'
 
 interface Props {
@@ -12,7 +12,7 @@ export function ProjectCard({ project }: Props) {
       <header className="flex items-start justify-between gap-4">
         <div>
           <p className="text-2xs font-mono uppercase tracking-widest text-silver-400 mb-1">
-            {project.domain}
+            {PROJECT_KIND_LABEL[project.kind]} · {project.domain}
           </p>
           <h3 className="text-xl font-bold tracking-tight text-silver-100 group-hover:text-gold-400 transition-colors duration-200">
             {project.name}
@@ -25,7 +25,7 @@ export function ProjectCard({ project }: Props) {
 
       <div className="border-t border-space-700 pt-3">
         <p className="text-2xs font-mono uppercase tracking-widest text-silver-500 mb-1">
-          Program focus
+          {project.kind === 'product' ? 'Service' : 'Program focus'}
         </p>
         <p className="text-sm text-silver-300">{project.tagline}</p>
       </div>

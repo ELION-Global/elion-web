@@ -26,14 +26,14 @@ export function ProjectsSection() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
         </div>
 
         <p className="mt-8 text-sm text-silver-500 text-center">
-          Additional projects will be announced as ELION grows.
+          Research programs are at concept stage; products run today. Each card says which.
         </p>
       </div>
     </section>

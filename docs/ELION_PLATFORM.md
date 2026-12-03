@@ -4,6 +4,26 @@ ELION is not merely a website. It is the future digital infrastructure through w
 
 The public website is the visible front door of the broader ELION platform. It presents mission, vision, projects, community, and trust. The larger system is what enables ELION to scale from a public presence into a working engineering ecosystem.
 
+## Research programs and products
+
+ELION's work comes in two kinds. Every page, card and document says which one it is.
+
+| | Research program | Product |
+|---|---|---|
+| What it is | A program at concept or study stage | A working, hosted service in the ELION portfolio |
+| What it claims | Intent, architecture direction and open questions; no built system or measured performance | That it runs today, with results measured on real data |
+| Status | `concept` or `study` (later `prototype`, `built`, `verified` as evidence accumulates) | `operational` |
+| Examples | SKYBRIDGE, LOVE | SCOPE |
+
+A product keeps its own operator, terms, plans and access decisions. ELION presents it, links to
+its single public entry point, and uses it as an instrument for ELION missions. ELION does not
+change a product's quotas, plans, pricing or access, and holds no credentials or code that could.
+
+**Access to a product is never an ELION permission.** No ELION rule, label, role, contributor
+status or contribution count grants access to a product. Where a product offers individually
+granted access, the decision belongs to the person its terms name, case by case, and is carried
+out outside ELION. ELION may only provide a request record that says so.
+
 ## Platform modules
 
 ### Public Experience
