@@ -54,6 +54,26 @@ sites (the method and the misses are described in SCOPE's reports):
 
 These are self-reported results, not an independent audit.
 
+## Published examples shown on the ELION page
+
+The product page's comparison viewer shows six real SCOPE outputs, using the before/after imagery,
+time windows, number of changed areas and total hectares exactly as SCOPE publishes them on its own
+site. ELION adds no numbers of its own. The only change to the imagery is a 16-pixel crop that
+removes the white presentation frame from SCOPE's site.
+
+| Place | Change | Windows (before → after) | Areas | Total |
+| --- | --- | --- | --- | --- |
+| Grünheide, Germany | Forest cleared for a factory | Jun–Aug 2019 → Jun–Aug 2021 | 29 | 283 ha |
+| Benishangul-Gumuz, Ethiopia | Reservoir filling behind a dam | Nov 2019–Feb 2020 → Nov 2023–Feb 2024 | 84 | 2,975 ha |
+| Navi Mumbai, India | Airport built on flattened ground | Jan–Mar 2018 → Jan–Mar 2024 | 80 | 840 ha |
+| Lahaina, Hawaii | Town after the fire | May–7 Aug 2023 → 10 Aug–15 Oct 2023 | 16 | 206 ha |
+| Rome, Italy | Wildfire found from imagery alone | May–3 Jul 2026 → 10 Jul–10 Sep 2026 | 29 | 97 ha |
+| Aluva, India | Flood seen through cloud (Sentinel-1 radar) | 25 Jun–5 Aug 2018 → 14–24 Aug 2018 | 44 | 316 ha |
+
+Imagery: contains modified Copernicus Sentinel data (European Space Agency), processed by SCOPE.
+The SCOPE mark and imagery are served from this site (`public/products/scope/`); no third-party
+requests are made.
+
 ## What it cannot do
 
 - Imagery resolves about 10–20 metres: single trees, small structures, vehicles and very small

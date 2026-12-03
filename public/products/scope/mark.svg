@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SCOPE">
+  <title>SCOPE</title>
+  <g fill="none" stroke="#38BDF8" stroke-width="44" stroke-linecap="round">
+    <path d="M210 86 H120 A34 34 0 0 0 86 120 V210"/>
+    <path d="M302 86 H392 A34 34 0 0 1 426 120 V210"/>
+    <path d="M210 426 H120 A34 34 0 0 1 86 392 V302"/>
+    <path d="M302 426 H392 A34 34 0 0 0 426 392 V302"/>
+  </g>
+  <rect x="193" y="193" width="126" height="126" rx="36" fill="#FB923C"/>
+</svg>

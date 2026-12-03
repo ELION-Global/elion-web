@@ -48,6 +48,9 @@ const config: Config = {
         'orbit-slow': 'orbit 20s linear infinite',
         'fade-up': 'fadeUp 0.6s ease-out forwards',
         'fade-in': 'fadeIn 0.4s ease-out forwards',
+        'lock-on': 'lockOn 3.2s ease-in-out infinite',
+        'flow-x': 'flowX 0.9s linear infinite',
+        'flow-y': 'flowY 0.9s linear infinite',
       },
       keyframes: {
         orbit: {
@@ -61,6 +64,19 @@ const config: Config = {
         fadeIn: {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },
+        },
+        lockOn: {
+          '0%, 100%': { transform: 'scale(2.1)', opacity: '0' },
+          '45%': { transform: 'scale(1)', opacity: '0.9' },
+          '70%': { transform: 'scale(1)', opacity: '0' },
+        },
+        flowX: {
+          '0%': { backgroundPosition: '0 0' },
+          '100%': { backgroundPosition: '10px 0' },
+        },
+        flowY: {
+          '0%': { backgroundPosition: '0 0' },
+          '100%': { backgroundPosition: '0 10px' },
         },
       },
       backgroundImage: {
