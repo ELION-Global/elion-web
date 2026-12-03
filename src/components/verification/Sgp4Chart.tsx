@@ -1,5 +1,5 @@
 // Server-rendered SVG dot plot: maximum position difference per satellite case
-// against each independent reference, on a log scale, with the tolerance line.
+// against each reference output, on a log scale, with the tolerance line.
 // Exact agreement (0) is drawn on the floor row and labelled as identical.
 
 interface Row {

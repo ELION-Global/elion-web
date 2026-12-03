@@ -32,8 +32,8 @@ export default function ToolsPage() {
             Engineering tools that prove themselves.
           </h1>
           <p className="text-lg text-silver-300 leading-relaxed">
-            Use every tool right here in your browser. Each one ships with reference values taken from
-            independent sources, and this website re-runs all of them every time it is built. A tool is
+            Use every tool right here in your browser. Each one ships with reference values that do not
+            come from the tool itself, and this website re-runs all of them every time it is built. A tool is
             marked Verified only when every check passes.
           </p>
         </header>
