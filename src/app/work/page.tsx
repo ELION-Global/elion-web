@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Helmet } from '@/components/crew/Helmet'
 import Link from 'next/link'
 import { buildMetadata } from '@/lib/metadata'
 import { LIVE } from '@/lib/live-data'
@@ -17,16 +18,6 @@ export const metadata: Metadata = buildMetadata({
   path: '/work',
 })
 
-function Helmet({ color, open }: { color: string; open: boolean }) {
-  return (
-    <svg viewBox="0 0 48 48" className="h-16 w-16 transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:rotate-[-4deg] sm:h-20 sm:w-20" aria-hidden="true">
-      <circle cx="24" cy="22" r="17" fill={open ? 'rgba(255,255,255,0.08)' : '#f0f3f7'} stroke={color} strokeWidth="2.5" strokeDasharray={open ? '5 4' : undefined} />
-      <rect x="13" y="15" width="22" height="14" rx="7" fill={open ? 'rgba(11,19,32,0.5)' : '#0B1320'} stroke={color} strokeOpacity="0.6" />
-      <rect x="16" y="18" width="8" height="3.5" rx="1.75" fill={color} opacity="0.85" />
-      <path d="M11 38h26v5H11z" fill={color} opacity={open ? 0.6 : 1} />
-    </svg>
-  )
-}
 
 
 // What a merged change did, in everyday words, by the station it belongs to.
