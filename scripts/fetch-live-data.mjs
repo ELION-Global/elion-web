@@ -32,6 +32,8 @@ const MAX_WORK_UNITS = 60
 const MAX_TITLE_LENGTH = 140
 const CONTRIBUTOR_LABELS = new Set(['good first issue', 'help wanted'])
 const MAX_LOG = 40
+const MAX_CONTRIBUTIONS = 500
+const CONTRIBUTION_PAGES = 3
 const LOG_WINDOW_DAYS = 60
 // Station for a piece of work: its "team: <station>" label if a maintainer set
 // one, otherwise the station that normally owns the repository.
@@ -109,6 +111,29 @@ async function mergedPullRequests(repo) {
       date: pull.merged_at,
       station: stationFor(repo, pull.labels),
     }))
+}
+
+// Every merged pull request by a person, oldest first: the leaves of the ELION
+// tree on the Join page. Merging is maintainer-gated, so titles are safe to show.
+async function allContributions(repo) {
+  const contributions = []
+  for (let page = 1; page <= CONTRIBUTION_PAGES; page++) {
+    const pulls = await rest(`/repos/${ORG}/${repo}/pulls?state=closed&sort=created&direction=asc&per_page=100&page=${page}`)
+    for (const pull of pulls) {
+      if (!pull.merged_at || !isHuman(pull.user) || !isElionUrl(pull.html_url)) continue
+      contributions.push({
+        repo,
+        number: pull.number,
+        title: cleanTitle(pull.title),
+        url: pull.html_url,
+        actor: pull.user.login,
+        date: pull.merged_at,
+        station: stationFor(repo, pull.labels),
+      })
+    }
+    if (pulls.length < 100) break
+  }
+  return contributions
 }
 
 // Personal requests (for example SCOPE access requests) are never published on
@@ -219,9 +244,11 @@ async function buildSnapshot() {
   const activity = []
   const tasks = []
   const units = []
+  const contributions = []
 
   for (const repo of REPOS) {
-    const [merged, issues] = await Promise.all([mergedPullRequests(repo), openIssues(repo)])
+    const [merged, issues, history] = await Promise.all([mergedPullRequests(repo), openIssues(repo), allContributions(repo)])
+    contributions.push(...history)
     activity.push(...merged, ...memberIssueActivity(repo, issues))
     tasks.push(...starterTasks(repo, issues))
     units.push(...workUnits(repo, issues))
@@ -250,6 +277,9 @@ async function buildSnapshot() {
     generatedAt: new Date().toISOString(),
     activity: activity.slice(0, MAX_ACTIVITY).map((item) => Object.fromEntries(Object.entries(item).filter(([key]) => key !== 'station'))),
     missionLog,
+    contributions: contributions
+      .sort((a, b) => Date.parse(a.date) - Date.parse(b.date))
+      .slice(-MAX_CONTRIBUTIONS),
     starterTasks: tasks.slice(0, MAX_TASKS),
     workUnits: units.sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)).slice(0, MAX_WORK_UNITS),
     contributors,

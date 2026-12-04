@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-12-04T08:11:24.342Z",
+  "generatedAt": "2026-12-04T08:50:45.991Z",
   "activity": [
+    {
+      "kind": "merged",
+      "repo": "elion-web",
+      "title": "Join the mission: pick what you enjoy, get one real first mission",
+      "url": "https://github.com/ELION-Global/elion-web/pull/43",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-04T08:48:14Z"
+    },
     {
       "kind": "task",
       "repo": "elion-web",
@@ -60,17 +68,18 @@
       "url": "https://github.com/ELION-Global/elion-web/pull/38",
       "actor": "JISSAL-GIGI",
       "date": "2026-12-03T08:37:46Z"
-    },
-    {
-      "kind": "merged",
-      "repo": "elion-web",
-      "title": "SCOPE joins the portfolio as an ELION product (research programs vs products)",
-      "url": "https://github.com/ELION-Global/elion-web/pull/37",
-      "actor": "JISSAL-GIGI",
-      "date": "2026-12-03T08:03:29Z"
     }
   ],
   "missionLog": [
+    {
+      "kind": "merged",
+      "repo": "elion-web",
+      "title": "Join the mission: pick what you enjoy, get one real first mission",
+      "url": "https://github.com/ELION-Global/elion-web/pull/43",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-04T08:48:14Z",
+      "station": "ground-segment"
+    },
     {
       "kind": "task",
       "repo": "elion-web",
@@ -317,6 +326,125 @@
       "url": "https://github.com/ELION-Global/elion-web/pull/20",
       "actor": "panosfrantzolas",
       "date": "2026-12-02T15:36:11Z",
+      "station": "ground-segment"
+    }
+  ],
+  "contributions": [
+    {
+      "repo": "elion-web",
+      "number": 20,
+      "title": "Fix header logo visibility on dark background (#9)",
+      "url": "https://github.com/ELION-Global/elion-web/pull/20",
+      "actor": "panosfrantzolas",
+      "date": "2026-12-02T15:36:11Z",
+      "station": "ground-segment"
+    },
+    {
+      "repo": "elion-web",
+      "number": 26,
+      "title": "Open the doors: real Join and Community pages, newcomer automation",
+      "url": "https://github.com/ELION-Global/elion-web/pull/26",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-02T16:41:35Z",
+      "station": "ground-segment"
+    },
+    {
+      "repo": "elion-web",
+      "number": 32,
+      "title": "Make the site live: Orbit Explorer, live workshop feed, self-refresh",
+      "url": "https://github.com/ELION-Global/elion-web/pull/32",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-02T18:41:14Z",
+      "station": "ground-segment"
+    },
+    {
+      "repo": "skybridge",
+      "number": 4,
+      "title": "Mission Toolkit v0.1 and SGP4 verification suite",
+      "url": "https://github.com/ELION-Global/skybridge/pull/4",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-02T19:08:34Z",
+      "station": "flight-dynamics"
+    },
+    {
+      "repo": "elion-web",
+      "number": 33,
+      "title": "Fix live feed: trust listed maintainers with private org membership",
+      "url": "https://github.com/ELION-Global/elion-web/pull/33",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-02T19:18:23Z",
+      "station": "ground-segment"
+    },
+    {
+      "repo": "elion-web",
+      "number": 34,
+      "title": "docs: ELION platform build plan (approved)",
+      "url": "https://github.com/ELION-Global/elion-web/pull/34",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-03T05:29:08Z",
+      "station": "ground-segment"
+    },
+    {
+      "repo": "skybridge",
+      "number": 14,
+      "title": "Richer tool catalogue for the website; SGP4 results export",
+      "url": "https://github.com/ELION-Global/skybridge/pull/14",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-03T05:30:17Z",
+      "station": "flight-dynamics"
+    },
+    {
+      "repo": "elion-web",
+      "number": 35,
+      "title": "Mission Console: ELION's 3D front door (beta) + platform engine",
+      "url": "https://github.com/ELION-Global/elion-web/pull/35",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-03T06:58:02Z",
+      "station": "ground-segment"
+    },
+    {
+      "repo": "elion-web",
+      "number": 37,
+      "title": "SCOPE joins the portfolio as an ELION product (research programs vs products)",
+      "url": "https://github.com/ELION-Global/elion-web/pull/37",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-03T08:03:29Z",
+      "station": "ground-segment"
+    },
+    {
+      "repo": "elion-web",
+      "number": 38,
+      "title": "SCOPE page: SCOPE's mark and real published output, shown as an instrument",
+      "url": "https://github.com/ELION-Global/elion-web/pull/38",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-03T08:37:46Z",
+      "station": "ground-segment"
+    },
+    {
+      "repo": "skybridge",
+      "number": 15,
+      "title": "SGP4: build check against the AIAA 2006-6753 reference outputs, not independent confirmation",
+      "url": "https://github.com/ELION-Global/skybridge/pull/15",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-03T09:58:08Z",
+      "station": "flight-dynamics"
+    },
+    {
+      "repo": "elion-web",
+      "number": 39,
+      "title": "Verification page: SGP4 build check, not independent confirmation; traps lead; accuracy caveat",
+      "url": "https://github.com/ELION-Global/elion-web/pull/39",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-03T10:06:13Z",
+      "station": "ground-segment"
+    },
+    {
+      "repo": "elion-web",
+      "number": 43,
+      "title": "Join the mission: pick what you enjoy, get one real first mission",
+      "url": "https://github.com/ELION-Global/elion-web/pull/43",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-04T08:48:14Z",
       "station": "ground-segment"
     }
   ],
