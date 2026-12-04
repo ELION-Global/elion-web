@@ -1,7 +1,11 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { buildMetadata } from '@/lib/metadata'
-import { projects } from '@/content/projects'
-import { ProjectCard } from '@/components/ui/ProjectCard'
+import { projects, type Project } from '@/content/projects'
+import { LIVE } from '@/lib/live-data'
+import { ProjectPicture } from '@/components/projects/ProjectPictures'
+import { StageTrack } from '@/components/projects/StageTrack'
+import { KindPill } from '@/components/projects/KindPill'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Projects',
@@ -9,35 +13,89 @@ export const metadata: Metadata = buildMetadata({
   path: '/projects',
 })
 
-export default function ProjectsPage() {
+const PAGE_BACKGROUND = 'radial-gradient(120% 50% at 50% 0%, #1d4e89 0%, #12305e 40%, #0b1a3a 75%, #081229 100%)'
+
+const COUNT_WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten']
+const countWord = (count: number) => COUNT_WORDS[count] ?? String(count)
+
+/** One number that tells you where the project is: open tasks for a program, a result for a product. */
+function KeyFact({ project }: { project: Project }) {
+  if (project.product) {
+    const result = project.product.measuredResults[0]
+    if (!result) return null
+    return (
+      <p className="mt-6 text-white/80">
+        <span className="text-3xl font-bold text-white tabular-nums">{result.value}</span> {result.label}
+        <span className="ml-1 text-sm text-white/50">(self-reported)</span>
+      </p>
+    )
+  }
+  const open = project.repo ? LIVE.workUnits.filter((unit) => unit.repo === project.repo && unit.assignees.length === 0).length : 0
+  if (open === 0) return null
   return (
-    <div className="pt-16 min-h-screen">
-      <section aria-labelledby="projects-page-heading" className="py-24 md:py-32">
-        <div className="container-elion">
-          <p className="text-2xs font-mono uppercase tracking-widest text-gold-400 mb-4">Projects</p>
-          <h1
-            id="projects-page-heading"
-            className="text-3xl sm:text-4xl font-bold tracking-tight text-silver-100 mb-4"
-          >
-            What we are building.
-          </h1>
-          <p className="text-silver-400 max-w-2xl mb-4 leading-relaxed">
-            ELION&apos;s work comes in two kinds, and each card says which. A{' '}
-            <strong className="text-silver-200 font-medium">research program</strong> is at concept or
-            study stage: it describes intent and open questions and claims no built system. A{' '}
-            <strong className="text-silver-200 font-medium">product</strong> is a working, hosted
-            service that runs today and has measured results.
+    <p className="mt-6 text-white/80">
+      <span className="text-3xl font-bold text-amber-300 tabular-nums">{open}</span> tasks open for anyone to pick up
+    </p>
+  )
+}
+
+export default function ProjectsPage() {
+  const ideas = projects.filter((project) => project.kind === 'research').length
+  const working = projects.filter((project) => project.kind === 'product').length
+
+  return (
+    <div className="min-h-screen pb-24 pt-28" style={{ background: PAGE_BACKGROUND }}>
+      <div className="container-elion">
+        <header className="mx-auto max-w-3xl text-center">
+          <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">What we&apos;re building.</h1>
+          <p className="mt-5 text-xl text-white/75 text-balance">
+            {countWord(ideas)} ideas on the drawing board. {countWord(working)} already working.
           </p>
-          <p className="text-sm text-silver-500 max-w-2xl mb-12 leading-relaxed">
-            The status badge on each card states where it stands; hover it for what the status means.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </div>
-        </div>
-      </section>
+          {/* The visual key: how to tell an idea from something that runs. */}
+          <ul className="mt-8 flex flex-wrap justify-center gap-6 text-sm text-white/70">
+            <li className="flex items-center gap-2">
+              <span aria-hidden="true" className="h-5 w-8 rounded border border-dashed border-[#9CC9FF]" />
+              Sketch = idea, nothing built yet
+            </li>
+            <li className="flex items-center gap-2">
+              <span aria-hidden="true" className="h-5 w-8 rounded bg-gradient-to-r from-sky-400 to-orange-400" />
+              Colour = running today
+            </li>
+          </ul>
+        </header>
+
+        <ul className="mt-16 space-y-24 md:space-y-32">
+          {projects.map((project, index) => (
+            <li key={project.id}>
+              <section aria-labelledby={`project-${project.id}`} className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-16">
+                <Link
+                  href={project.href}
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  className={`mx-auto block aspect-square w-full max-w-md transition-transform duration-500 hover:scale-[1.03] ${index % 2 ? 'md:order-2' : ''}`}
+                >
+                  <ProjectPicture project={project} />
+                </Link>
+                <div className="text-center md:text-left">
+                  <KindPill project={project} />
+                  <h2 id={`project-${project.id}`} className="mt-4 text-5xl font-bold tracking-tight text-white sm:text-6xl">
+                    {project.name}
+                  </h2>
+                  <p className="mt-4 text-xl text-white/80 text-balance">{project.plain}</p>
+                  <StageTrack status={project.status} className="mx-auto mt-8 md:mx-0" />
+                  <KeyFact project={project} />
+                  <Link
+                    href={project.href}
+                    className="mt-8 inline-flex rounded-full bg-amber-300 px-7 py-3 font-semibold text-space-950 hover:bg-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    Explore {project.name} →
+                  </Link>
+                </div>
+              </section>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   )
 }

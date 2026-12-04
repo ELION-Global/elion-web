@@ -76,7 +76,8 @@ export interface ProductDetails {
   /** Self-reported benchmark results, with where they come from. */
   measuredResults: MeasuredResult[]
   measuredResultsSource: string
-  limitations: string[]
+  /** Each limit as a few plain words, with the product's full wording kept beside it. */
+  limitations: { short: string; detail: string }[]
   /** How ELION missions would use the product as an instrument. */
   missionInstrument: {
     request: string[]
@@ -93,10 +94,20 @@ export interface ProductDetails {
   sourcesUrl: string
 }
 
+/**
+ * The picture that explains a project at a glance. Research programs are drawn
+ * as blueprint sketches (nothing claimed as built); products are drawn in full
+ * colour from their own real output.
+ */
+export type ProjectPicture = 'orbit-network' | 'long-range' | 'ground-change'
+
 export interface Project {
   id: string
   name: string
   tagline: string
+  /** One plain sentence anyone can understand, from a school student to a professor. */
+  plain: string
+  picture: ProjectPicture
   description: string
   kind: ProjectKind
   /** Research programs: charter status. Products: 'operational'. */
@@ -113,6 +124,8 @@ export const projects: Project[] = [
     id: 'skybridge',
     name: 'SKYBRIDGE',
     tagline: 'Future orbital transportation infrastructure.',
+    plain: 'Roads between orbits, so people and cargo can move around space reliably.',
+    picture: 'orbit-network',
     description:
       'A long-term engineering initiative to design and develop the infrastructure required for reliable, sustainable orbital transportation — connecting Earth to space for the benefit of humanity.',
     kind: 'research',
@@ -125,6 +138,8 @@ export const projects: Project[] = [
     id: 'love',
     name: 'LOVE',
     tagline: 'Long-range Orbital Vehicle for Everyone.',
+    plain: 'A spacecraft for long journeys, designed from day one for people.',
+    picture: 'long-range',
     description:
       'A spacecraft concept focused on accessibility, safety, and long-range orbital capability — designed from the beginning to serve people, not just payloads.',
     kind: 'research',
@@ -137,6 +152,8 @@ export const projects: Project[] = [
     id: 'scope',
     name: 'SCOPE',
     tagline: 'Satellite change detection, running today.',
+    plain: 'Finds and measures real changes on the ground, from space.',
+    picture: 'ground-change',
     description:
       'SCOPE finds and measures change on the ground (land clearing, construction, burn scars, flooding, water loss) by comparing Sentinel satellite imagery of a place against the same place in the same season a year earlier. It reports each changed area in hectares, with coordinates and a confidence score.',
     kind: 'product',
@@ -288,12 +305,36 @@ export const projects: Project[] = [
       measuredResultsSource:
         'SCOPE’s own benchmark against independently recorded events and control sites, as published by SCOPE; the method and the misses are described in its reports. These are self-reported results, not an independent audit.',
       limitations: [
-        'Imagery resolves about 10–20 metres: single trees, small structures, vehicles and very small plots cannot be detected reliably.',
-        'Cloud, haze, shadows, tides, flooding, seasonal vegetation and crop cycles can cause missed or false detections. Radar and seasonal history reduce this but cannot remove it.',
-        'Confidence scores rank the strength of the combined evidence. They are not guaranteed probabilities.',
-        'Change-type labels such as “construction” or “burn scar” are automated interpretations and may be wrong.',
-        'It cannot say who caused a change or whether it was legal. It is a screening service, not a land survey, legal determination or site inspection.',
-        'Place names are resolved automatically and can match the wrong location; the coordinates shown with every result should be checked.',
+        {
+          short: 'Too coarse for single trees or cars',
+          detail:
+            'Imagery resolves about 10–20 metres: single trees, small structures, vehicles and very small plots cannot be detected reliably.',
+        },
+        {
+          short: 'Cloud, haze and seasons can fool it',
+          detail:
+            'Cloud, haze, shadows, tides, flooding, seasonal vegetation and crop cycles can cause missed or false detections. Radar and seasonal history reduce this but cannot remove it.',
+        },
+        {
+          short: 'Confidence is a ranking, not a probability',
+          detail:
+            'Confidence scores rank the strength of the combined evidence. They are not guaranteed probabilities.',
+        },
+        {
+          short: 'Change labels can be wrong',
+          detail:
+            'Change-type labels such as “construction” or “burn scar” are automated interpretations and may be wrong.',
+        },
+        {
+          short: 'Cannot say who did it, or if it was legal',
+          detail:
+            'It cannot say who caused a change or whether it was legal. It is a screening service, not a land survey, legal determination or site inspection.',
+        },
+        {
+          short: 'Place names can match the wrong spot',
+          detail:
+            'Place names are resolved automatically and can match the wrong location; the coordinates shown with every result should be checked.',
+        },
       ],
       missionInstrument: {
         request: [
