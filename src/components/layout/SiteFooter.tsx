@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ElionLogo } from '@/components/ui/ElionLogo'
 import { footerItems, navItems } from '@/content/navigation'
-import { SITE } from '@/lib/constants'
+import { SITE, asset } from '@/lib/constants'
 
 export function SiteFooter() {
   const year = new Date().getFullYear()
@@ -64,7 +64,12 @@ export function SiteFooter() {
 
         <div className="divider-subtle mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-2xs text-silver-500">
           <p>© {year} {SITE.name}. All rights reserved.</p>
-          <p className="font-mono">Phase 0 — Public Platform</p>
+          <p className="text-xs text-silver-300">
+            <span aria-hidden="true">💬 </span>Every question gets a human reply within 48 hours.
+          </p>
+          <a href={asset('/feed.xml')} className="text-xs text-silver-400 hover:text-silver-100">
+            Follow the mission log (feed)
+          </a>
         </div>
       </div>
     </footer>

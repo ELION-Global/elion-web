@@ -1,0 +1,31 @@
+# ELION promises every newcomer a human reply within 48 hours. This keeps the
+# promise visible: see scripts/reply-watch.mjs.
+name: Reply watch
+
+on:
+  schedule:
+    - cron: '41 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  discussions: read
+  pull-requests: read
+
+concurrency:
+  group: reply-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20.19.0
+      - run: node scripts/reply-watch.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
