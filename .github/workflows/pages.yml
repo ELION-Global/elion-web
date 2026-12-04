@@ -54,6 +54,8 @@ jobs:
       # the committed snapshot, so an outage never blocks a deploy.
       - name: Refresh Live Sky orbital elements
         run: node scripts/fetch-tle-snapshot.mjs
+        timeout-minutes: 3
+        continue-on-error: true
 
       # Re-prove SGP4 against the three official references on this runner and
       # publish the result. A failed verification fails the deploy, so the
