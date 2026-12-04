@@ -13,6 +13,7 @@ import { parseTle, sgp4init } from '../src/lib/sgp4.mjs'
 
 const SNAPSHOT_URL = new URL('../src/content/tle-snapshot.json', import.meta.url)
 const SOURCE = 'https://celestrak.org/NORAD/elements/gp.php'
+const REQUEST_TIMEOUT_MS = 20000
 
 // Catalogue number, the name CelesTrak returns, how a visitor should read it, and
 // what it senses: optical cameras only see the ground in daylight, radar sees it
@@ -45,6 +46,8 @@ export function checksumOk(line) {
 async function fetchTle(fetchImpl, query) {
   const response = await fetchImpl(`${SOURCE}?${query}&FORMAT=TLE`, {
     headers: { 'User-Agent': 'elion-web-build (https://elion-global.github.io/elion-web)' },
+    // A slow CelesTrak must not stall a deploy: give up and keep the old snapshot.
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   })
   if (!response.ok) throw new Error(`CelesTrak ${query} -> ${response.status}`)
   const text = await response.text()
