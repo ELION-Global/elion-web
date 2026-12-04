@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { formatValue, type ToolEntry } from '@/lib/toolkit'
+import { ALTITUDE_PRESETS } from '@/content/tool-faces'
+import { ToolDiagram } from '@/components/tools/ToolDiagram'
 
 // Client-side loaders for toolkit modules (code-split: a module downloads only
 // on the pages that use it). Must list every module in the catalogue; the
@@ -27,7 +29,32 @@ function validate(tool: ToolEntry, values: Values): Record<string, string> {
   return errors
 }
 
-export function ToolCalculator({ tool }: { tool: ToolEntry }) {
+// Altitudes span 0 to 400,000 km, so the slider is logarithmic: low orbits get room.
+const SLIDER_STEPS = 1000
+const toSlider = (value: number, max: number) => Math.round((Math.log10(Math.max(0, value) + 1) / Math.log10(max + 1)) * SLIDER_STEPS)
+const fromSlider = (position: number, max: number) => Math.round(Math.pow(10, (position / SLIDER_STEPS) * Math.log10(max + 1)) - 1)
+
+const numberFormat = new Intl.NumberFormat('en-US')
+
+/** Friendly big-number form of a result; the precise value is shown beside it. */
+function friendly(value: number, unit: string): { big: string; small?: string } {
+  if (!Number.isFinite(value)) return { big: '—' }
+  if (unit === 's') {
+    const minutes = Math.round(value / 60)
+    if (minutes < 60) return { big: `${minutes} min` }
+    const hours = Math.floor(minutes / 60)
+    const rest = minutes % 60
+    if (hours < 48) return { big: `${hours} h ${rest} min` }
+    return { big: `${(hours / 24).toFixed(1)} days` }
+  }
+  if (unit === 'km/s') return { big: `${value.toFixed(2)} km/s`, small: `${numberFormat.format(Math.round((value * 3600) / 100) * 100)} km/h` }
+  if (unit === 'km') return { big: `${numberFormat.format(Math.round(value))} km` }
+  return { big: formatValue(value, unit) }
+}
+
+const ACCENTS = ['#FBBF24', '#34D399', '#38BDF8', '#F472B6', '#A78BFA']
+
+export function ToolCalculator({ tool, question }: { tool: ToolEntry; question?: string }) {
   const [values, setValues] = useState<Values>(() => initialValues(tool))
   const [fn, setFn] = useState<((...args: number[]) => unknown) | null>(null)
   const [copied, setCopied] = useState<string | null>(null)
@@ -117,92 +144,109 @@ export function ToolCalculator({ tool }: { tool: ToolEntry }) {
     URL.revokeObjectURL(url)
   }
 
+  const setValue = (name: string, value: string) => setValues((current) => ({ ...current, [name]: value }))
+  // Lead with the result people ask about; the transfer orbit's size is detail.
+  const headline = rows.filter((row) => row.label !== 'Transfer semi-major axis')
+
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-      <form className="card-surface p-6" onSubmit={(event) => event.preventDefault()} aria-label={`${tool.title} inputs`}>
-        <h2 className="text-sm font-semibold text-silver-200 mb-5">Inputs</h2>
-        <div className="space-y-5">
+    <div>
+      <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <div className="relative mx-auto aspect-square w-full max-w-[34rem]">
+          <ToolDiagram toolId={tool.id} inputs={valid ? args : tool.inputs.map((input) => input.default)} />
+        </div>
+
+        <div className="space-y-8">
+          {question && <p className="text-2xl font-bold text-white sm:text-3xl">{question}</p>}
+
           {tool.inputs.map((input) => {
-            const error = errors[input.name]
             const id = `input-${input.name}`
+            const value = Number(values[input.name])
+            const error = errors[input.name]
             return (
               <div key={input.name}>
-                <label htmlFor={id} className="block text-sm font-medium text-silver-200 mb-1">
-                  {input.label}
-                </label>
-                <div className="flex items-stretch rounded border border-space-600 bg-space-900 focus-within:border-gold-400">
-                  <input
-                    id={id}
-                    inputMode="decimal"
-                    value={values[input.name]}
-                    onChange={(event) => setValues((current) => ({ ...current, [input.name]: event.target.value }))}
-                    aria-invalid={Boolean(error)}
-                    aria-describedby={`${id}-help`}
-                    className="w-full bg-transparent px-3 py-2 text-silver-100 tabular-nums focus:outline-none"
-                  />
-                  <span className="px-3 flex items-center text-sm text-silver-500 border-l border-space-600">{input.unit}</span>
+                <div className="flex items-baseline justify-between gap-3">
+                  <label htmlFor={id} className="text-sm font-semibold uppercase tracking-widest text-white/60">
+                    {input.label}
+                  </label>
+                  <span className="flex items-baseline gap-1">
+                    <input
+                      id={id}
+                      inputMode="decimal"
+                      value={values[input.name]}
+                      onChange={(event) => setValue(input.name, event.target.value)}
+                      aria-invalid={Boolean(error)}
+                      aria-describedby={`${id}-help`}
+                      className="w-32 rounded-lg bg-white/10 px-2 py-1 text-right text-2xl font-bold tabular-nums text-white focus:outline-none focus:ring-2 focus:ring-amber-300"
+                    />
+                    <span className="text-white/60">{input.unit}</span>
+                  </span>
                 </div>
-                <p id={`${id}-help`} className={`text-xs mt-1 ${error ? 'text-amber-400' : 'text-silver-500'}`}>
+                <input
+                  type="range"
+                  min={0}
+                  max={SLIDER_STEPS}
+                  value={Number.isFinite(value) ? toSlider(value, input.max) : 0}
+                  onChange={(event) => setValue(input.name, String(fromSlider(Number(event.target.value), input.max)))}
+                  aria-label={`${input.label} slider`}
+                  className="mt-3 w-full accent-amber-300"
+                />
+                {input.unit === 'km' && (
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {ALTITUDE_PRESETS.map((preset) => (
+                      <button
+                        key={preset.label}
+                        type="button"
+                        onClick={() => setValue(input.name, String(preset.km))}
+                        aria-pressed={value === preset.km}
+                        className={`rounded-full border px-3 py-1 text-sm transition-colors ${value === preset.km ? 'border-amber-300 bg-amber-300 text-space-950' : 'border-white/20 text-white/85 hover:border-white/50'}`}
+                      >
+                        {preset.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <p id={`${id}-help`} className={`mt-1 text-xs ${error ? 'text-amber-300' : 'sr-only'}`}>
                   {error ?? `${input.description}. Range ${input.min} to ${input.max} ${input.unit}.`}
                 </p>
               </div>
             )
           })}
-        </div>
-      </form>
 
-      <section className="card-surface p-6" aria-labelledby="results-heading">
-        <h2 id="results-heading" className="text-sm font-semibold text-silver-200 mb-5">
-          Results
-        </h2>
-        <dl className="space-y-3" aria-live="polite">
-          {rows.length === 0 ? (
-            <p className="text-sm text-silver-400">{valid ? 'Computing…' : 'Correct the highlighted inputs to see results.'}</p>
-          ) : (
-            rows.map((row) => (
-              <div key={row.label} className="flex items-baseline justify-between gap-4 border-b border-space-700 pb-3 last:border-0">
-                <dt className="text-sm text-silver-400">{row.label}</dt>
-                <dd className="text-lg font-bold text-gold-400 tabular-nums text-right">{formatValue(row.value, row.unit)}</dd>
-              </div>
-            ))
-          )}
-        </dl>
-
-        <div className="mt-6">
-          <div className="flex items-center justify-between mb-2">
-            <p className="text-2xs font-mono uppercase tracking-wider text-silver-500">Use it in code</p>
-            <button
-              type="button"
-              onClick={() => copy('code', snippet)}
-              className="text-xs text-gold-400 hover:text-gold-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elion-blue rounded"
-            >
-              {copied === 'code' ? 'Copied' : 'Copy code'}
-            </button>
-          </div>
-          <pre className="text-xs bg-space-950 border border-space-700 rounded p-3 overflow-x-auto text-silver-300">
-            <code>{snippet}</code>
-          </pre>
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 pt-6" aria-live="polite">
+            {headline.length === 0 ? (
+              <p className="col-span-2 text-white/70">{valid ? 'Computing…' : 'Adjust the value above.'}</p>
+            ) : (
+              headline.map((row, index) => {
+                const face = friendly(row.value, row.unit)
+                return (
+                  <div key={row.label} className={headline.length === 1 ? 'col-span-2' : ''}>
+                    <dt className="text-sm text-white/60">{row.label}</dt>
+                    <dd className={`${headline.length === 1 ? 'text-5xl' : 'text-3xl'} font-bold tabular-nums`} style={{ color: ACCENTS[index % ACCENTS.length] }}>
+                      {face.big}
+                    </dd>
+                    <dd className="text-xs tabular-nums text-white/50">
+                      {face.small ? `${face.small} · ` : ''}
+                      {formatValue(row.value, row.unit)}
+                    </dd>
+                  </div>
+                )
+              })
+            )}
+          </dl>
         </div>
+      </div>
 
-        <div className="flex flex-wrap gap-3 mt-5">
-          <button
-            type="button"
-            onClick={() => copy('link', window.location.href)}
-            disabled={!valid}
-            className="px-3 py-1.5 rounded border border-space-600 text-xs text-silver-200 hover:border-silver-400 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elion-blue"
-          >
-            {copied === 'link' ? 'Link copied' : 'Copy link to this case'}
-          </button>
-          <button
-            type="button"
-            onClick={exportJson}
-            disabled={rows.length === 0}
-            className="px-3 py-1.5 rounded border border-space-600 text-xs text-silver-200 hover:border-silver-400 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elion-blue"
-          >
-            Export JSON
-          </button>
-        </div>
-      </section>
+      <div className="mt-10 flex flex-wrap items-center gap-3 text-sm">
+        <button type="button" onClick={() => copy('link', window.location.href)} disabled={!valid} className="rounded-full border border-white/20 px-4 py-2 text-white/85 hover:border-white/50 disabled:opacity-50">
+          {copied === 'link' ? 'Link copied ✓' : 'Share this case'}
+        </button>
+        <button type="button" onClick={() => copy('code', snippet)} className="rounded-full border border-white/20 px-4 py-2 text-white/85 hover:border-white/50">
+          {copied === 'code' ? 'Code copied ✓' : 'Copy the code'}
+        </button>
+        <button type="button" onClick={exportJson} disabled={rows.length === 0} className="rounded-full border border-white/20 px-4 py-2 text-white/85 hover:border-white/50 disabled:opacity-50">
+          Download JSON
+        </button>
+      </div>
     </div>
   )
 }
