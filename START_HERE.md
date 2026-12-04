@@ -4,6 +4,9 @@ Welcome. ELION is an open, international engineering community building peaceful
 technologies for humanity. Wherever you are and whatever your experience, there's
 a way in. Pick the path that fits what you're looking for.
 
+**Our promise:** every question, issue and pull request gets a reply from a real person within
+48 hours. If you are ever left waiting longer, that's our mistake, not yours.
+
 ---
 
 ## 🌱 "I want to learn and build"  (students & newcomers)

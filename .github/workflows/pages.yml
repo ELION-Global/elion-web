@@ -100,3 +100,19 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # After a real change (not the 6-hourly refresh), tell IndexNow search engines
+  # which pages exist so they are crawled quickly. Never blocks or fails a deploy.
+  announce:
+    needs: deploy
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20.19.0
+      - name: Notify IndexNow
+        run: node scripts/indexnow.mjs

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { SiteFooter } from '@/components/layout/SiteFooter'
+import { OrganizationData } from '@/components/layout/OrganizationData'
 import { buildMetadata } from '@/lib/metadata'
 import '@/styles/globals.css'
 
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
 
         <SiteFooter />
+        <OrganizationData />
       </body>
     </html>
   )
