@@ -9,6 +9,8 @@ export interface SkySatellite {
   id: string
   label: string
   about: string
+  /** Optical cameras see the ground only in daylight; radar sees it day and night. */
+  sensor: 'optical' | 'radar' | 'none'
   line1: string
   line2: string
 }
@@ -141,11 +143,12 @@ function whenText(date: Date, now: Date) {
 export function LiveSky({ satellites, fetchedAt }: Props) {
   const isClient = useIsClient()
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const earthCanvasRef = useRef<HTMLCanvasElement>(null)
   const [placeId, setPlaceId] = useState<string | null>(null)
   const [selected, setSelected] = useState<string | null>(null)
   const [overhead, setOverhead] = useState<{ id: string; elevation: number }[]>([])
   const [passes, setPasses] = useState<Pass[]>([])
-  const [readout, setReadout] = useState<{ height: number; speed: number } | null>(null)
+  const [readout, setReadout] = useState<{ height: number; speed: number; daylight: boolean } | null>(null)
   const [now, setNow] = useState<Date | null>(null)
 
   const autoPlace = useMemo(() => (isClient ? placeForZone(Intl.DateTimeFormat().resolvedOptions().timeZone) : null), [isClient])
@@ -209,6 +212,29 @@ export function LiveSky({ satellites, fetchedAt }: Props) {
     view.current.targetLon = place.lon * RAD
     if (!view.current.userMoved && view.current.lon0 === 0) view.current.lon0 = place.lon * RAD
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    // The photo-real NASA Earth (WebGL). Until it is ready, or if WebGL is not
+    // available, the lightweight globe below is drawn instead.
+    let earth: import('./earth-scene').EarthScene | null = null
+    let earthSize = 0
+    const earthCanvas = earthCanvasRef.current
+    if (earthCanvas) {
+      const large = canvas.clientWidth * Math.min(2, window.devicePixelRatio || 1) > 900
+      import('./earth-scene')
+        .then(({ createEarthScene }) =>
+          createEarthScene(earthCanvas, {
+            day: asset(large ? '/sky/earth-day-4k.webp' : '/sky/earth-day-2k.webp'),
+            night: asset(large ? '/sky/earth-night-hi.webp' : '/sky/earth-night-2k.webp'),
+            land: asset('/console/earth-land-mask.webp'),
+          }),
+        )
+        .then((scene) => {
+          if (disposed) scene.dispose()
+          else earth = scene
+        })
+        .catch(() => {
+          earth = null
+        })
+    }
     const globe = document.createElement('canvas')
     globe.width = GLOBE_PX
     globe.height = GLOBE_PX
@@ -255,21 +281,38 @@ export function LiveSky({ satellites, fetchedAt }: Props) {
         const cosSunLat = Math.cos(sun.lat)
         const sinSunLat = Math.sin(sun.lat)
         const lon0Frac = v.lon0 / (2 * Math.PI)
-        for (let k = 0; k < projection.index.length; k++) {
+        for (let k = 0; !earth && k < projection.index.length; k++) {
           let fraction = projection.lonFrac[k] + lon0Frac + 0.5
           fraction -= Math.floor(fraction)
           const isLand = land[projection.row[k] * width + Math.floor(fraction * width)]
-          // cos(angle to the Sun) = cosφ·cosδ·cos(λ−λs) + sinφ·sinδ, with λ−λs = dlon + c
+          // sin(Sun elevation) = cosφ·cosδ·cos(λ−λs) + sinφ·sinδ, with λ−λs = dlon + c
           const cosDl = projection.cosDlon[k] * cosC - projection.sinDlon[k] * sinC
-          const sunlight = projection.cosLat[k] * cosSunLat * cosDl + projection.sinLat[k] * sinSunLat
-          const day = Math.max(0, Math.min(1, (sunlight + 0.08) / 0.22))
-          const light = projection.limb[k] * (0.35 + 0.65 * Math.max(0, sunlight))
-          const r = isLand ? (12 + 78 * light) * day + 10 * (1 - day) : (8 + 22 * light) * day + 5 * (1 - day)
-          const g = isLand ? (28 + 140 * light) * day + 22 * (1 - day) : (40 + 90 * light) * day + 14 * (1 - day)
-          const b = isLand ? (24 + 70 * light) * day + 30 * (1 - day) : (90 + 150 * light) * day + 40 * (1 - day)
+          const sinElevation = projection.cosLat[k] * cosSunLat * cosDl + projection.sinLat[k] * sinSunLat
+          const elevationDeg = Math.asin(Math.max(-1, Math.min(1, sinElevation))) * 57.29577951308232
+          // Daylight colour, brighter where the Sun is high.
+          const light = projection.limb[k] * (0.45 + 0.55 * Math.max(0, sinElevation))
+          let r = isLand ? 14 + 80 * light : 8 + 24 * light
+          let g = isLand ? 34 + 140 * light : 44 + 92 * light
+          let b = isLand ? 26 + 70 * light : 96 + 150 * light
+          // Night follows the real twilight boundaries: civil to -6°, nautical and
+          // astronomical to -18°, full dark beyond (coastlines stay faintly visible).
+          let dark = 0
+          if (elevationDeg < 0 && elevationDeg > -6) dark = 0.4 * (-elevationDeg / 6)
+          else if (elevationDeg <= -6 && elevationDeg > -18) dark = 0.4 + 0.42 * ((-elevationDeg - 6) / 12)
+          else if (elevationDeg <= -18) dark = 0.82
+          r = r * (1 - dark) + 2 * dark
+          g = g * (1 - dark) + 8 * dark
+          b = b * (1 - dark) + 22 * dark
+          // A soft, warm glow along the terminator.
+          if (elevationDeg > -7 && elevationDeg < 3.5) {
+            const glowAmount = Math.pow(1 - Math.abs(elevationDeg + 1.75) / 5.25, 1.6) * 0.55
+            r += (228 - r) * glowAmount * 0.6
+            g += (132 - g) * glowAmount * 0.45
+            b += (70 - b) * glowAmount * 0.25
+          }
           pixels[projection.index[k]] = (255 << 24) | (Math.round(b) << 16) | (Math.round(g) << 8) | Math.round(r)
         }
-        globeContext.putImageData(output, 0, 0)
+        if (!earth) globeContext.putImageData(output, 0, 0)
 
         const size = canvas.clientWidth
         const scale = Math.min(2, window.devicePixelRatio || 1)
@@ -281,19 +324,30 @@ export function LiveSky({ satellites, fetchedAt }: Props) {
         context.clearRect(0, 0, size, size)
         const centre = size / 2
         const radius = size * 0.36
-        const glow = context.createRadialGradient(centre, centre, radius * 0.98, centre, centre, radius * 1.25)
+        const glow = context.createRadialGradient(centre, centre, radius * (earth ? 1.0 : 0.98), centre, centre, radius * 1.25)
         glow.addColorStop(0, 'rgba(56, 189, 248, 0.45)')
         glow.addColorStop(1, 'rgba(56, 189, 248, 0)')
         context.fillStyle = glow
         context.beginPath()
         context.arc(centre, centre, radius * 1.25, 0, Math.PI * 2)
+        // Only the ring outside the planet: inside its inner circle a canvas gradient
+        // paints its first colour, which would veil the photo-real Earth.
+        if (earth) context.arc(centre, centre, radius, 0, Math.PI * 2, true)
         context.fill()
-        context.save()
-        context.beginPath()
-        context.arc(centre, centre, radius, 0, Math.PI * 2)
-        context.clip()
-        context.drawImage(globe, centre - radius, centre - radius, radius * 2, radius * 2)
-        context.restore()
+        if (earth) {
+          if (earthSize !== size) {
+            earth.resize(size)
+            earthSize = size
+          }
+          earth.render({ lat0, lon0: v.lon0 }, sun)
+        } else {
+          context.save()
+          context.beginPath()
+          context.arc(centre, centre, radius, 0, Math.PI * 2)
+          context.clip()
+          context.drawImage(globe, centre - radius, centre - radius, radius * 2, radius * 2)
+          context.restore()
+        }
 
         const toScreen = (p: { x: number; y: number }) => ({ x: centre + p.x * radius, y: centre - p.y * radius })
 
@@ -387,6 +441,8 @@ export function LiveSky({ satellites, fetchedAt }: Props) {
       cancelAnimationFrame(frame)
       window.clearTimeout(frame)
       window.clearInterval(frame)
+      earth?.dispose()
+      earth = null
     }
   }, [observer, place, records])
 
@@ -399,7 +455,11 @@ export function LiveSky({ satellites, fetchedAt }: Props) {
       const at = new Date()
       const state = propagate(entry.record, at)
       if (!state) return
-      setReadout({ height: temeToGeodetic(state.r, at).height, speed: Math.hypot(...state.v) * 3600 })
+      const geo = temeToGeodetic(state.r, at)
+      // Is the ground directly below it in daylight? (Sun above the horizon there.)
+      const sun = subSolar(at)
+      const sinSunElevation = Math.sin(geo.lat) * Math.sin(sun.lat) + Math.cos(geo.lat) * Math.cos(sun.lat) * Math.cos(geo.lon - sun.lon)
+      setReadout({ height: geo.height, speed: Math.hypot(...state.v) * 3600, daylight: sinSunElevation > 0 })
     }
     update()
     const timer = window.setInterval(update, 1000)
@@ -431,9 +491,10 @@ export function LiveSky({ satellites, fetchedAt }: Props) {
     <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
       <div className="mx-auto w-full max-w-[40rem]">
       <div className="relative aspect-square w-full">
+        <canvas ref={earthCanvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
         <canvas
           ref={canvasRef}
-          className="h-full w-full cursor-grab touch-none active:cursor-grabbing"
+          className="relative h-full w-full cursor-grab touch-none active:cursor-grabbing"
           role="img"
           aria-label="A live globe showing where each satellite is right now, lit by the real Sun. Drag to turn the Earth."
           onPointerDown={onPointerDown}
@@ -513,12 +574,24 @@ export function LiveSky({ satellites, fetchedAt }: Props) {
             <p className="mt-3 text-lg text-white">
               <strong>{numberFormat.format(Math.round(readout.height))} km</strong> up · <strong>{numberFormat.format(Math.round(readout.speed / 100) * 100)} km/h</strong>
             </p>
+            {followed.satellite.sensor === 'optical' && (
+              <p className="mt-3 flex items-center gap-2 text-white/90">
+                <span aria-hidden="true" className="text-xl">{readout.daylight ? '☀️' : '🌙'}</span>
+                {readout.daylight ? 'Over daylight now: its camera can see the ground.' : 'Over the night side now: its camera waits for daylight.'}
+              </p>
+            )}
+            {followed.satellite.sensor === 'radar' && (
+              <p className="mt-3 flex items-center gap-2 text-white/90">
+                <span aria-hidden="true" className="text-xl">📡</span>
+                Radar sees the ground day and night, even through cloud.
+              </p>
+            )}
           </div>
         )}
 
         <p className="text-xs leading-relaxed text-white/50">
           Positions are computed in your browser with SGP4, from public orbital elements by CelesTrak
-          {ageHours !== null ? (ageHours < 1 ? ' (updated less than an hour ago)' : ` (updated ${ageHours} h ago)`) : ''}. The SGP4 code is checked against the official test outputs on every change.
+          {ageHours !== null ? (ageHours < 1 ? ' (updated less than an hour ago)' : ` (updated ${ageHours} h ago)`) : ''}. The SGP4 code is checked against the official test outputs on every change. Earth imagery: NASA Blue Marble Next Generation and NASA Black Marble.
         </p>
       </div>
     </div>
