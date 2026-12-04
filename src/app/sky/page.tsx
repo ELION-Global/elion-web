@@ -15,7 +15,7 @@ export const metadata: Metadata = buildMetadata({
 })
 
 export default function SkyPage() {
-  const satellites = snapshot.satellites.map(({ id, label, about, line1, line2 }) => ({ id, label, about, line1, line2 }))
+  const satellites = snapshot.satellites.map(({ id, label, about, sensor, line1, line2 }) => ({ id, label, about, sensor: sensor as 'optical' | 'radar' | 'none', line1, line2 }))
   const contributions = LIVE.contributions ?? []
   const wide = buildConstellation(contributions, MILESTONES, WIDE)
   const tall = buildConstellation(contributions, MILESTONES, TALL)
