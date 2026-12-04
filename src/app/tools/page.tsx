@@ -1,125 +1,90 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { buildMetadata } from '@/lib/metadata'
+import { asset } from '@/lib/constants'
 import { CATALOG } from '@/lib/toolkit'
 import { toolStatus, vectorsForTool } from '@/lib/toolkit-server'
-import { StatusBadge } from '@/components/ui/StatusBadge'
+import { ToolDiagram } from '@/components/tools/ToolDiagram'
+import { TOOL_FACES } from '@/content/tool-faces'
 import { LIVE } from '@/lib/live-data'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Tools',
   description:
-    'The SKYBRIDGE Mission Toolkit: orbital-mechanics tools you can use in the browser, each proven against cited reference values on every build.',
+    'Orbital-mechanics tools you can use right here in the browser. Each one is checked against known answers every time this website is built.',
   path: '/tools',
 })
 
-// "Toolkit: rendezvous phasing (…)" → "Rendezvous phasing (…)"
-function shortTitle(title: string): string {
-  const short = title.replace(/^Toolkit:\s*/, '')
-  return short.charAt(0).toUpperCase() + short.slice(1)
-}
+const PAGE_BACKGROUND = 'radial-gradient(120% 70% at 70% 0%, #1d4e89 0%, #12305e 40%, #0b1a3a 75%, #081229 100%)'
 
 export default function ToolsPage() {
-  const domains = [...new Set(CATALOG.map((tool) => tool.domain))]
-  const toolkitWork = LIVE.workUnits.filter((unit) => unit.labels.includes('area: toolkit'))
+  const buildingNext = LIVE.workUnits.filter((unit) => unit.labels.includes('area: toolkit')).length
 
   return (
-    <div className="pt-20 py-24 md:py-32 bg-star-subtle min-h-screen">
+    <div className="min-h-screen pb-24 pt-28" style={{ background: PAGE_BACKGROUND }}>
       <div className="container-elion">
-        <header className="max-w-3xl mb-14">
-          <p className="text-2xs font-mono uppercase tracking-widest text-gold-400 mb-4">SKYBRIDGE Mission Toolkit</p>
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-silver-100 mb-5 text-balance">
-            Engineering tools that prove themselves.
-          </h1>
-          <p className="text-lg text-silver-300 leading-relaxed">
-            Use every tool right here in your browser. Each one ships with reference values that do not
-            come from the tool itself, and this website re-runs all of them every time it is built. A tool is
-            marked Verified only when every check passes.
-          </p>
+        <header className="mb-12 text-center">
+          <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">Pick a question.</h1>
+          <p className="mt-4 text-xl text-white/75">Move the sliders. Watch the orbit change.</p>
         </header>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 mb-16">
-          <Link
-            href="/console"
-            className="lg:col-span-1 card-surface p-6 border-gold-400/40 hover:border-gold-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elion-blue"
-          >
-            <p className="text-2xs font-mono uppercase tracking-widest text-gold-400 mb-2">3D · Interactive</p>
-            <h2 className="text-xl font-bold text-silver-100 mb-2">Mission Console</h2>
-            <p className="text-sm text-silver-400 leading-relaxed">
-              Design orbital missions on a live 3D Earth: drag orbits, type missions, and see the proof under
-              every number.
-            </p>
-          </Link>
-          <div className="lg:col-span-2 card-surface p-6 grid sm:grid-cols-3 gap-6">
-            <div>
-              <p className="text-3xl font-bold text-silver-100 tabular-nums">{CATALOG.length}</p>
-              <p className="text-sm text-silver-400">tools available</p>
-            </div>
-            <div>
-              <p className="text-3xl font-bold text-emerald-400 tabular-nums">
-                {CATALOG.filter((tool) => toolStatus(tool) === 'verified').length}
-              </p>
-              <p className="text-sm text-silver-400">verified on this build</p>
-            </div>
-            <div>
-              <p className="text-3xl font-bold text-gold-400 tabular-nums">{toolkitWork.length}</p>
-              <p className="text-sm text-silver-400">
-                tools being built.{' '}
-                <Link href="/work" className="text-gold-400 hover:text-gold-300 underline underline-offset-4">
-                  Help build one
-                </Link>
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {domains.map((domain) => (
-          <section key={domain} aria-labelledby={`domain-${domain}`} className="mb-14">
-            <h2 id={`domain-${domain}`} className="text-2xs font-mono uppercase tracking-widest text-elion-blue-light mb-5">
-              {domain}
-            </h2>
-            <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {CATALOG.filter((tool) => tool.domain === domain).map((tool) => {
-                const vectors = vectorsForTool(tool)
-                return (
-                  <li key={tool.id}>
-                    <Link
-                      href={`/tools/${tool.id}`}
-                      className="group flex h-full flex-col card-surface p-6 hover:border-silver-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elion-blue"
+        <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {CATALOG.map((tool) => {
+            const vectors = vectorsForTool(tool)
+            const passed = vectors.filter((vector) => vector.pass).length
+            const face = TOOL_FACES[tool.id]
+            return (
+              <li key={tool.id}>
+                <Link
+                  href={`/tools/${tool.id}`}
+                  className="group block rounded-[2rem] p-3 text-center transition-colors hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                >
+                  <div className="mx-auto aspect-square w-full max-w-[22rem] transition-transform duration-500 group-hover:scale-[1.04]">
+                    <ToolDiagram toolId={tool.id} inputs={tool.inputs.map((input) => input.default)} mode="preview" />
+                  </div>
+                  <h2 className="mt-2 text-2xl font-bold text-white group-hover:text-amber-200">{face?.question ?? tool.title}</h2>
+                  <p className="mt-1 text-white/60">{tool.title}</p>
+                  {toolStatus(tool) === 'verified' && (
+                    <p
+                      className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-300/10 px-3 py-1 text-sm text-emerald-200"
+                      title={`${passed} of ${vectors.length} known answers match`}
                     >
-                      <div className="flex items-start justify-between gap-3 mb-3">
-                        <h3 className="text-lg font-bold text-silver-100 group-hover:text-gold-400 transition-colors">{tool.title}</h3>
-                        <StatusBadge status={toolStatus(tool)} />
-                      </div>
-                      <p className="text-sm text-silver-400 leading-relaxed flex-1">{tool.summary}</p>
-                      <p className="mt-4 text-2xs font-mono uppercase tracking-wider text-silver-500">
-                        {vectors.filter((vector) => vector.pass).length}/{vectors.length} reference checks pass
-                      </p>
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
-          </section>
-        ))}
+                      <span aria-hidden="true">✓</span> Checked
+                    </p>
+                  )}
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
 
-        {toolkitWork.length > 0 && (
-          <section aria-labelledby="coming-heading" className="card-surface p-6 sm:p-8">
-            <h2 id="coming-heading" className="text-xl font-bold text-silver-100 mb-2">Being built next</h2>
-            <p className="text-sm text-silver-400 mb-6">
-              Each of these becomes a tool page here automatically once it passes its reference checks.
-            </p>
-            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {toolkitWork.map((unit) => (
-                <li key={unit.id}>
-                  <Link href={`/work/${unit.id}`} className="flex items-center justify-between gap-3 rounded border border-space-600 px-4 py-3 hover:border-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elion-blue">
-                    <span className="text-sm text-silver-200">{shortTitle(unit.title)}</span>
-                    {unit.fields.difficulty && <span className="text-2xs font-mono uppercase text-silver-500 shrink-0">{unit.fields.difficulty}</span>}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+        <Link
+          href="/console"
+          className="group relative mx-auto mt-20 flex max-w-4xl flex-col items-center gap-8 overflow-hidden rounded-[2.5rem] px-6 py-10 sm:flex-row sm:px-12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+          style={{ background: 'radial-gradient(90% 120% at 20% 50%, rgba(56,189,248,0.22) 0%, rgba(56,189,248,0.04) 60%, transparent 100%)' }}
+        >
+          <div className="relative h-40 w-40 shrink-0">
+            <div className="absolute inset-0 rounded-full border border-dashed border-white/30 motion-safe:animate-[spin_24s_linear_infinite]" />
+            <div className="absolute inset-4 rounded-full border border-amber-300/50 motion-safe:animate-[spin_14s_linear_infinite_reverse]" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={asset('/tools/earth-disc.webp')} alt="" className="absolute left-9 top-9 h-[5.5rem] w-[5.5rem] rounded-full shadow-[0_0_40px_rgba(56,189,248,0.5)]" />
+          </div>
+          <div className="text-center sm:text-left">
+            <p className="text-3xl font-bold text-white group-hover:text-amber-200">Plan a whole mission in 3D</p>
+            <p className="mt-2 text-lg text-white/70">Drag orbits around a live Earth.</p>
+            <span className="mt-5 inline-flex rounded-full bg-amber-300 px-6 py-3 font-semibold text-space-950 group-hover:bg-amber-200">
+              Open the Mission Console →
+            </span>
+          </div>
+        </Link>
+
+        {buildingNext > 0 && (
+          <p className="mt-14 text-center text-white/70">
+            {buildingNext} more tools are being built.{' '}
+            <Link href="/work" className="font-semibold text-amber-200 underline underline-offset-4 hover:text-amber-100">
+              Help build one
+            </Link>
+          </p>
         )}
       </div>
     </div>
