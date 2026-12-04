@@ -589,6 +589,11 @@ export function LiveSky({ satellites, fetchedAt }: Props) {
           </div>
         )}
 
+        {ageHours !== null && ageHours > 72 && (
+          <p className="rounded-xl border border-amber-300/40 bg-amber-300/10 p-3 text-sm text-amber-100">
+            The orbital data is {Math.round(ageHours / 24)} days old, so positions may be off by tens of kilometres or more until it refreshes.
+          </p>
+        )}
         <p className="text-xs leading-relaxed text-white/50">
           Positions are computed in your browser with SGP4, from public orbital elements by CelesTrak
           {ageHours !== null ? (ageHours < 1 ? ' (updated less than an hour ago)' : ` (updated ${ageHours} h ago)`) : ''}. The SGP4 code is checked against the official test outputs on every change. Earth imagery: NASA Blue Marble Next Generation and NASA Black Marble.
