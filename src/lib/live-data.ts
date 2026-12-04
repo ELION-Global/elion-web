@@ -67,10 +67,22 @@ export interface MissionLogEntry {
   workUnitId?: string
 }
 
+/** A merged contribution by a person: one leaf on the ELION tree. */
+export interface Contribution {
+  repo: string
+  number: number
+  title: string
+  url: string
+  actor: string
+  date: string
+  station: string
+}
+
 export interface LiveSnapshot {
   generatedAt: string
   activity: ActivityItem[]
   missionLog?: MissionLogEntry[]
+  contributions?: Contribution[]
   starterTasks: StarterTask[]
   workUnits: WorkUnit[]
   contributors: string[]

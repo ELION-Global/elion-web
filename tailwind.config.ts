@@ -52,6 +52,9 @@ const config: Config = {
         'flow-x': 'flowX 0.9s linear infinite',
         'flow-y': 'flowY 0.9s linear infinite',
         drift: 'drift 38s ease-in-out infinite alternate',
+        sway: 'sway 7s ease-in-out infinite alternate',
+        'sway-gentle': 'swayGentle 9s ease-in-out infinite alternate',
+        'leaf-grow': 'leafGrow 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both',
         'drift-slow': 'drift 60s ease-in-out infinite alternate-reverse',
       },
       keyframes: {
@@ -75,6 +78,18 @@ const config: Config = {
         flowX: {
           '0%': { backgroundPosition: '0 0' },
           '100%': { backgroundPosition: '10px 0' },
+        },
+        sway: {
+          '0%': { transform: 'rotate(-1.4deg)' },
+          '100%': { transform: 'rotate(1.4deg)' },
+        },
+        swayGentle: {
+          '0%': { transform: 'rotate(-0.6deg)' },
+          '100%': { transform: 'rotate(0.6deg)' },
+        },
+        leafGrow: {
+          '0%': { transform: 'scale(0)', opacity: '0' },
+          '100%': { transform: 'scale(1)', opacity: '1' },
         },
         drift: {
           '0%': { transform: 'translateX(-6vw)' },

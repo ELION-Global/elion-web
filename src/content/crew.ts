@@ -20,6 +20,8 @@ export interface Station {
   /** Console callsign, as on a mission control floor. */
   code: string
   name: string
+  /** One or two everyday words, used where visitors see the station (the tree's branches). */
+  plain: string
   /** The department this replaces in a conventional company. */
   equivalent: string
   purpose: string
@@ -62,6 +64,7 @@ export const STATIONS: Station[] = [
     id: 'flight-dynamics',
     code: 'FDO',
     name: 'Flight Dynamics',
+    plain: 'Orbit checks',
     equivalent: 'Core engineering',
     purpose: 'Orbital correctness: the verification harness, conformance testing and orbital tools.',
     worksOn: ['SGP4 verification harness', 'Conformance report on open SGP4 libraries', 'Reference checks for every published number'],
@@ -73,6 +76,7 @@ export const STATIONS: Station[] = [
     id: 'ground-segment',
     code: 'GND',
     name: 'Ground Segment',
+    plain: 'Website',
     equivalent: 'Software and web',
     purpose: 'Everything people use: the website, the Mission Console, Live Sky and SatNOGS integration.',
     worksOn: ['Live Sky: real satellites over your location', 'Website and Mission Console', 'SatNOGS integration'],
@@ -84,6 +88,7 @@ export const STATIONS: Station[] = [
     id: 'communications',
     code: 'COM',
     name: 'Mission Communications',
+    plain: 'Stories',
     equivalent: 'Marketing',
     purpose: 'Telling true stories of real work, in every language, so the right people find ELION.',
     worksOn: ['Engineering stories and the weekly status', 'Translations under the any-language policy', 'Newsletters and community posts'],
@@ -95,6 +100,7 @@ export const STATIONS: Station[] = [
     id: 'design',
     code: 'DSN',
     name: 'Mission Design',
+    plain: 'Design',
     equivalent: 'Design',
     purpose: 'How ELION looks and feels: interfaces, diagrams, mission visuals and patches.',
     worksOn: ['Mission Console interface', 'Diagrams that explain the engineering', 'Mission patches for milestones'],
@@ -107,6 +113,7 @@ export const STATIONS: Station[] = [
     id: 'operations',
     code: 'OPS',
     name: 'Mission Operations',
+    plain: 'Crew care',
     equivalent: 'Community and people',
     purpose: 'Looking after the crew: onboarding, triage and a first response to everyone within 48 hours.',
     worksOn: ['Onboarding new crew', 'Issue and pull request triage', 'The 48-hour first response'],
@@ -119,6 +126,7 @@ export const STATIONS: Station[] = [
     id: 'spacecraft-systems',
     code: 'SYS',
     name: 'Spacecraft Systems',
+    plain: 'Spacecraft',
     equivalent: 'Hardware engineering',
     purpose: 'The reference mission model: a checkable spacecraft model built from verified tools.',
     worksOn: ['Mass, power, orbit and link budgets', 'Reference mission model'],

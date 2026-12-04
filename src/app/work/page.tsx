@@ -2,12 +2,13 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { buildMetadata } from '@/lib/metadata'
 import { LIVE } from '@/lib/live-data'
-import { RelativeTime } from '@/components/ui/RelativeTime'
 import { Altimeter } from '@/components/mission/Altimeter'
 import { EarthGlobe } from '@/components/mission/EarthGlobe'
 import { InterestPicker, type PickerInterest } from '@/components/mission/InterestPicker'
 import { MissionClock } from '@/components/mission/MissionClock'
-import { FOUNDING_SEATS, MISSION_EPOCH, MISSION_EPOCH_NOTE, missionDay, stationById, type CrewSeat } from '@/content/crew'
+import { TreeOfWork } from '@/components/mission/TreeOfWork'
+import { FOUNDING_SEATS, MISSION_EPOCH, MISSION_EPOCH_NOTE, STATIONS, missionDay, stationById, type CrewSeat } from '@/content/crew'
+import { MILESTONES } from '@/content/milestones'
 import { INTERESTS, LEVEL_WORDS } from '@/content/missions'
 
 export const metadata: Metadata = buildMetadata({
@@ -35,7 +36,6 @@ function Helmet({ color, open }: { color: string; open: boolean }) {
   )
 }
 
-const initials = (login: string) => login.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase() || '?'
 
 // What a merged change did, in everyday words, by the station it belongs to.
 const PLAIN_ACTION: Record<string, string> = {
@@ -69,18 +69,6 @@ export default function WorkPage() {
       seat: seat ? { number: seat.number, short: seat.short, plain: seat.plain, claimUrl: claimUrl(seat) } : null,
     }
   })
-  // One line per person: everything they finished recently, in plain words, newest first.
-  const recent: { actor: string; station: string; actions: string[]; date: string; url: string; titles: string[] }[] = []
-  for (const entry of (LIVE.missionLog ?? []).filter((item) => item.kind === 'merged')) {
-    const action = PLAIN_ACTION[entry.station] ?? 'shipped work'
-    const person = recent.find((item) => item.actor === entry.actor)
-    if (person) {
-      if (!person.actions.includes(action)) person.actions.push(action)
-      person.titles.push(entry.title)
-    } else if (recent.length < 4) {
-      recent.push({ actor: entry.actor, station: entry.station, actions: [action], date: entry.date, url: entry.url, titles: [entry.title] })
-    }
-  }
   const allOpen = [...openUnits.values()]
 
   return (
@@ -155,38 +143,22 @@ export default function WorkPage() {
         </div>
       </section>
 
-      {/* EDGE OF SPACE: real people, real work */}
-      <section data-altitude="100" aria-labelledby="recent-heading" className="relative px-4 py-24 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl">
-          <h2 id="recent-heading" className="text-center text-3xl font-bold text-white sm:text-5xl">Recently finished</h2>
-          <ul className="mt-12 space-y-4">
-            {recent.map((person) => {
-              const color = stationById(person.station)?.color ?? '#B7C2CF'
-              const actions = person.actions.map((action, index) => (index === 0 ? action : action.replace(/^improved the /, 'the ')))
-              return (
-                <li key={person.actor}>
-                  <a
-                    href={`https://github.com/${person.actor}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={person.titles.slice(0, 3).join('\n')}
-                    className="flex items-center gap-4 rounded-2xl bg-white/[0.06] p-4 backdrop-blur transition hover:bg-white/[0.1]"
-                  >
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-sm font-bold text-space-950" style={{ background: color }}>
-                      {initials(person.actor)}
-                    </span>
-                    <span className="min-w-0 flex-1 text-lg text-white">
-                      <strong className="font-semibold">@{person.actor}</strong> {actions.join(' and ')}
-                    </span>
-                    <span className="shrink-0 text-sm text-white/60">
-                      <RelativeTime dateTime={person.date} />
-                    </span>
-                    <span className="sr-only">: {person.titles.slice(0, 3).join('; ')} (opens their GitHub profile)</span>
-                  </a>
-                </li>
-              )
-            })}
-          </ul>
+      {/* EDGE OF SPACE: the tree the crew is growing */}
+      <section data-altitude="100" aria-labelledby="tree-heading" className="relative px-4 py-24 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-5xl text-center">
+          <h2 id="tree-heading" className="text-3xl font-bold text-white sm:text-5xl">The ELION tree</h2>
+          <p className="mx-auto mt-4 max-w-xl text-lg text-white/80">Every glowing leaf is someone&apos;s finished work. Every fruit is something we finished together.</p>
+          <div className="mt-10">
+            <TreeOfWork
+              leaves={(LIVE.contributions ?? []).map(({ url, title, actor, date, station }) => ({ url, title, actor, date, station }))}
+              fruits={MILESTONES}
+              stations={STATIONS.map(({ id, plain, color, status }) => ({ id, plain, color, status }))}
+              actions={PLAIN_ACTION}
+            />
+          </div>
+          <a href="#pick-heading" className="mt-8 inline-flex items-center gap-2 text-lg font-semibold text-emerald-300 hover:text-emerald-200">
+            Grow the next leaf <span aria-hidden="true">↑</span>
+          </a>
         </div>
       </section>
 
