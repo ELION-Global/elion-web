@@ -181,3 +181,41 @@ test('product brand and imagery are local files that exist, with attribution', a
   }
   assert.match(projects, /imageryCredit:\s*'Contains modified Copernicus Sentinel data/)
 })
+
+test('crew: six stations, ten founding seats, every reference resolves', async () => {
+  const crew = await readSource('src/content/crew.ts')
+  const stationBlock = crew.slice(crew.indexOf('export const STATIONS'), crew.indexOf('export const FOUNDING_SEATS'))
+  const seatBlock = crew.slice(crew.indexOf('export const FOUNDING_SEATS'), crew.indexOf('export function stationById'))
+  const stationIds = [...stationBlock.matchAll(/^    id: '([a-z-]+)'/gm)].map((match) => match[1])
+  assert.equal(new Set(stationIds).size, 6, 'six distinct stations')
+  for (const id of stationIds) {
+    assert.match(stationBlock, new RegExp(`label: 'team: ${id}'`), `station ${id} uses the label team: ${id}`)
+  }
+  const seatNumbers = [...seatBlock.matchAll(/number: (\d+),/g)].map((match) => Number(match[1]))
+  assert.deepEqual(seatNumbers, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 'ten seats, numbered in order')
+  for (const match of seatBlock.matchAll(/stationId: '([a-z-]+)'/g)) {
+    assert.ok(stationIds.includes(match[1]), `seat station ${match[1]} exists`)
+  }
+  // A seat names a person only with both a name and a GitHub handle, set with their agreement.
+  for (const match of seatBlock.matchAll(/holder: \{([^}]*)\}/g)) {
+    assert.match(match[1], /name: '[^']+'/)
+    assert.match(match[1], /github: '[A-Za-z0-9-]+'/)
+  }
+  const fetcher = await readSource('scripts/fetch-live-data.mjs')
+  const repoStations = fetcher.match(/const REPO_STATION = \{([^}]*)\}/)[1]
+  for (const match of repoStations.matchAll(/'([a-z-]+)'(?=\s*[,}]|$)/g)) {
+    if (!['elion-web'].includes(match[1])) assert.ok(stationIds.includes(match[1]), `repo default station ${match[1]} exists`)
+  }
+})
+
+test('plain-language missions point at real work units and real seats', async () => {
+  const missions = await readSource('src/content/missions.ts')
+  const ids = [...missions.matchAll(/workUnitId: '([^']+)'/g)].map((match) => match[1])
+  assert.ok(ids.length >= 6, 'every interest offers real work')
+  for (const id of ids) assert.match(id, /^(elion-web|skybridge|love)-\d+$/, `${id} is a Work Unit id`)
+  for (const match of missions.matchAll(/seat: (\d+),/g)) {
+    assert.ok(Number(match[1]) >= 1 && Number(match[1]) <= 10, `seat ${match[1]} exists`)
+  }
+  const crew = await readSource('src/content/crew.ts')
+  assert.equal((crew.match(/short: '/g) ?? []).length, 10, 'every seat has a short, plain name')
+})
