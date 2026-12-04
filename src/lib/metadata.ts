@@ -16,7 +16,9 @@ const SECTION_IMAGES: [prefix: string, image: string][] = [
   ['/sky', '/og/sky.jpg'],
   ['/tools', '/og/tools.jpg'],
   ['/verification', '/og/verification.jpg'],
+  ['/projects/scope', '/og/scope.jpg'],
   ['/projects', '/og/projects.jpg'],
+  ['/join', '/og/join.jpg'],
   ['/work', '/og/work.jpg'],
 ]
 
