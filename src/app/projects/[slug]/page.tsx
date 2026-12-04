@@ -1,16 +1,20 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import type { ReactNode } from 'react'
 import { buildMetadata } from '@/lib/metadata'
-import { PROJECT_KIND_LABEL, projects, type Project, type ProductDetails } from '@/content/projects'
+import { projects, type Project, type ProductDetails } from '@/content/projects'
 import { STATUS } from '@/lib/status'
 import { CATALOG } from '@/lib/toolkit'
 import { toolStatus } from '@/lib/toolkit-server'
 import { LIVE } from '@/lib/live-data'
-import { Button } from '@/components/ui/Button'
-import { StatusBadge } from '@/components/ui/StatusBadge'
 import { DetectionViewer } from '@/components/products/DetectionViewer'
-import { MeasurementPipeline, ProductMark, ProductReticle, ResultMatrix, brandStyle } from '@/components/products/ProductVisuals'
+import { ProductMark, ProductReticle, ResultMatrix, brandStyle } from '@/components/products/ProductVisuals'
+import { ProjectPicture } from '@/components/projects/ProjectPictures'
+import { StageTrack } from '@/components/projects/StageTrack'
+import { KindPill } from '@/components/projects/KindPill'
+import { Glyph, type GlyphName } from '@/components/projects/Glyph'
+import { ToolDiagram } from '@/components/tools/ToolDiagram'
 import sgp4 from '@/content/sgp4-verification.json'
 
 interface Props {
@@ -32,7 +36,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   })
 }
 
-function ExternalLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
+const PAGE_BACKGROUND = 'radial-gradient(120% 50% at 50% 0%, #1d4e89 0%, #12305e 40%, #0b1a3a 75%, #081229 100%)'
+
+function ExternalLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
       {children}
@@ -41,144 +47,367 @@ function ExternalLink({ href, children, className }: { href: string; children: R
   )
 }
 
-/** Sections shown for any project of kind 'product', driven entirely by its data. */
-function ProductSections({ project, product }: { project: Project; product: ProductDetails }) {
+function More({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <>
-      <DetectionViewer
-        productName={project.name}
-        brand={product.brand}
-        detections={product.detections}
-        source={product.detectionsSource}
-        credit={product.imageryCredit}
-      />
+    <details className="group mt-6 text-left">
+      <summary className="cursor-pointer list-none text-sm font-semibold text-amber-200 hover:text-amber-100">
+        <span className="mr-1.5 inline-block transition-transform group-open:rotate-90">▸</span>
+        {label}
+      </summary>
+      <div className="mt-3 space-y-3 text-sm leading-relaxed text-white/75">{children}</div>
+    </details>
+  )
+}
 
-      <section aria-labelledby="results-heading" className="mb-16" style={brandStyle(product.brand)}>
-        <p className="text-2xs font-mono uppercase tracking-widest" style={{ color: 'var(--accent)' }}>
-          Benchmark
-        </p>
-        <h2 id="results-heading" className="mb-6 text-2xl sm:text-3xl font-bold text-silver-100">Measured results</h2>
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <div className="rounded-lg border border-space-600 bg-space-900/70 p-6">
-            <h3 className="text-2xs font-mono uppercase tracking-wider text-silver-500 mb-3">Status</h3>
-            <StatusBadge status={project.status} className="mb-3" />
-            <p className="text-sm text-silver-400 leading-relaxed">{STATUS[project.status].meaning}</p>
-            {product.operator && <p className="text-xs text-silver-500 mt-3">Operated by {product.operator}.</p>}
+function SectionTitle({ id, children, line }: { id: string; children: ReactNode; line?: ReactNode }) {
+  return (
+    <header className="mb-10 text-center">
+      <h2 id={id} className="text-3xl font-bold text-white sm:text-4xl">
+        {children}
+      </h2>
+      {line && <p className="mx-auto mt-3 max-w-2xl text-lg text-white/70 text-balance">{line}</p>}
+    </header>
+  )
+}
+
+function Bullets({ items }: { items: string[] }) {
+  return (
+    <ul className="list-disc space-y-1.5 pl-5">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  )
+}
+
+/** A row of big icons joined by a moving line: how something flows, step by step. */
+function Flow({ steps, accent }: { steps: { icon: GlyphName; label: string }[]; accent: string }) {
+  return (
+    <ol className="mx-auto flex max-w-4xl flex-col items-center gap-4 md:flex-row md:items-start md:gap-0">
+      {steps.map((step, index) => (
+        <li key={step.label} className="flex flex-col items-center md:flex-1 md:flex-row md:items-start">
+          <div className="flex w-56 flex-col items-center text-center">
+            <span className="flex h-20 w-20 items-center justify-center rounded-full" style={{ background: `${accent}26`, color: accent, boxShadow: `0 0 0 2px ${accent}` }}>
+              <Glyph name={step.icon} className="h-9 w-9" />
+            </span>
+            <p className="mt-4 text-lg font-semibold text-white">{step.label}</p>
           </div>
-          {product.measuredResults.map((result) => (
-            <div key={result.label} className="rounded-lg border border-space-600 bg-space-900/70 p-6">
-              <p className="text-4xl font-bold text-silver-100 tabular-nums">{result.value}</p>
-              <p className="mt-1 text-sm text-silver-400">{result.label}</p>
-              <ResultMatrix result={result} />
-            </div>
-          ))}
+          {index < steps.length - 1 && (
+            <>
+              <span
+                aria-hidden="true"
+                className="mt-2 h-10 w-0.5 motion-safe:animate-flow-y md:hidden"
+                style={{ backgroundImage: `linear-gradient(180deg, ${accent} 50%, transparent 0)`, backgroundSize: '2px 10px' }}
+              />
+              <span
+                aria-hidden="true"
+                className="mt-10 hidden h-0.5 min-w-8 flex-1 motion-safe:animate-flow-x md:block"
+                style={{ backgroundImage: `linear-gradient(90deg, ${accent} 50%, transparent 0)`, backgroundSize: '10px 2px' }}
+              />
+            </>
+          )}
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+// ── Products ────────────────────────────────────────────────────────────────
+
+const LIMIT_ICONS: GlyphName[] = ['pixels', 'cloud', 'gauge', 'tag', 'question', 'pin']
+
+function ProductPage({ project, product }: { project: Project; product: ProductDetails }) {
+  const accent = product.brand.accent
+  const signal = product.brand.signal
+  return (
+    <div style={brandStyle(product.brand)}>
+      <header className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+        <div>
+          <KindPill project={project} />
+          <div className="mt-5 flex items-center gap-5">
+            <ProductMark brand={product.brand} size={64} />
+            <h1 id="project-heading" className="text-5xl font-bold tracking-tight text-white sm:text-6xl">
+              {project.name}
+            </h1>
+          </div>
+          <p className="mt-5 text-2xl text-white text-balance">{project.plain}</p>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/75">{product.commercialTerms}</p>
+          <StageTrack status={project.status} className="mt-8" />
+          <ExternalLink
+            href={product.serviceUrl}
+            className="mt-8 inline-flex rounded-full bg-amber-300 px-7 py-3 font-semibold text-space-950 hover:bg-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            {product.serviceLabel}
+          </ExternalLink>
+          <More label="What it is, in full">
+            <p>{project.description}</p>
+          </More>
         </div>
-        <p className="text-xs text-silver-500 mt-4 leading-relaxed max-w-3xl">
-          Each square is one site. {product.measuredResultsSource}
-        </p>
+        <ProductReticle brand={product.brand} className="mx-auto hidden h-[24rem] w-[24rem] lg:block" />
+      </header>
+
+      <div className="mt-24">
+        <DetectionViewer
+          productName={project.name}
+          brand={product.brand}
+          detections={product.detections}
+          source={product.detectionsSource}
+          credit={product.imageryCredit}
+        />
+      </div>
+
+      <section aria-labelledby="results-heading" className="mt-28">
+        <SectionTitle id="results-heading">How often it gets it right</SectionTitle>
+        <ul className="mx-auto grid max-w-4xl grid-cols-1 gap-12 text-center sm:grid-cols-2">
+          {product.measuredResults.map((result) => (
+            <li key={result.label} className="flex flex-col items-center">
+              <p className="text-6xl font-bold tabular-nums text-white">{result.value}</p>
+              <p className="mt-2 max-w-xs text-white/75">{result.label}</p>
+              <ResultMatrix result={result} />
+            </li>
+          ))}
+        </ul>
+        <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-white/55">Each square is one site. {product.measuredResultsSource}</p>
       </section>
 
-      <section aria-labelledby="measures-heading" className="mb-8" style={brandStyle(product.brand)}>
-        <h2 id="measures-heading" className="text-2xs font-mono uppercase tracking-widest text-silver-500 mb-3">
-          What it measures
-        </h2>
-        <ul className="flex flex-wrap gap-2">
+      <section aria-labelledby="how-heading" className="mt-28">
+        <SectionTitle id="how-heading">How it works</SectionTitle>
+        <Flow
+          accent={accent}
+          steps={[
+            { icon: 'satellite', label: 'A satellite passes over' },
+            { icon: 'compare', label: 'Same place, same season, a year apart' },
+            { icon: 'measure', label: 'Every changed patch measured in hectares' },
+          ]}
+        />
+        <ul className="mx-auto mt-12 flex max-w-4xl flex-wrap justify-center gap-2">
           {product.measures.map((item) => (
-            <li
-              key={item}
-              className="rounded-full border px-3 py-1.5 text-sm text-silver-200"
-              style={{ borderColor: 'var(--accent)', background: 'rgba(56, 189, 248, 0.06)' }}
-            >
+            <li key={item} className="rounded-full px-4 py-2 text-sm text-white" style={{ background: `${signal}2e`, boxShadow: `inset 0 0 0 1px ${signal}` }}>
               {item}
             </li>
           ))}
         </ul>
+        <div className="mx-auto max-w-3xl">
+          <More label="The full measurement chain">
+            <p className="font-semibold text-white">Satellites and data</p>
+            <Bullets items={product.dataSources} />
+            <p className="font-semibold text-white">Method</p>
+            <Bullets items={product.method} />
+            <p className="font-semibold text-white">What a measurement returns</p>
+            <Bullets items={product.outputs} />
+          </More>
+        </div>
       </section>
 
-      <MeasurementPipeline
-        productName={project.name}
-        brand={product.brand}
-        dataSources={product.dataSources}
-        method={product.method}
-        outputs={product.outputs}
-      />
-
-      <section aria-labelledby="limits-heading" className="mb-16 rounded-lg border border-amber-400/30 bg-amber-400/[0.03] p-6">
-        <h2 id="limits-heading" className="text-2xs font-mono uppercase tracking-widest text-amber-400 mb-1">Known limits</h2>
-        <p className="text-xl font-semibold text-silver-100 mb-5">What it cannot do</p>
-        <ul className="grid grid-cols-1 gap-x-8 gap-y-3 md:grid-cols-2">
-          {product.limitations.map((limitation) => (
-            <li key={limitation} className="flex gap-3 text-sm text-silver-300 leading-relaxed">
-              <span aria-hidden="true" className="mt-1 font-mono text-amber-400 shrink-0">!</span>
-              <span>{limitation}</span>
+      <section aria-labelledby="limits-heading" className="mt-28">
+        <SectionTitle id="limits-heading">What it can&apos;t do</SectionTitle>
+        <ul className="mx-auto grid max-w-4xl grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+          {product.limitations.map((limit, index) => (
+            <li key={limit.short} className="flex flex-col items-center text-center" title={limit.detail}>
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-amber-300/15 text-amber-300">
+                <Glyph name={LIMIT_ICONS[index % LIMIT_ICONS.length]} className="h-7 w-7" />
+              </span>
+              <p className="mt-3 text-white">{limit.short}</p>
             </li>
           ))}
         </ul>
-      </section>
-
-      <section aria-labelledby="mission-heading" className="mb-16" style={brandStyle(product.brand)}>
-        <p className="text-2xs font-mono uppercase tracking-widest" style={{ color: 'var(--accent)' }}>
-          Instrument for ELION missions
-        </p>
-        <h2 id="mission-heading" className="mb-2 text-2xl sm:text-3xl font-bold text-silver-100">How a mission uses it</h2>
-        <p className="text-sm text-silver-400 leading-relaxed mb-8 max-w-3xl">
-          ELION mission work that needs ground truth (site survey and monitoring, humanitarian response, or
-          verifying a claim about a place) uses {project.name} rather than a separate tool.
-        </p>
-        <ol className="relative grid grid-cols-1 gap-6 md:grid-cols-3">
-          <span
-            aria-hidden="true"
-            className="absolute left-0 right-0 top-4 hidden h-px md:block"
-            style={{ background: 'linear-gradient(90deg, var(--accent), var(--signal))', opacity: 0.5 }}
-          />
-          {product.missionInstrument.request.map((step, index) => (
-            <li key={step} className="relative">
-              <span
-                className="relative z-10 mb-4 flex h-8 w-8 items-center justify-center rounded-full border bg-space-950 font-mono text-xs"
-                style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
-              >
-                {index + 1}
-              </span>
-              <p className="text-sm text-silver-300 leading-relaxed">{step}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-8 rounded-lg border border-space-600 bg-space-900/70 p-5">
-          <h3 className="text-2xs font-mono uppercase tracking-wider mb-3" style={{ color: 'var(--signal)' }}>
-            What the mission gets back
-          </h3>
-          <ul className="grid grid-cols-1 gap-3 md:grid-cols-3">
-            {product.missionInstrument.returns.map((item) => (
-              <li key={item} className="text-sm text-silver-300 leading-relaxed">{item}</li>
-            ))}
-          </ul>
-          <p className="mt-4 border-t border-space-700 pt-4 text-sm text-silver-400">{product.missionInstrument.status}</p>
+        <div className="mx-auto max-w-3xl">
+          <More label="Every limit, in full">
+            <Bullets items={product.limitations.map((limit) => limit.detail)} />
+          </More>
         </div>
       </section>
 
-      <section aria-labelledby="access-heading" className="mb-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-        <h2 id="access-heading" className="sr-only">Access</h2>
-        <div className="rounded-lg border border-space-600 bg-space-900/70 p-6">
-          <h3 className="text-2xs font-mono uppercase tracking-wider text-silver-500 mb-2">Public use</h3>
-          <p className="text-sm text-silver-400 leading-relaxed">{product.access.publicUse}</p>
-          <p className="text-xs text-silver-500 mt-3">Use the “{product.serviceLabel}” link at the top of this page.</p>
-        </div>
-        <div className="rounded-lg border border-space-600 bg-space-900/70 p-6">
-          <h3 className="text-2xs font-mono uppercase tracking-wider text-silver-500 mb-2">Individual access</h3>
-          <p className="text-sm text-silver-400 leading-relaxed mb-4">{product.access.individualAccess}</p>
-          <ExternalLink href={product.access.requestFormUrl} className="text-sm text-silver-200 hover:text-gold-400 underline underline-offset-4">
-            Submit an access request (reviewed by a person; may be declined)
-          </ExternalLink>
+      <section aria-labelledby="mission-heading" className="mt-28">
+        <SectionTitle id="mission-heading" line={`ELION missions that need ground truth use ${project.name} rather than a separate tool.`}>
+          How a mission uses it
+        </SectionTitle>
+        <Flow
+          accent={accent}
+          steps={[
+            { icon: 'pin', label: 'Mark the place' },
+            { icon: 'clock', label: 'Compare it in time' },
+            { icon: 'clip', label: 'Attach the result to the task' },
+          ]}
+        />
+        <p className="mx-auto mt-10 max-w-2xl rounded-full bg-white/[0.07] px-6 py-3 text-center text-white/80">{product.missionInstrument.status}</p>
+        <div className="mx-auto max-w-3xl">
+          <More label="Each step, and what comes back">
+            <Bullets items={product.missionInstrument.request} />
+            <p className="font-semibold text-white">What the mission gets back</p>
+            <Bullets items={product.missionInstrument.returns} />
+          </More>
         </div>
       </section>
 
-      <p className="text-xs text-silver-500 leading-relaxed mb-10 max-w-3xl">
+      <section aria-labelledby="access-heading" className="mt-28">
+        <SectionTitle id="access-heading">Who can use it</SectionTitle>
+        <ul className="mx-auto grid max-w-3xl grid-cols-1 gap-10 text-center sm:grid-cols-2">
+          <li className="flex flex-col items-center">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-sky-400/15 text-sky-300">
+              <Glyph name="people" className="h-8 w-8" />
+            </span>
+            <p className="mt-4 text-xl font-semibold text-white">Anyone</p>
+            <p className="mt-1 text-white/70">Free up to a daily allowance, under the public plans.</p>
+          </li>
+          <li className="flex flex-col items-center">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-amber-300/15 text-amber-300">
+              <Glyph name="person" className="h-8 w-8" />
+            </span>
+            <p className="mt-4 text-xl font-semibold text-white">More than that</p>
+            <p className="mt-1 text-white/70">A person reviews each request. They may say no.</p>
+            <ExternalLink href={product.access.requestFormUrl} className="mt-3 font-semibold text-amber-200 underline underline-offset-4 hover:text-amber-100">
+              Ask for access
+            </ExternalLink>
+          </li>
+        </ul>
+        <div className="mx-auto max-w-3xl">
+          <More label="The access rules, in full">
+            <p>{product.access.publicUse}</p>
+            <p>{product.access.individualAccess}</p>
+          </More>
+        </div>
+      </section>
+
+      <p className="mx-auto mt-20 max-w-3xl text-center text-xs leading-relaxed text-white/50">
         {product.privacy} Facts on this page are taken from {project.name}&apos;s own published{' '}
-        <ExternalLink href={product.sourcesUrl} className="underline underline-offset-2 hover:text-silver-300">
+        <ExternalLink href={product.sourcesUrl} className="underline underline-offset-2 hover:text-white/80">
           terms and limitations
         </ExternalLink>
         .
       </p>
+    </div>
+  )
+}
+
+// ── Research programs ───────────────────────────────────────────────────────
+
+const DIFFICULTIES = [
+  { name: 'Starter', colour: 'text-emerald-300', line: 'Good first step' },
+  { name: 'Intermediate', colour: 'text-amber-300', line: 'Some experience' },
+  { name: 'Advanced', colour: 'text-orange-400', line: 'For specialists' },
+]
+
+function ResearchPage({ project }: { project: Project }) {
+  // The Mission Toolkit and SGP4 verification are this program's deliverables when it is SKYBRIDGE's repository.
+  const tools = project.repo === 'skybridge' ? CATALOG : []
+  const work = project.repo ? LIVE.workUnits.filter((unit) => unit.repo === project.repo) : []
+  const open = work.filter((unit) => unit.assignees.length === 0)
+  const ungraded = open.filter((unit) => !DIFFICULTIES.some((level) => level.name === unit.fields.difficulty)).length
+
+  return (
+    <>
+      <header className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-16">
+        <div className="mx-auto aspect-square w-full max-w-md md:order-2">
+          <ProjectPicture project={project} />
+        </div>
+        <div className="text-center md:text-left">
+          <KindPill project={project} />
+          <h1 id="project-heading" className="mt-4 text-5xl font-bold tracking-tight text-white sm:text-7xl">
+            {project.name}
+          </h1>
+          <p className="mt-2 text-lg text-amber-200">{project.tagline}</p>
+          <p className="mt-5 text-2xl text-white text-balance">{project.plain}</p>
+          <StageTrack status={project.status} className="mx-auto mt-8 md:mx-0" />
+          <p className="mt-4 text-white/60">{STATUS[project.status].meaning}</p>
+          <More label="The idea in full">
+            <p>{project.description}</p>
+          </More>
+        </div>
+      </header>
+
+      <section aria-labelledby="built-heading" className="mt-28">
+        {tools.length > 0 ? (
+          <>
+            <SectionTitle id="built-heading" line="Real tools, already working, each checked on every build.">
+              Built so far
+            </SectionTitle>
+            <ul className="mx-auto grid max-w-5xl grid-cols-2 gap-8 lg:grid-cols-4">
+              {tools.map((tool) => (
+                <li key={tool.id}>
+                  <Link href={`/tools/${tool.id}`} className="group block text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">
+                    <div className="mx-auto aspect-square w-full max-w-[12rem] transition-transform group-hover:scale-105">
+                      <ToolDiagram toolId={tool.id} inputs={tool.inputs.map((input) => input.default)} mode="preview" />
+                    </div>
+                    <p className="mt-2 font-semibold text-white group-hover:text-amber-200">{tool.title}</p>
+                    {toolStatus(tool) === 'verified' && <p className="text-sm text-emerald-300">✓ Checked</p>}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/verification" className="group block text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">
+                  <div className="mx-auto flex aspect-square w-full max-w-[12rem] items-center justify-center transition-transform group-hover:scale-105">
+                    <div className="flex h-[78%] w-[78%] flex-col items-center justify-center rounded-full border-4 border-emerald-400/80 bg-emerald-400/10">
+                      <span className="text-4xl font-bold tabular-nums text-white">{sgp4.ourBuild.stateVectors}</span>
+                      <span className="text-sm text-emerald-200">positions match</span>
+                    </div>
+                  </div>
+                  <p className="mt-2 font-semibold text-white group-hover:text-amber-200">SGP4 checker</p>
+                  {sgp4.pass && <p className="text-sm text-emerald-300">✓ Checked</p>}
+                </Link>
+              </li>
+            </ul>
+          </>
+        ) : (
+          <>
+            <SectionTitle id="built-heading" line="The first parts are waiting for their builders.">
+              Nothing built yet
+            </SectionTitle>
+            <ul aria-hidden="true" className="mx-auto flex max-w-3xl justify-center gap-6">
+              {[0, 1, 2].map((slot) => (
+                <li key={slot} className="flex h-32 w-32 items-center justify-center rounded-3xl border-2 border-dashed border-[#9CC9FF]/50 text-5xl text-[#9CC9FF]/60 sm:h-40 sm:w-40">
+                  +
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
+
+      {work.length > 0 && (
+        <section aria-labelledby="tasks-heading" className="mt-28">
+          <SectionTitle id="tasks-heading" line="Real tasks, open to anyone. Pick your level.">
+            Pick up a task
+          </SectionTitle>
+          <ul className="mx-auto grid max-w-3xl grid-cols-3 gap-6 text-center">
+            {DIFFICULTIES.map((level) => {
+              const count = open.filter((unit) => unit.fields.difficulty === level.name).length
+              return (
+                <li key={level.name}>
+                  <Link href={`/work#program-${project.repo}`} className="group block rounded-3xl py-4 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">
+                    <p className={`text-6xl font-bold tabular-nums ${level.colour}`}>{count}</p>
+                    <p className="mt-1 text-lg font-semibold text-white">{level.name}</p>
+                    <p className="text-sm text-white/55">{level.line}</p>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+          {ungraded > 0 && <p className="mt-4 text-center text-sm text-white/55">+ {ungraded} not graded yet</p>}
+          <div className="mt-10 text-center">
+            <Link
+              href={`/work#program-${project.repo}`}
+              className="inline-flex rounded-full bg-amber-300 px-7 py-3 font-semibold text-space-950 hover:bg-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              See the {project.name} tasks →
+            </Link>
+          </div>
+          <div className="mx-auto max-w-3xl">
+            <More label={`All ${work.length} tasks at a glance`}>
+              <ul className="space-y-2">
+                {work.map((unit) => (
+                  <li key={unit.id}>
+                    <Link href={`/work/${unit.id}`} className="text-white hover:text-amber-200">
+                      {unit.title}
+                    </Link>
+                    {unit.fields.difficulty && <span className="ml-2 text-xs text-white/50">{unit.fields.difficulty}</span>}
+                  </li>
+                ))}
+              </ul>
+            </More>
+          </div>
+        </section>
+      )}
     </>
   )
 }
@@ -187,121 +416,17 @@ export default async function ProjectPage({ params }: Props) {
   const { slug } = await params
   const project = projects.find((p) => p.id === slug)
   if (!project) notFound()
-
-  // The Mission Toolkit and SGP4 verification are SKYBRIDGE deliverables.
-  const tools = project.id === 'skybridge' ? CATALOG : []
-  const work = project.repo ? LIVE.workUnits.filter((unit) => unit.repo === project.repo) : []
-  const openWork = work.filter((unit) => unit.assignees.length === 0)
   const product = project.kind === 'product' ? project.product : undefined
 
   return (
-    <div className="pt-16 min-h-screen">
-      <article aria-labelledby="project-heading" className="relative overflow-hidden py-24 md:py-32">
-        {product && (
-          <ProductReticle
-            brand={product.brand}
-            className="absolute right-[4%] top-28 hidden h-[26rem] w-[26rem] opacity-80 lg:block xl:right-[8%]"
-          />
-        )}
-        <div className="container-elion relative">
-          <div className="max-w-3xl">
-            <p className="text-2xs font-mono uppercase tracking-widest text-silver-500 mb-2">
-              {PROJECT_KIND_LABEL[project.kind]} · {project.domain}
-            </p>
-            <div className="flex items-center gap-5 mb-4">
-              {product && <ProductMark brand={product.brand} size={64} />}
-              <h1 id="project-heading" className="text-4xl sm:text-5xl font-bold tracking-tight text-silver-100">
-                {project.name}
-              </h1>
-            </div>
-            <p className="text-lg text-gold-400 font-medium mb-6">{project.tagline}</p>
-            {product && <p className="text-lg text-silver-100 leading-relaxed mb-4">{product.commercialTerms}</p>}
-            <p className="text-silver-300 leading-relaxed text-lg mb-8">{project.description}</p>
-            {product && (
-              <div className="mb-10">
-                <ExternalLink
-                  href={product.serviceUrl}
-                  className="inline-flex items-center justify-center gap-2 rounded bg-gold-400 px-6 py-3 text-sm font-semibold text-space-950 hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elion-blue"
-                >
-                  {product.serviceLabel}
-                </ExternalLink>
-              </div>
-            )}
-          </div>
-
-          {product ? (
-            <ProductSections project={project} product={product} />
-          ) : (
-            <>
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 mb-12">
-                <section className="card-surface p-6" aria-labelledby="stage-heading">
-                  <h2 id="stage-heading" className="text-2xs font-mono uppercase tracking-wider text-silver-500 mb-3">Program status</h2>
-                  <StatusBadge status={project.status} className="mb-3" />
-                  <p className="text-sm text-silver-400 leading-relaxed">{STATUS[project.status].meaning}</p>
-                  <p className="text-xs text-silver-500 mt-3">
-                    Vehicle designs, performance figures and schedules are not claimed until a study backs them.
-                  </p>
-                </section>
-
-                <section className="card-surface p-6" aria-labelledby="built-heading">
-                  <h2 id="built-heading" className="text-2xs font-mono uppercase tracking-wider text-silver-500 mb-3">What exists today</h2>
-                  {tools.length > 0 ? (
-                    <ul className="space-y-2">
-                      {tools.map((tool) => (
-                        <li key={tool.id} className="flex items-center justify-between gap-3">
-                          <Link href={`/tools/${tool.id}`} className="text-sm text-silver-200 hover:text-gold-400">{tool.title}</Link>
-                          <StatusBadge status={toolStatus(tool)} />
-                        </li>
-                      ))}
-                      <li className="flex items-center justify-between gap-3">
-                        <Link href="/verification" className="text-sm text-silver-200 hover:text-gold-400">SGP4 verification</Link>
-                        <StatusBadge status={sgp4.pass ? 'verified' : 'built'} />
-                      </li>
-                    </ul>
-                  ) : (
-                    <p className="text-sm text-silver-400 leading-relaxed">
-                      Research is under way. Tools and studies will appear here as they are built and verified.
-                    </p>
-                  )}
-                </section>
-
-                <section className="card-surface p-6" aria-labelledby="work-heading">
-                  <h2 id="work-heading" className="text-2xs font-mono uppercase tracking-wider text-silver-500 mb-3">Open work</h2>
-                  <p className="text-3xl font-bold text-gold-400 tabular-nums">{openWork.length}</p>
-                  <p className="text-sm text-silver-400 mb-4">tasks ready to take, from starter to advanced</p>
-                  <Link href={`/work#program-${project.repo}`} className="text-sm text-gold-400 hover:text-gold-300">
-                    See {project.name} work →
-                  </Link>
-                </section>
-              </div>
-
-              {work.length > 0 && (
-                <section aria-labelledby="tasks-heading" className="mb-12">
-                  <h2 id="tasks-heading" className="text-xl font-bold text-silver-100 mb-5">Tasks in this program</h2>
-                  <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    {work.map((unit) => (
-                      <li key={unit.id}>
-                        <Link
-                          href={`/work/${unit.id}`}
-                          className="flex items-center justify-between gap-3 rounded border border-space-600 px-4 py-3 hover:border-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-elion-blue"
-                        >
-                          <span className="text-sm text-silver-200">{unit.title}</span>
-                          {unit.fields.difficulty && (
-                            <span className="text-2xs font-mono uppercase text-silver-500 shrink-0">{unit.fields.difficulty}</span>
-                          )}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
-            </>
-          )}
-
-          <Button href="/projects" variant="secondary" size="md">
+    <div className="min-h-screen pb-24 pt-28" style={{ background: PAGE_BACKGROUND }}>
+      <article aria-labelledby="project-heading" className="container-elion">
+        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-white/55">
+          <Link href="/projects" className="hover:text-white">
             ← All projects
-          </Button>
-        </div>
+          </Link>
+        </nav>
+        {product ? <ProductPage project={project} product={product} /> : <ResearchPage project={project} />}
       </article>
     </div>
   )
