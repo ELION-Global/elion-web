@@ -240,3 +240,12 @@ const utcDayNumber = (ms: number) => Math.floor(ms / 86_400_000)
 export function missionDay(at: Date, epoch: string = MISSION_EPOCH): number {
   return utcDayNumber(at.getTime()) - utcDayNumber(Date.parse(epoch)) + 1
 }
+
+const SEAT_FORM = 'https://github.com/ELION-Global/elion-web/issues/new?template=contributor-interest.yml'
+
+/** The public sign-up form, with the seat named in its title. */
+export function seatClaimUrl(seat: CrewSeat): string {
+  const station = stationById(seat.stationId)
+  const title = `[Crew] Seat ${String(seat.number).padStart(2, '0')} (${station?.code ?? ''}): ${seat.role}`
+  return `${SEAT_FORM}&title=${encodeURIComponent(title)}`
+}

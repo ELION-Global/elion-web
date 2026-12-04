@@ -7,7 +7,7 @@ import { EarthGlobe } from '@/components/mission/EarthGlobe'
 import { InterestPicker, type PickerInterest } from '@/components/mission/InterestPicker'
 import { MissionClock } from '@/components/mission/MissionClock'
 import { TreeOfWork } from '@/components/mission/TreeOfWork'
-import { FOUNDING_SEATS, MISSION_EPOCH, MISSION_EPOCH_NOTE, STATIONS, missionDay, stationById, type CrewSeat } from '@/content/crew'
+import { FOUNDING_SEATS, MISSION_EPOCH, MISSION_EPOCH_NOTE, STATIONS, missionDay, seatClaimUrl, stationById } from '@/content/crew'
 import { MILESTONES } from '@/content/milestones'
 import { INTERESTS, LEVEL_WORDS } from '@/content/missions'
 
@@ -16,14 +16,6 @@ export const metadata: Metadata = buildMetadata({
   description: 'Pick what you enjoy and get one real first mission on ELION, or take a seat on the founding crew.',
   path: '/work',
 })
-
-const SEAT_FORM = 'https://github.com/ELION-Global/elion-web/issues/new?template=contributor-interest.yml'
-
-function claimUrl(seat: CrewSeat): string {
-  const station = stationById(seat.stationId)
-  const title = `[Crew] Seat ${String(seat.number).padStart(2, '0')} (${station?.code ?? ''}): ${seat.role}`
-  return `${SEAT_FORM}&title=${encodeURIComponent(title)}`
-}
 
 function Helmet({ color, open }: { color: string; open: boolean }) {
   return (
@@ -66,7 +58,7 @@ export default function WorkPage() {
             effort: unit.fields.effort,
           }
         }),
-      seat: seat ? { number: seat.number, short: seat.short, plain: seat.plain, claimUrl: claimUrl(seat) } : null,
+      seat: seat ? { number: seat.number, short: seat.short, plain: seat.plain, claimUrl: seatClaimUrl(seat) } : null,
     }
   })
   const allOpen = [...openUnits.values()]
@@ -124,7 +116,7 @@ export default function WorkPage() {
               return (
                 <li key={seat.number}>
                   <a
-                    href={seat.holder ? undefined : claimUrl(seat)}
+                    href={seat.holder ? undefined : seatClaimUrl(seat)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group flex flex-col items-center gap-2 rounded-2xl p-2 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60"
@@ -170,9 +162,14 @@ export default function WorkPage() {
           <div className="mt-6">
             <MissionClock epoch={MISSION_EPOCH} initialDay={missionDay(new Date(LIVE.generatedAt))} note={MISSION_EPOCH_NOTE} />
           </div>
-          <a href="#pick-heading" className="mt-10 inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 text-lg font-bold text-space-950 shadow-lg transition hover:-translate-y-0.5">
-            Pick your first mission <span aria-hidden="true">↑</span>
-          </a>
+          <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
+            <a href="#pick-heading" className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 text-lg font-bold text-space-950 shadow-lg transition hover:-translate-y-0.5">
+              Pick your first mission <span aria-hidden="true">↑</span>
+            </a>
+            <Link href="/sky" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-4 text-lg font-semibold text-white transition hover:bg-white/10">
+              See what&apos;s above you <span aria-hidden="true">→</span>
+            </Link>
+          </div>
           <details className="group mt-12 w-full max-w-2xl text-left">
             <summary className="cursor-pointer list-none text-center text-sm text-white/60 hover:text-white">
               Experienced? See every open task ({allOpen.length})

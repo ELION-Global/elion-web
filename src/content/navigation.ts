@@ -5,9 +5,10 @@ export interface NavItem {
 }
 
 // Primary navigation (docs/ELION_PLATFORM_BUILD_PLAN.md §2). The Mission
-// Console is ELION's front door. "Live Sky" joins when that view exists.
+// Console is ELION's front door; Live Sky shows real satellites over the visitor.
 export const navItems: NavItem[] = [
   { label: 'Console', href: '/console' },
+  { label: 'Live Sky', href: '/sky' },
   { label: 'Mission', href: '/mission' },
   { label: 'Projects', href: '/projects' },
   { label: 'Tools', href: '/tools' },
