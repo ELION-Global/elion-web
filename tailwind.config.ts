@@ -51,6 +51,8 @@ const config: Config = {
         'lock-on': 'lockOn 3.2s ease-in-out infinite',
         'flow-x': 'flowX 0.9s linear infinite',
         'flow-y': 'flowY 0.9s linear infinite',
+        drift: 'drift 38s ease-in-out infinite alternate',
+        'drift-slow': 'drift 60s ease-in-out infinite alternate-reverse',
       },
       keyframes: {
         orbit: {
@@ -73,6 +75,10 @@ const config: Config = {
         flowX: {
           '0%': { backgroundPosition: '0 0' },
           '100%': { backgroundPosition: '10px 0' },
+        },
+        drift: {
+          '0%': { transform: 'translateX(-6vw)' },
+          '100%': { transform: 'translateX(6vw)' },
         },
         flowY: {
           '0%': { backgroundPosition: '0 0' },

@@ -55,9 +55,22 @@ export interface WorkUnit {
   fields: WorkUnitFields
 }
 
+/** One line of the mission log: merged work or a new maintainer task, tagged with its station. */
+export interface MissionLogEntry {
+  kind: 'merged' | 'task'
+  repo: string
+  title: string
+  url: string
+  actor: string
+  date: string
+  station: string
+  workUnitId?: string
+}
+
 export interface LiveSnapshot {
   generatedAt: string
   activity: ActivityItem[]
+  missionLog?: MissionLogEntry[]
   starterTasks: StarterTask[]
   workUnits: WorkUnit[]
   contributors: string[]

@@ -31,6 +31,20 @@ const MAX_TASKS = 6
 const MAX_WORK_UNITS = 60
 const MAX_TITLE_LENGTH = 140
 const CONTRIBUTOR_LABELS = new Set(['good first issue', 'help wanted'])
+const MAX_LOG = 40
+const LOG_WINDOW_DAYS = 60
+// Station for a piece of work: its "team: <station>" label if a maintainer set
+// one, otherwise the station that normally owns the repository.
+const TEAM_LABEL = /^team: ([a-z-]{1,40})$/
+const REPO_STATION = { skybridge: 'flight-dynamics', 'elion-web': 'ground-segment', love: 'spacecraft-systems' }
+
+function stationFor(repo, labels) {
+  for (const label of labels ?? []) {
+    const match = TEAM_LABEL.exec(typeof label === 'string' ? label : label?.name ?? '')
+    if (match) return match[1]
+  }
+  return REPO_STATION[repo] ?? 'ground-segment'
+}
 
 // ELION Work Unit id: stable, provider-neutral form of "<repo>#<number>".
 const workUnitId = (repo, number) => `${repo}-${number}`
@@ -93,6 +107,7 @@ async function mergedPullRequests(repo) {
       url: pull.html_url,
       actor: pull.user.login,
       date: pull.merged_at,
+      station: stationFor(repo, pull.labels),
     }))
 }
 
@@ -118,6 +133,7 @@ function memberIssueActivity(repo, issues) {
       url: issue.html_url,
       actor: issue.user.login,
       date: issue.created_at,
+      station: stationFor(repo, issue.labels),
     }))
 }
 
@@ -215,6 +231,14 @@ async function buildSnapshot() {
   activity.sort(byNewest)
   tasks.sort(byNewest)
 
+  // Mission log: every merged contribution and new maintainer task in the
+  // window, newest first, each tagged with its station.
+  const logCutoff = Date.now() - LOG_WINDOW_DAYS * 86_400_000
+  const missionLog = activity
+    .filter((item) => item.kind !== 'discussion' && Date.parse(item.date) >= logCutoff)
+    .slice(0, MAX_LOG)
+    .map(({ kind, repo, title, url, actor, date, station, workUnitId }) => ({ kind, repo, title, url, actor, date, station, workUnitId }))
+
   const contributors = []
   for (const item of activity) {
     if (item.kind === 'merged' && !contributors.includes(item.actor)) {
@@ -224,7 +248,8 @@ async function buildSnapshot() {
 
   return {
     generatedAt: new Date().toISOString(),
-    activity: activity.slice(0, MAX_ACTIVITY),
+    activity: activity.slice(0, MAX_ACTIVITY).map((item) => Object.fromEntries(Object.entries(item).filter(([key]) => key !== 'station'))),
+    missionLog,
     starterTasks: tasks.slice(0, MAX_TASKS),
     workUnits: units.sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)).slice(0, MAX_WORK_UNITS),
     contributors,
