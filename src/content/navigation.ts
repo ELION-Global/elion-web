@@ -4,27 +4,27 @@ export interface NavItem {
   external?: boolean
 }
 
-// Primary navigation (docs/ELION_PLATFORM_BUILD_PLAN.md §2). The Mission
-// Console is ELION's front door; Live Sky shows real satellites over the visitor.
+// Five destinations (Live Sky, Verification, Work, About and the Join button).
+// Everything else is reached from these pages and from the footer.
 export const navItems: NavItem[] = [
-  { label: 'Console', href: '/console' },
   { label: 'Live Sky', href: '/sky' },
-  { label: 'Mission', href: '/mission' },
-  { label: 'Projects', href: '/projects' },
-  { label: 'Tools', href: '/tools' },
   { label: 'Verification', href: '/verification' },
   { label: 'Work', href: '/work' },
   { label: 'About', href: '/about' },
 ]
 
-// Pages that are reachable from the footer but not the primary navigation.
+// Folded into the five above, and always reachable from the footer.
 export const footerItems: NavItem[] = [
+  { label: 'Mission Console', href: '/console' },
+  { label: 'Tools', href: '/tools' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Mission', href: '/mission' },
   { label: 'Community', href: '/community' },
   { label: 'Research', href: '/research' },
-  { label: 'Join ELION', href: '/join' },
+  { label: 'Join', href: '/join' },
 ]
 
 export const ctaItem: NavItem = {
-  label: 'Join ELION',
+  label: 'Join',
   href: '/join',
 }

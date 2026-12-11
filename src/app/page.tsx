@@ -1,21 +1,18 @@
-import { HeroSection } from '@/components/sections/HeroSection'
-import { OrbitExplorer } from '@/components/sections/OrbitExplorer'
-import { MissionSection } from '@/components/sections/MissionSection'
-import { ProjectsSection } from '@/components/sections/ProjectsSection'
-import { LiveWorkshopSection } from '@/components/sections/LiveWorkshopSection'
-import { RoadmapSection } from '@/components/sections/RoadmapSection'
-import { CommunitySection } from '@/components/sections/CommunitySection'
+import { VerificationHero } from '@/components/home/VerificationHero'
+import { LiveSkyTeaser } from '@/components/home/LiveSkyTeaser'
+import { CrewCall } from '@/components/home/CrewCall'
+import { FundingAndIntent } from '@/components/home/FundingAndIntent'
 
+// One claim first (the SGP4 traps and the harness), then the reason to return
+// (Live Sky), the open seats, and only then what funds the work and the
+// long-term intent.
 export default function HomePage() {
   return (
     <>
-      <HeroSection />
-      <OrbitExplorer />
-      <MissionSection />
-      <ProjectsSection />
-      <LiveWorkshopSection />
-      <RoadmapSection />
-      <CommunitySection />
+      <VerificationHero />
+      <LiveSkyTeaser />
+      <CrewCall />
+      <FundingAndIntent />
     </>
   )
 }

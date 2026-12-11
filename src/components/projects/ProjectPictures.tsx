@@ -145,9 +145,9 @@ function GroundChange({ project, label }: { project: Project; label: string }) {
       </svg>
       <div className="absolute inset-x-[12%] bottom-[6%] top-[37%] overflow-hidden rounded-3xl shadow-[0_0_60px_rgba(56,189,248,0.35)]" style={{ boxShadow: `0 0 0 2px ${brand.accent}` }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={asset(detection.before.image)} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={asset(detection.before.image)} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={asset(detection.after.image)} alt="" className="project-wipe absolute inset-0 h-full w-full object-cover" />
+        <img src={asset(detection.after.image)} alt="" loading="lazy" decoding="async" className="project-wipe absolute inset-0 h-full w-full object-cover" />
         <span className="project-scan absolute inset-y-0 w-0.5" style={{ background: brand.signal, boxShadow: `0 0 18px ${brand.signal}` }} />
         <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-xs text-white">{detection.before.period}</span>
         <span className="absolute right-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-xs text-white">{detection.after.period}</span>
