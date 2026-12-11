@@ -67,7 +67,7 @@ export default function ToolsPage() {
             <div className="absolute inset-0 rounded-full border border-dashed border-white/30 motion-safe:animate-[spin_24s_linear_infinite]" />
             <div className="absolute inset-4 rounded-full border border-amber-300/50 motion-safe:animate-[spin_14s_linear_infinite_reverse]" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset('/tools/earth-disc.webp')} alt="" className="absolute left-9 top-9 h-[5.5rem] w-[5.5rem] rounded-full shadow-[0_0_40px_rgba(56,189,248,0.5)]" />
+            <img src={asset('/tools/earth-disc.webp')} alt="" loading="lazy" decoding="async" className="absolute left-9 top-9 h-[5.5rem] w-[5.5rem] rounded-full shadow-[0_0_40px_rgba(56,189,248,0.5)]" />
           </div>
           <div className="text-center sm:text-left">
             <p className="text-3xl font-bold text-white group-hover:text-amber-200">Plan a whole mission in 3D</p>

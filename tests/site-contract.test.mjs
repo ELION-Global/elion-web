@@ -70,7 +70,7 @@ test('join and community pages do not imply an ELION account or application syst
   const pages = [
     await readSource('src/app/join/page.tsx'),
     await readSource('src/app/community/page.tsx'),
-    await readSource('src/components/sections/CommunitySection.tsx'),
+    await readSource('src/components/home/CrewCall.tsx'),
   ]
 
   for (const page of pages) {

@@ -39,6 +39,9 @@ export default function SkyPage() {
           <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl text-balance">What&apos;s above you right now?</h1>
         </header>
         <LiveSky satellites={satellites} fetchedAt={snapshot.fetchedAt} />
+        <p className="mt-8 text-center text-white/70">
+          Want to design your own orbit? <Link href="/console" className="font-semibold text-sky-300 hover:text-sky-200">Open the Mission Console →</Link>
+        </p>
         <section aria-labelledby="crew-stars-heading" className="mt-28">
           <h2 id="crew-stars-heading" className="text-center text-3xl font-bold text-white sm:text-5xl">The crew in the stars</h2>
           <p className="mx-auto mt-4 max-w-xl text-center text-lg text-white/75">Everyone who has finished work is a star. Ten more are waiting for the founding crew.</p>

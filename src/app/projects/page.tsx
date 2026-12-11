@@ -40,32 +40,22 @@ function KeyFact({ project }: { project: Project }) {
 }
 
 export default function ProjectsPage() {
-  const ideas = projects.filter((project) => project.kind === 'research').length
-  const working = projects.filter((project) => project.kind === 'product').length
+  // Research programs only: the commercial product is not an ELION project; it funds the work.
+  const programs = projects.filter((project) => project.kind === 'research')
+  const products = projects.filter((project) => project.kind === 'product')
 
   return (
     <div className="min-h-screen pb-24 pt-28" style={{ background: PAGE_BACKGROUND }}>
       <div className="container-elion">
         <header className="mx-auto max-w-3xl text-center">
-          <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">What we&apos;re building.</h1>
+          <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">Long-term intent.</h1>
           <p className="mt-5 text-xl text-white/75 text-balance">
-            {countWord(ideas)} ideas on the drawing board. {countWord(working)} already working.
+            {countWord(programs.length)} ideas on the drawing board. Sketches only: nothing in them is built yet.
           </p>
-          {/* The visual key: how to tell an idea from something that runs. */}
-          <ul className="mt-8 flex flex-wrap justify-center gap-6 text-sm text-white/70">
-            <li className="flex items-center gap-2">
-              <span aria-hidden="true" className="h-5 w-8 rounded border border-dashed border-[#9CC9FF]" />
-              Sketch = idea, nothing built yet
-            </li>
-            <li className="flex items-center gap-2">
-              <span aria-hidden="true" className="h-5 w-8 rounded bg-gradient-to-r from-sky-400 to-orange-400" />
-              Colour = running today
-            </li>
-          </ul>
         </header>
 
         <ul className="mt-16 space-y-24 md:space-y-32">
-          {projects.map((project, index) => (
+          {programs.map((project, index) => (
             <li key={project.id}>
               <section aria-labelledby={`project-${project.id}`} className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-16">
                 <Link
@@ -95,6 +85,16 @@ export default function ProjectsPage() {
             </li>
           ))}
         </ul>
+
+        {products.map((product) => (
+          <p key={product.id} className="mx-auto mt-24 max-w-2xl text-center text-lg text-white/70">
+            What funds the work:{' '}
+            <Link href={product.href} className="font-semibold text-sky-300 underline underline-offset-4 hover:text-sky-200">
+              {product.name}
+            </Link>
+            , ELION&apos;s commercial arm. {product.plain}
+          </p>
+        ))}
       </div>
     </div>
   )

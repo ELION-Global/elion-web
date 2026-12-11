@@ -3,8 +3,9 @@ import { ElionLogo } from '@/components/ui/ElionLogo'
 import { footerItems, navItems } from '@/content/navigation'
 import { SITE, asset } from '@/lib/constants'
 
+const LICENSE_URL = 'https://github.com/ELION-Global/elion-web/blob/master/LICENSE'
+
 export function SiteFooter() {
-  const year = new Date().getFullYear()
 
   return (
     <footer role="contentinfo" className="border-t border-space-700/50 bg-space-950">
@@ -63,7 +64,13 @@ export function SiteFooter() {
         </div>
 
         <div className="divider-subtle mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-2xs text-silver-500">
-          <p>© {year} {SITE.name}. All rights reserved.</p>
+          <p>
+            {SITE.name} is open source under the{' '}
+            <a href={LICENSE_URL} className="underline underline-offset-2 hover:text-silver-200">
+              Apache-2.0 licence
+            </a>
+            .
+          </p>
           <p className="text-xs text-silver-300">
             <span aria-hidden="true">💬 </span>Every question gets a human reply within 48 hours.
           </p>
