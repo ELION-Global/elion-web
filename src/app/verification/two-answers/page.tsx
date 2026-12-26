@@ -22,7 +22,7 @@ export default function TwoAnswersPage() {
       <div className="container-elion">
         <header className="mx-auto max-w-4xl text-center">
           <h1 className="text-4xl font-bold tracking-tight text-white text-balance sm:text-6xl">The official SGP4 files give two answers.</h1>
-          <p className="mx-auto mt-5 max-w-2xl text-xl text-white/80 text-balance">Same satellite, same code, two modes. Nothing in the files says which.</p>
+          <p className="mx-auto mt-5 max-w-2xl text-xl text-white/80 text-balance">Same satellite, same code, two modes. The authors do say which, if you know where to look.</p>
         </header>
 
         <figure className="mx-auto mt-10 max-w-4xl">
@@ -79,6 +79,9 @@ export default function TwoAnswersPage() {
           <p className="mt-3 text-lg text-white/85 text-balance">
             Until 26 December 2026 this site said the Java file was showing a bug. It is the smooth one. We found out when satellite.js matched it exactly.
           </p>
+          <p className="mt-3 text-lg text-white/85 text-balance">
+            Then we said nobody had written down which file uses which mode. The authors had. We found out when we read every revision of their paper.
+          </p>
         </aside>
 
         <div className="mx-auto mt-16 max-w-3xl text-center">
@@ -93,14 +96,23 @@ export default function TwoAnswersPage() {
             <div className="mt-4 space-y-3 leading-relaxed text-white/75">
               <p>
                 SGP4 has an operation mode: AFSPC (&ldquo;a&rdquo;) or improved (&ldquo;i&rdquo;). In AFSPC mode the node angle is wrapped to 0–360° before it is used outside a
-                sine or cosine, as in the original Air Force code. For satellite 23599, with its low inclination, that moves the position by about 0.9 km between minutes 419.0 and 419.5.
+                sine or cosine, as in the original Air Force code. For satellite 23599, with its low inclination, that moves the position by about 0.9 km at minute 419.5, when the node angle passes below zero.
               </p>
               <p>
                 Vallado&apos;s C++, run in each mode, matches the Fortran and MATLAB files in AFSPC mode and the Java file in improved mode, on all 665 states. python-sgp4 2.27, run in
                 both modes, gives the same result. The harness tests repeat this on every change.
               </p>
               <p>
-                The comment in the official input file, &ldquo;Lyddane bug at &gt; 280.5 min for AcTan()&rdquo;, does not match what we see, and we do not know what it refers to.
+                Where the authors say it:{' '}
+                <a href="https://celestrak.org/publications/AIAA/2006-6753/AIAA-2006-6753-Rev3.pdf" className="underline underline-offset-4 hover:text-white">
+                  the paper, Rev 1 to Rev 3
+                </a>
+                , Appendix E, says its listing was run with the &ldquo;a&rdquo; option and that satellite 23599 changed because of it. The Java source that writes the Java file sets
+                improved mode. The readme for the MATLAB file says to enter &ldquo;a&rdquo;. For the Fortran file we have not found it stated; it matches AFSPC mode in every row.
+              </p>
+              <p>
+                The comment in the official input file, &ldquo;Lyddane bug at &gt; 280.5 min for AcTan()&rdquo;, seems to describe the original 1980 code, which the paper discusses for this
+                same satellite. It is a related but different effect, and we have not reproduced it.
               </p>
               <p>
                 What each library tests, with the exact source we read, is in{' '}
