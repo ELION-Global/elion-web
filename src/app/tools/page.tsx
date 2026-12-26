@@ -28,6 +28,26 @@ export default function ToolsPage() {
           <p className="mt-4 text-xl text-white/75">Move the sliders. Watch the orbit change.</p>
         </header>
 
+        <Link
+          href="/tools/which-is-mine"
+          className="group mx-auto mb-16 block max-w-4xl rounded-[2.5rem] px-4 pb-8 pt-4 text-center transition-colors hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+        >
+          <svg viewBox="0 0 800 230" className="block h-auto w-full" aria-hidden="true">
+            {[-26, -13, 13, 26].map((gap) => (
+              <path key={gap} d={`M40 ${50 + gap}C 330 ${50 + gap}, 420 ${185 + gap}, 760 ${185 + gap}`} fill="none" stroke="#38BDF8" strokeWidth="2.5" strokeDasharray="1 11" strokeLinecap="round" opacity="0.7" />
+            ))}
+            <path d="M40 50C 330 50, 420 185, 760 185" fill="none" stroke="#FCD34D" strokeWidth="16" strokeLinecap="round" opacity="0.2" />
+            <path d="M40 50C 330 50, 420 185, 760 185" fill="none" stroke="#FCD34D" strokeWidth="4" strokeLinecap="round" />
+            <g className="transition-transform duration-1000 group-hover:translate-x-3" fill="#FCD34D">
+              <rect x="352" y="105" width="22" height="20" rx="2" opacity="0.8" />
+              <rect x="378" y="101" width="18" height="28" rx="3" />
+              <rect x="400" y="105" width="22" height="20" rx="2" opacity="0.8" />
+            </g>
+          </svg>
+          <h2 className="text-3xl font-bold text-white group-hover:text-amber-200 sm:text-4xl">Which one is mine?</h2>
+          <p className="mt-2 text-lg text-white/70">Find your satellite after a shared launch.</p>
+        </Link>
+
         <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {CATALOG.map((tool) => {
             const vectors = vectorsForTool(tool)

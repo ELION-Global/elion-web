@@ -55,7 +55,7 @@ const server = spawn(process.execPath, [previewPath], {
 try {
   await waitForServer()
 
-  const publicRoutes = ['/', '/mission', '/projects', '/projects/skybridge', '/projects/love', '/research', '/community', '/about', '/join', '/tools', '/tools/hohmann-transfer', '/verification', '/verification/two-answers', '/work', '/work/skybridge-8', '/console']
+  const publicRoutes = ['/', '/mission', '/projects', '/projects/skybridge', '/projects/love', '/research', '/community', '/about', '/join', '/tools', '/tools/hohmann-transfer', '/tools/which-is-mine', '/verification', '/verification/two-answers', '/work', '/work/skybridge-8', '/console']
   const routeResponses = await Promise.all(publicRoutes.map((route) => fetch(`${baseUrl}${route}`)))
   for (const response of routeResponses) assert.equal(response.status, 200)
 

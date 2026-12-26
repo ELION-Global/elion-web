@@ -20,11 +20,15 @@ const KiB = 1024
 //   on-demand: 899.4 KiB, of which ~518 KiB is the 3D engine (three.js), loaded
 //     only when the Console opens, and ~313 KiB is Next.js's legacy
 //     pages-router runtime, which these App Router pages never load.
+// Reviewed 2026-12-27: the total rose to 1,618.9 KiB with the "Which one is mine?" page
+//   (/tools/which-is-mine). No visitor pays for it elsewhere: that page starts at 610.5 KiB, inside
+//   the unchanged per-route budget, and no other page loads its code. The total, a backstop that
+//   grows with the number of pages, went from 1600 to 1660 KiB. The other two did not move.
 // Raise a budget only with a documented performance review.
 export const BUDGETS = {
   initialPerRouteBytes: Number(process.env.ROUTE_BUDGET_BYTES ?? 640 * KiB),
   onDemandBytes: Number(process.env.ON_DEMAND_BUDGET_BYTES ?? 960 * KiB),
-  totalBytes: Number(process.env.PERFORMANCE_BUDGET_BYTES ?? 1600 * KiB),
+  totalBytes: Number(process.env.PERFORMANCE_BUDGET_BYTES ?? 1660 * KiB),
 }
 
 async function walk(directory, predicate) {

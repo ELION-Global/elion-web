@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/verification/two-answers`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${base}/console`, lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${base}/tools`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/tools/which-is-mine`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${base}/work`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
     { url: `${base}/mission`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/projects`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
