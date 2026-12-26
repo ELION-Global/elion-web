@@ -3,41 +3,45 @@ name: Welcome
 # Greets first-time participants and routes unlabeled issues to triage, so a
 # newcomer always gets a useful reply even when no maintainer is online.
 #
-# Security: `pull_request_target` runs in the base repository with a write
-# token. This workflow therefore never checks out or executes pull-request
-# code, and passes all user-controlled text through environment variables
-# rather than interpolating it into shell commands.
+# Security: the pull-request greeting runs on `workflow_run`, not
+# `pull_request_target`. GitHub restricts `pull_request_target` on public
+# repositories by default, and relaxing that policy would widen permissions for
+# every workflow here, not just this one. `workflow_run` executes in the base
+# repository after Quality finishes, never checks out or executes
+# pull-request code, and passes all user-controlled text through environment
+# variables rather than interpolating it into shell commands.
 
 on:
   issues:
     types: [opened]
-  pull_request_target:
-    types: [opened]
+  workflow_run:
+    workflows: [Quality]
+    types: [completed]
 
 permissions:
+  contents: read
   issues: write
   pull-requests: write
 
 concurrency:
-  group: welcome-${{ github.event.issue.number || github.event.pull_request.number }}
+  group: welcome-${{ github.event.issue.number || github.event.workflow_run.id }}
   cancel-in-progress: false
 
 jobs:
-  welcome:
-    if: github.actor != 'dependabot[bot]'
+  issue:
+    name: Greet and triage new issues
+    if: github.event_name == 'issues' && github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       REPO: ${{ github.repository }}
-      EVENT: ${{ github.event_name }}
-      NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
-      AUTHOR: ${{ github.event.issue.user.login || github.event.pull_request.user.login }}
-      ASSOCIATION: ${{ github.event.issue.author_association || github.event.pull_request.author_association }}
-      LABEL_COUNT: ${{ github.event.issue && toJSON(github.event.issue.labels) || '[]' }}
+      NUMBER: ${{ github.event.issue.number }}
+      AUTHOR: ${{ github.event.issue.user.login }}
+      ASSOCIATION: ${{ github.event.issue.author_association }}
+      LABEL_COUNT: ${{ toJSON(github.event.issue.labels) }}
     steps:
       - name: Label new issues for triage
-        if: github.event_name == 'issues'
         run: |
           if [ "$(jq 'length' <<< "$LABEL_COUNT")" = "0" ]; then
             gh issue edit "$NUMBER" --repo "$REPO" --add-label "needs triage"
@@ -49,12 +53,12 @@ jobs:
             OWNER|MEMBER|COLLABORATOR) exit 0 ;;
           esac
 
-          if [ "$EVENT" = "issues" ]; then
-            previous=$(gh issue list --repo "$REPO" --author "$AUTHOR" --state all --limit 2 --json number --jq 'length')
-            if [ "$previous" -gt 1 ]; then
-              exit 0
-            fi
-            cat > body.md <<EOF
+          previous=$(gh issue list --repo "$REPO" --author "$AUTHOR" --state all --limit 2 --json number --jq 'length')
+          if [ "$previous" -gt 1 ]; then
+            exit 0
+          fi
+
+          cat > body.md <<EOF
           Welcome to ELION, @${AUTHOR}, and thank you for opening your first issue! 🚀
 
           A maintainer will review it soon. While you wait:
@@ -63,18 +67,55 @@ jobs:
           - Looking for something to work on? Browse the [good first issues](https://github.com/${REPO}/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and comment on one you would like to take.
           - Please read the [contributing guide](https://github.com/ELION-Global/.github/blob/main/CONTRIBUTING.md) and the [Code of Conduct](https://github.com/ELION-Global/.github/blob/main/CODE_OF_CONDUCT.md).
           EOF
-            gh issue comment "$NUMBER" --repo "$REPO" --body-file body.md
-          else
-            case "$ASSOCIATION" in
-              FIRST_TIMER|FIRST_TIME_CONTRIBUTOR|NONE) ;;
-              *) exit 0 ;;
-            esac
-            cat > body.md <<EOF
+          gh issue comment "$NUMBER" --repo "$REPO" --body-file body.md
+
+  pull_request:
+    name: Greet first-time pull requests
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: Welcome the author if this is their first pull request
+        run: |
+          set -euo pipefail
+
+          # Resolve the pull request from the commit the checks ran against.
+          # `workflow_run.pull_requests` is empty for pull requests from forks,
+          # which is precisely the case this job exists to serve.
+          NUMBER=$(gh api "repos/$REPO/commits/$HEAD_SHA/pulls" --jq '.[0].number // empty')
+          if [ -z "$NUMBER" ]; then
+            echo "No pull request for $HEAD_SHA; nothing to greet."
+            exit 0
+          fi
+
+          AUTHOR=$(gh api "repos/$REPO/pulls/$NUMBER" --jq '.user.login')
+          ASSOCIATION=$(gh api "repos/$REPO/pulls/$NUMBER" --jq '.author_association')
+          export AUTHOR
+
+          case "$ASSOCIATION" in
+            FIRST_TIMER|FIRST_TIME_CONTRIBUTOR|NONE) ;;
+            *) echo "$AUTHOR is $ASSOCIATION; no greeting needed."; exit 0 ;;
+          esac
+
+          # Quality runs again on every push to the branch, so this job must be
+          # safe to re-enter. Greet once per pull request and never again.
+          greeted=$(gh api "repos/$REPO/issues/$NUMBER/comments" --paginate \
+            --jq '[.[] | select(.user.login == "github-actions[bot]")
+                       | select(.body | startswith("Thank you for your first pull request"))] | length')
+          if [ "$greeted" -gt 0 ]; then
+            echo "Already greeted on #$NUMBER."
+            exit 0
+          fi
+
+          cat > body.md <<EOF
           Thank you for your first pull request to ELION, @${AUTHOR}! 🎉
 
           A maintainer will review it soon. The automated checks (type-check, lint, tests, build) run on every pull request; if one fails, its log explains why, and you are welcome to ask for help right here.
 
           Please make sure the pull request links the issue it resolves (for example \`Fixes #123\`).
           EOF
-            gh pr comment "$NUMBER" --repo "$REPO" --body-file body.md
-          fi
+          gh pr comment "$NUMBER" --repo "$REPO" --body-file body.md
