@@ -9,7 +9,7 @@ const host = process.env.HOSTNAME ?? '127.0.0.1'
 const port = Number(process.env.PORT ?? '31338')
 
 const sharedHeaders = {
-  'content-security-policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+  'content-security-policy': "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://celestrak.org; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
   'x-dns-prefetch-control': 'on',
   'x-content-type-options': 'nosniff',
   'x-frame-options': 'DENY',
