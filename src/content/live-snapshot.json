@@ -1,76 +1,224 @@
 {
-  "generatedAt": "2026-12-04T08:50:45.991Z",
+  "generatedAt": "2026-12-26T12:48:51.337Z",
   "activity": [
     {
       "kind": "merged",
-      "repo": "elion-web",
-      "title": "Join the mission: pick what you enjoy, get one real first mission",
-      "url": "https://github.com/ELION-Global/elion-web/pull/43",
-      "actor": "JISSAL-GIGI",
-      "date": "2026-12-04T08:48:14Z"
-    },
-    {
-      "kind": "task",
-      "repo": "elion-web",
-      "workUnitId": "elion-web-42",
-      "title": "Translate the Start Here guide into your language",
-      "url": "https://github.com/ELION-Global/elion-web/issues/42",
-      "actor": "JISSAL-GIGI",
-      "date": "2026-12-04T08:09:25Z"
-    },
-    {
-      "kind": "task",
-      "repo": "elion-web",
-      "workUnitId": "elion-web-41",
-      "title": "Story: the three traps in the official SGP4 test set, explained for implementers",
-      "url": "https://github.com/ELION-Global/elion-web/issues/41",
-      "actor": "JISSAL-GIGI",
-      "date": "2026-12-04T08:09:22Z"
-    },
-    {
-      "kind": "task",
-      "repo": "elion-web",
-      "workUnitId": "elion-web-40",
-      "title": "Live Sky: build-time snapshot of public orbital elements for a few satellites",
-      "url": "https://github.com/ELION-Global/elion-web/issues/40",
-      "actor": "JISSAL-GIGI",
-      "date": "2026-12-04T08:09:19Z"
-    },
-    {
-      "kind": "task",
       "repo": "skybridge",
-      "workUnitId": "skybridge-16",
-      "title": "Verification: document the format of the official SGP4 reference files",
-      "url": "https://github.com/ELION-Global/skybridge/issues/16",
+      "title": "ci: keep the measured SGP4 results as an artifact",
+      "url": "https://github.com/ELION-Global/skybridge/pull/21",
       "actor": "JISSAL-GIGI",
-      "date": "2026-12-04T08:09:17Z"
-    },
-    {
-      "kind": "merged",
-      "repo": "elion-web",
-      "title": "Verification page: SGP4 build check, not independent confirmation; traps lead; accuracy caveat",
-      "url": "https://github.com/ELION-Global/elion-web/pull/39",
-      "actor": "JISSAL-GIGI",
-      "date": "2026-12-03T10:06:13Z"
+      "date": "2026-12-26T12:44:10Z"
     },
     {
       "kind": "merged",
       "repo": "skybridge",
-      "title": "SGP4: build check against the AIAA 2006-6753 reference outputs, not independent confirmation",
-      "url": "https://github.com/ELION-Global/skybridge/pull/15",
+      "title": "SGP4: correct the 23599 explanation, and a conformance ladder anyone can climb",
+      "url": "https://github.com/ELION-Global/skybridge/pull/17",
       "actor": "JISSAL-GIGI",
-      "date": "2026-12-03T09:58:08Z"
+      "date": "2026-12-26T12:41:12Z"
+    },
+    {
+      "kind": "task",
+      "repo": "skybridge",
+      "workUnitId": "skybridge-20",
+      "title": "Conformance rung: Orekit 14.0, improved mode",
+      "url": "https://github.com/ELION-Global/skybridge/issues/20",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-26T12:38:52Z"
+    },
+    {
+      "kind": "task",
+      "repo": "skybridge",
+      "workUnitId": "skybridge-19",
+      "title": "Conformance rung: the Rust sgp4 crate 2.4.0, AFSPC mode",
+      "url": "https://github.com/ELION-Global/skybridge/issues/19",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-26T12:38:50Z"
+    },
+    {
+      "kind": "task",
+      "repo": "skybridge",
+      "workUnitId": "skybridge-18",
+      "title": "Conformance rung: python-sgp4 2.27, both modes",
+      "url": "https://github.com/ELION-Global/skybridge/issues/18",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-26T12:38:48Z"
+    },
+    {
+      "kind": "task",
+      "repo": "elion-web",
+      "workUnitId": "elion-web-55",
+      "title": "npm test discovers no tests on Node 22, while engines claims >=20.9.0",
+      "url": "https://github.com/ELION-Global/elion-web/issues/55",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-26T11:34:22Z"
     },
     {
       "kind": "merged",
       "repo": "elion-web",
-      "title": "SCOPE page: SCOPE's mark and real published output, shown as an instrument",
-      "url": "https://github.com/ELION-Global/elion-web/pull/38",
+      "title": "Test homepage canonical, Open Graph and Twitter metadata",
+      "url": "https://github.com/ELION-Global/elion-web/pull/54",
+      "actor": "jeremyjpj0916",
+      "date": "2026-12-26T11:31:48Z"
+    },
+    {
+      "kind": "merged",
+      "repo": "elion-web",
+      "title": "Visibility gate 1: the homepage leads with the SGP4 traps",
+      "url": "https://github.com/ELION-Global/elion-web/pull/52",
       "actor": "JISSAL-GIGI",
-      "date": "2026-12-03T08:37:46Z"
+      "date": "2026-12-11T17:21:29Z"
     }
   ],
   "missionLog": [
+    {
+      "kind": "merged",
+      "repo": "skybridge",
+      "title": "ci: keep the measured SGP4 results as an artifact",
+      "url": "https://github.com/ELION-Global/skybridge/pull/21",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-26T12:44:10Z",
+      "station": "flight-dynamics"
+    },
+    {
+      "kind": "merged",
+      "repo": "skybridge",
+      "title": "SGP4: correct the 23599 explanation, and a conformance ladder anyone can climb",
+      "url": "https://github.com/ELION-Global/skybridge/pull/17",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-26T12:41:12Z",
+      "station": "flight-dynamics"
+    },
+    {
+      "kind": "task",
+      "repo": "skybridge",
+      "title": "Conformance rung: Orekit 14.0, improved mode",
+      "url": "https://github.com/ELION-Global/skybridge/issues/20",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-26T12:38:52Z",
+      "station": "flight-dynamics",
+      "workUnitId": "skybridge-20"
+    },
+    {
+      "kind": "task",
+      "repo": "skybridge",
+      "title": "Conformance rung: the Rust sgp4 crate 2.4.0, AFSPC mode",
+      "url": "https://github.com/ELION-Global/skybridge/issues/19",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-26T12:38:50Z",
+      "station": "flight-dynamics",
+      "workUnitId": "skybridge-19"
+    },
+    {
+      "kind": "task",
+      "repo": "skybridge",
+      "title": "Conformance rung: python-sgp4 2.27, both modes",
+      "url": "https://github.com/ELION-Global/skybridge/issues/18",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-26T12:38:48Z",
+      "station": "flight-dynamics",
+      "workUnitId": "skybridge-18"
+    },
+    {
+      "kind": "task",
+      "repo": "elion-web",
+      "title": "npm test discovers no tests on Node 22, while engines claims >=20.9.0",
+      "url": "https://github.com/ELION-Global/elion-web/issues/55",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-26T11:34:22Z",
+      "station": "ground-segment",
+      "workUnitId": "elion-web-55"
+    },
+    {
+      "kind": "merged",
+      "repo": "elion-web",
+      "title": "Test homepage canonical, Open Graph and Twitter metadata",
+      "url": "https://github.com/ELION-Global/elion-web/pull/54",
+      "actor": "jeremyjpj0916",
+      "date": "2026-12-26T11:31:48Z",
+      "station": "ground-segment"
+    },
+    {
+      "kind": "merged",
+      "repo": "elion-web",
+      "title": "Visibility gate 1: the homepage leads with the SGP4 traps",
+      "url": "https://github.com/ELION-Global/elion-web/pull/52",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-11T17:21:29Z",
+      "station": "ground-segment"
+    },
+    {
+      "kind": "merged",
+      "repo": "elion-web",
+      "title": "Join: the first crew forming, not a list of steps",
+      "url": "https://github.com/ELION-Global/elion-web/pull/51",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-04T18:15:57Z",
+      "station": "ground-segment"
+    },
+    {
+      "kind": "merged",
+      "repo": "elion-web",
+      "title": "People can find ELION, follow it, and get an answer",
+      "url": "https://github.com/ELION-Global/elion-web/pull/50",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-04T16:43:54Z",
+      "station": "ground-segment"
+    },
+    {
+      "kind": "merged",
+      "repo": "elion-web",
+      "title": "Projects: pictures you understand at a glance, not cards",
+      "url": "https://github.com/ELION-Global/elion-web/pull/49",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-04T15:17:31Z",
+      "station": "ground-segment"
+    },
+    {
+      "kind": "merged",
+      "repo": "elion-web",
+      "title": "Tools and verification: pictures you can play with, not cards",
+      "url": "https://github.com/ELION-Global/elion-web/pull/48",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-04T14:54:51Z",
+      "station": "ground-segment"
+    },
+    {
+      "kind": "merged",
+      "repo": "elion-web",
+      "title": "Live Sky: CelesTrak fetch can never stall a deploy",
+      "url": "https://github.com/ELION-Global/elion-web/pull/47",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-04T12:56:18Z",
+      "station": "ground-segment"
+    },
+    {
+      "kind": "merged",
+      "repo": "elion-web",
+      "title": "Live Sky on a photo-real NASA Earth, with SCOPE's Sentinels",
+      "url": "https://github.com/ELION-Global/elion-web/pull/46",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-04T12:45:17Z",
+      "station": "ground-segment"
+    },
+    {
+      "kind": "merged",
+      "repo": "elion-web",
+      "title": "Live Sky: real satellites over you (checked SGP4), and the crew in the stars",
+      "url": "https://github.com/ELION-Global/elion-web/pull/45",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-04T11:57:00Z",
+      "station": "ground-segment"
+    },
+    {
+      "kind": "merged",
+      "repo": "elion-web",
+      "title": "The ELION tree: every finished contribution is a glowing leaf, every completed thing a fruit",
+      "url": "https://github.com/ELION-Global/elion-web/pull/44",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-04T09:37:12Z",
+      "station": "ground-segment"
+    },
     {
       "kind": "merged",
       "repo": "elion-web",
@@ -93,22 +241,12 @@
     {
       "kind": "task",
       "repo": "elion-web",
-      "title": "Story: the three traps in the official SGP4 test set, explained for implementers",
+      "title": "Story: the five traps in the official SGP4 test set, explained for implementers",
       "url": "https://github.com/ELION-Global/elion-web/issues/41",
       "actor": "JISSAL-GIGI",
       "date": "2026-12-04T08:09:22Z",
       "station": "communications",
       "workUnitId": "elion-web-41"
-    },
-    {
-      "kind": "task",
-      "repo": "elion-web",
-      "title": "Live Sky: build-time snapshot of public orbital elements for a few satellites",
-      "url": "https://github.com/ELION-Global/elion-web/issues/40",
-      "actor": "JISSAL-GIGI",
-      "date": "2026-12-04T08:09:19Z",
-      "station": "ground-segment",
-      "workUnitId": "elion-web-40"
     },
     {
       "kind": "task",
@@ -233,16 +371,6 @@
     {
       "kind": "task",
       "repo": "skybridge",
-      "title": "Verification: run the SGP4 harness against python-sgp4 and satellite.js",
-      "url": "https://github.com/ELION-Global/skybridge/issues/12",
-      "actor": "JISSAL-GIGI",
-      "date": "2026-12-02T17:35:48Z",
-      "station": "flight-dynamics",
-      "workUnitId": "skybridge-12"
-    },
-    {
-      "kind": "task",
-      "repo": "skybridge",
       "title": "Toolkit: Lambert solver (transfer between two positions in a given time)",
       "url": "https://github.com/ELION-Global/skybridge/issues/11",
       "actor": "JISSAL-GIGI",
@@ -317,15 +445,6 @@
       "url": "https://github.com/ELION-Global/elion-web/pull/26",
       "actor": "JISSAL-GIGI",
       "date": "2026-12-02T16:41:35Z",
-      "station": "ground-segment"
-    },
-    {
-      "kind": "merged",
-      "repo": "elion-web",
-      "title": "Fix header logo visibility on dark background (#9)",
-      "url": "https://github.com/ELION-Global/elion-web/pull/20",
-      "actor": "panosfrantzolas",
-      "date": "2026-12-02T15:36:11Z",
       "station": "ground-segment"
     }
   ],
@@ -446,9 +565,131 @@
       "actor": "JISSAL-GIGI",
       "date": "2026-12-04T08:48:14Z",
       "station": "ground-segment"
+    },
+    {
+      "repo": "elion-web",
+      "number": 44,
+      "title": "The ELION tree: every finished contribution is a glowing leaf, every completed thing a fruit",
+      "url": "https://github.com/ELION-Global/elion-web/pull/44",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-04T09:37:12Z",
+      "station": "ground-segment"
+    },
+    {
+      "repo": "elion-web",
+      "number": 45,
+      "title": "Live Sky: real satellites over you (checked SGP4), and the crew in the stars",
+      "url": "https://github.com/ELION-Global/elion-web/pull/45",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-04T11:57:00Z",
+      "station": "ground-segment"
+    },
+    {
+      "repo": "elion-web",
+      "number": 46,
+      "title": "Live Sky on a photo-real NASA Earth, with SCOPE's Sentinels",
+      "url": "https://github.com/ELION-Global/elion-web/pull/46",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-04T12:45:17Z",
+      "station": "ground-segment"
+    },
+    {
+      "repo": "elion-web",
+      "number": 47,
+      "title": "Live Sky: CelesTrak fetch can never stall a deploy",
+      "url": "https://github.com/ELION-Global/elion-web/pull/47",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-04T12:56:18Z",
+      "station": "ground-segment"
+    },
+    {
+      "repo": "elion-web",
+      "number": 48,
+      "title": "Tools and verification: pictures you can play with, not cards",
+      "url": "https://github.com/ELION-Global/elion-web/pull/48",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-04T14:54:51Z",
+      "station": "ground-segment"
+    },
+    {
+      "repo": "elion-web",
+      "number": 49,
+      "title": "Projects: pictures you understand at a glance, not cards",
+      "url": "https://github.com/ELION-Global/elion-web/pull/49",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-04T15:17:31Z",
+      "station": "ground-segment"
+    },
+    {
+      "repo": "elion-web",
+      "number": 50,
+      "title": "People can find ELION, follow it, and get an answer",
+      "url": "https://github.com/ELION-Global/elion-web/pull/50",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-04T16:43:54Z",
+      "station": "ground-segment"
+    },
+    {
+      "repo": "elion-web",
+      "number": 51,
+      "title": "Join: the first crew forming, not a list of steps",
+      "url": "https://github.com/ELION-Global/elion-web/pull/51",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-04T18:15:57Z",
+      "station": "ground-segment"
+    },
+    {
+      "repo": "elion-web",
+      "number": 52,
+      "title": "Visibility gate 1: the homepage leads with the SGP4 traps",
+      "url": "https://github.com/ELION-Global/elion-web/pull/52",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-11T17:21:29Z",
+      "station": "ground-segment"
+    },
+    {
+      "repo": "elion-web",
+      "number": 54,
+      "title": "Test homepage canonical, Open Graph and Twitter metadata",
+      "url": "https://github.com/ELION-Global/elion-web/pull/54",
+      "actor": "jeremyjpj0916",
+      "date": "2026-12-26T11:31:48Z",
+      "station": "ground-segment"
+    },
+    {
+      "repo": "skybridge",
+      "number": 17,
+      "title": "SGP4: correct the 23599 explanation, and a conformance ladder anyone can climb",
+      "url": "https://github.com/ELION-Global/skybridge/pull/17",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-26T12:41:12Z",
+      "station": "flight-dynamics"
+    },
+    {
+      "repo": "skybridge",
+      "number": 21,
+      "title": "ci: keep the measured SGP4 results as an artifact",
+      "url": "https://github.com/ELION-Global/skybridge/pull/21",
+      "actor": "JISSAL-GIGI",
+      "date": "2026-12-26T12:44:10Z",
+      "station": "flight-dynamics"
     }
   ],
   "starterTasks": [
+    {
+      "repo": "skybridge",
+      "workUnitId": "skybridge-18",
+      "title": "Conformance rung: python-sgp4 2.27, both modes",
+      "url": "https://github.com/ELION-Global/skybridge/issues/18",
+      "date": "2026-12-26T12:38:48Z"
+    },
+    {
+      "repo": "elion-web",
+      "workUnitId": "elion-web-55",
+      "title": "npm test discovers no tests on Node 22, while engines claims >=20.9.0",
+      "url": "https://github.com/ELION-Global/elion-web/issues/55",
+      "date": "2026-12-26T11:34:22Z"
+    },
     {
       "repo": "elion-web",
       "workUnitId": "elion-web-42",
@@ -459,7 +700,7 @@
     {
       "repo": "elion-web",
       "workUnitId": "elion-web-41",
-      "title": "Story: the three traps in the official SGP4 test set, explained for implementers",
+      "title": "Story: the five traps in the official SGP4 test set, explained for implementers",
       "url": "https://github.com/ELION-Global/elion-web/issues/41",
       "date": "2026-12-04T08:09:22Z"
     },
@@ -476,23 +717,191 @@
       "title": "Toolkit: ground-station visibility (maximum pass duration)",
       "url": "https://github.com/ELION-Global/skybridge/issues/9",
       "date": "2026-12-02T17:35:41Z"
-    },
-    {
-      "repo": "skybridge",
-      "workUnitId": "skybridge-6",
-      "title": "Toolkit: Tsiolkovsky rocket equation (mass ratio and propellant fraction)",
-      "url": "https://github.com/ELION-Global/skybridge/issues/6",
-      "date": "2026-12-02T17:35:34Z"
-    },
-    {
-      "repo": "skybridge",
-      "workUnitId": "skybridge-5",
-      "title": "Toolkit: plane-change delta-v (pure and combined with a Hohmann burn)",
-      "url": "https://github.com/ELION-Global/skybridge/issues/5",
-      "date": "2026-12-02T17:35:31Z"
     }
   ],
   "workUnits": [
+    {
+      "id": "skybridge-20",
+      "repo": "skybridge",
+      "number": 20,
+      "title": "Conformance rung: Orekit 14.0, improved mode",
+      "url": "https://github.com/ELION-Global/skybridge/issues/20",
+      "createdAt": "2026-12-26T12:38:52Z",
+      "updatedAt": "2026-12-26T12:43:24Z",
+      "comments": 0,
+      "assignees": [],
+      "labels": [
+        "help wanted",
+        "area: verification",
+        "team: flight-dynamics",
+        "conformance rung"
+      ],
+      "structured": true,
+      "fields": {
+        "summary": "Add Orekit's `TLEPropagator` to the conformance ladder: a small adapter, run and judged by CI. This is the most interesting open rung, and the one that most needs care.",
+        "deliverable": [
+          "`verification/sgp4/conformance/orekit/` with `rung.json`, `pom.xml` and one Java file",
+          "One line in the results table, and the cause of each difference you can establish"
+        ],
+        "referenceNote": "",
+        "referenceRows": [
+          {
+            "case": "Improved mode, vs Java",
+            "expected": "Every case within 1 cm, or listed under differs with its reason"
+          },
+          {
+            "case": "Satellite 23599",
+            "expected": "Agrees in improved mode"
+          },
+          {
+            "case": "Output in metres instead of kilometres",
+            "expected": "Must fail"
+          }
+        ],
+        "verification": [
+          "`python3 conformance/run_rung.py orekit` exits 0",
+          "CI repeats it with held-out cases whose answers are published nowhere",
+          "Deliberate mistakes in your own result are each noticed"
+        ],
+        "skills": [
+          "Java",
+          "Orbital mechanics"
+        ],
+        "difficulty": "Advanced",
+        "effort": "A few days",
+        "requirement": null
+      }
+    },
+    {
+      "id": "skybridge-19",
+      "repo": "skybridge",
+      "number": 19,
+      "title": "Conformance rung: the Rust sgp4 crate 2.4.0, AFSPC mode",
+      "url": "https://github.com/ELION-Global/skybridge/issues/19",
+      "createdAt": "2026-12-26T12:38:50Z",
+      "updatedAt": "2026-12-26T12:42:58Z",
+      "comments": 0,
+      "assignees": [],
+      "labels": [
+        "help wanted",
+        "area: verification",
+        "team: flight-dynamics",
+        "conformance rung"
+      ],
+      "structured": true,
+      "fields": {
+        "summary": "Add the Rust `sgp4` crate to the conformance ladder: a small adapter, run and judged by CI.",
+        "deliverable": [
+          "`verification/sgp4/conformance/rust-sgp4/` with `rung.json`, `Cargo.toml`, `Cargo.lock` and `src/main.rs`",
+          "One line in the results table"
+        ],
+        "referenceNote": "",
+        "referenceRows": [
+          {
+            "case": "AFSPC mode, vs Fortran and MATLAB",
+            "expected": "Every case within 1 cm, or listed under differs with its reason"
+          },
+          {
+            "case": "Satellite 33334",
+            "expected": "An error, not a state"
+          },
+          {
+            "case": "Default mode instead of AFSPC",
+            "expected": "Must fail at satellite 23599"
+          }
+        ],
+        "verification": [
+          "`python3 conformance/run_rung.py rust-sgp4` exits 0",
+          "CI repeats it with held-out cases whose answers are published nowhere",
+          "Five deliberate mistakes in your own result are each noticed"
+        ],
+        "skills": [
+          "Rust"
+        ],
+        "difficulty": "Intermediate",
+        "effort": "A few hours",
+        "requirement": null
+      }
+    },
+    {
+      "id": "skybridge-18",
+      "repo": "skybridge",
+      "number": 18,
+      "title": "Conformance rung: python-sgp4 2.27, both modes",
+      "url": "https://github.com/ELION-Global/skybridge/issues/18",
+      "createdAt": "2026-12-26T12:38:48Z",
+      "updatedAt": "2026-12-26T12:42:57Z",
+      "comments": 0,
+      "assignees": [],
+      "labels": [
+        "good first issue",
+        "area: verification",
+        "team: flight-dynamics",
+        "conformance rung"
+      ],
+      "structured": true,
+      "fields": {
+        "summary": "Add python-sgp4 to the conformance ladder: a small adapter, run and judged by CI.",
+        "deliverable": [
+          "`verification/sgp4/conformance/python-sgp4/` with `rung.json`, `requirements.txt` and `propagate.py`",
+          "One line in the results table"
+        ],
+        "referenceNote": "",
+        "referenceRows": [
+          {
+            "case": "AFSPC mode, vs Fortran and MATLAB",
+            "expected": "33 of 33 cases, 665 states, within 1 cm"
+          },
+          {
+            "case": "Improved mode, vs Java",
+            "expected": "33 of 33 cases, 665 states, within 1 cm"
+          },
+          {
+            "case": "Same run with WGS-84 constants",
+            "expected": "Must fail"
+          }
+        ],
+        "verification": [
+          "`python3 conformance/run_rung.py python-sgp4` exits 0",
+          "CI repeats it with held-out cases whose answers are published nowhere",
+          "Five deliberate mistakes in your own result are each noticed"
+        ],
+        "skills": [
+          "Python"
+        ],
+        "difficulty": "Starter",
+        "effort": "A few hours",
+        "requirement": null
+      }
+    },
+    {
+      "id": "elion-web-55",
+      "repo": "elion-web",
+      "number": 55,
+      "title": "npm test discovers no tests on Node 22, while engines claims >=20.9.0",
+      "url": "https://github.com/ELION-Global/elion-web/issues/55",
+      "createdAt": "2026-12-26T11:34:22Z",
+      "updatedAt": "2026-12-26T11:34:22Z",
+      "comments": 0,
+      "assignees": [],
+      "labels": [
+        "bug",
+        "good first issue",
+        "area: infra"
+      ],
+      "structured": false,
+      "fields": {
+        "summary": "`npm test` does not discover any test files on Node 22, even though `package.json` declares `\"engines\": { \"node\": \">=20.9.0\" }`. CI pins Node 20.19.0, so the whole suite is green there and this has gone unnoticed.",
+        "deliverable": [],
+        "referenceNote": "",
+        "referenceRows": [],
+        "verification": [],
+        "skills": [],
+        "difficulty": "Starter",
+        "effort": null,
+        "requirement": null
+      }
+    },
     {
       "id": "elion-web-42",
       "repo": "elion-web",
@@ -533,10 +942,10 @@
       "id": "elion-web-41",
       "repo": "elion-web",
       "number": 41,
-      "title": "Story: the three traps in the official SGP4 test set, explained for implementers",
+      "title": "Story: the five traps in the official SGP4 test set, explained for implementers",
       "url": "https://github.com/ELION-Global/elion-web/issues/41",
       "createdAt": "2026-12-04T08:09:22Z",
-      "updatedAt": "2026-12-04T08:09:22Z",
+      "updatedAt": "2026-12-26T12:43:04Z",
       "comments": 0,
       "assignees": [],
       "labels": [
@@ -546,7 +955,7 @@
       ],
       "structured": true,
       "fields": {
-        "summary": "Three properties of the official SGP4 verification set catch out people who port or test SGP4. Explaining them clearly is how the engineers who write astrodynamics code discover ELION. The story must be exact: every fact is checked against the repository, and it makes no claim about SGP4's accuracy.",
+        "summary": "Five properties of the official SGP4 verification set catch out people who port or test SGP4. Explaining them clearly is how the engineers who write astrodynamics code discover ELION. The story must be exact: every fact is checked against the repository, and it makes no claim about SGP4's accuracy.",
         "deliverable": [
           "`docs/stories/sgp4-test-set-traps.md`, 600 to 1,200 words, written for engineers who write or port SGP4",
           "Each trap explained with its exact evidence (satellite, line, time) and what the harness does about it"
@@ -559,11 +968,19 @@
           },
           {
             "case": "Satellite 23599",
-            "expected": "Official comment: \"Lyddane bug at > 280.5 min for AcTan()\"; the Java reference differs at 16 points, the earliest at t = 420 min"
+            "expected": "The Fortran and MATLAB files follow AFSPC mode and the Java file improved mode; they differ at 16 points from t = 420 min, by up to 0.960 km"
           },
           {
             "case": "MATLAB file, last line",
             "expected": "2,568 characters holding 24 rows of satellite 08195 (t = 120 to 2,880 min)"
+          },
+          {
+            "case": "Satellite 33334",
+            "expected": "Its only row, in all three files, is a copy of satellite 33333's last row"
+          },
+          {
+            "case": "Malformed element sets",
+            "expected": "Wrong checksums in 33333, 33334 and 33335; a blank ephemeris type in 11801"
           }
         ],
         "verification": [
@@ -580,62 +997,13 @@
       }
     },
     {
-      "id": "elion-web-40",
-      "repo": "elion-web",
-      "number": 40,
-      "title": "Live Sky: build-time snapshot of public orbital elements for a few satellites",
-      "url": "https://github.com/ELION-Global/elion-web/issues/40",
-      "createdAt": "2026-12-04T08:09:19Z",
-      "updatedAt": "2026-12-04T08:09:19Z",
-      "comments": 0,
-      "assignees": [],
-      "labels": [
-        "help wanted",
-        "area: web",
-        "type: task",
-        "team: ground-segment"
-      ],
-      "structured": true,
-      "fields": {
-        "summary": "Live Sky will show real satellites passing over each visitor, computed in the browser. Its first building block is data: a small, dated snapshot of public orbital elements fetched when the site is built, so a visitor's browser never contacts a third party (the site's security policy only allows connections to itself).",
-        "deliverable": [
-          "`scripts/fetch-tle-snapshot.mjs`, fetching current element sets for the ISS and a handful of named satellites from CelesTrak's public GP service, once per build",
-          "`src/content/tle-snapshot.json` holding the element sets, the source URL and the fetch time",
-          "If the fetch fails, the previous snapshot is kept and the build continues (the same pattern as `scripts/fetch-live-data.mjs`)"
-        ],
-        "referenceNote": "Source: CelesTrak catalogue; the existing fetch pattern in `scripts/fetch-live-data.mjs`.",
-        "referenceRows": [
-          {
-            "case": "ISS (ZARYA) catalogue number",
-            "expected": "25544"
-          },
-          {
-            "case": "Fetch fails",
-            "expected": "Previous snapshot kept, script exits 0"
-          }
-        ],
-        "verification": [
-          "A test parses the snapshot and checks the modulo-10 checksum digit of every TLE line",
-          "A test simulating a network failure leaves the committed snapshot unchanged",
-          "`npm run test:static` passes"
-        ],
-        "skills": [
-          "JavaScript",
-          "Node.js"
-        ],
-        "difficulty": "Intermediate",
-        "effort": "A few days",
-        "requirement": null
-      }
-    },
-    {
       "id": "skybridge-16",
       "repo": "skybridge",
       "number": 16,
       "title": "Verification: document the format of the official SGP4 reference files",
       "url": "https://github.com/ELION-Global/skybridge/issues/16",
       "createdAt": "2026-12-04T08:09:17Z",
-      "updatedAt": "2026-12-04T08:09:17Z",
+      "updatedAt": "2026-12-26T12:43:02Z",
       "comments": 0,
       "assignees": [],
       "labels": [
@@ -648,7 +1016,7 @@
       "fields": {
         "summary": "Anyone checking an SGP4 build against the AIAA 2006-6753 verification set has to work out the structure of the TLE file and three different reference output formats (Fortran, MATLAB, Java) on their own. Writing them down makes the harness usable by people who have never seen the set, which is the first step towards releasing it as a standalone tool.",
         "deliverable": [
-          "`verification/sgp4/FORMATS.md` describing `SGP4-VER.TLE` and each reference output file in `vendor/`: line structure, columns and units, how a satellite's block starts, how errors are reported, and known irregularities (including the three traps in the README)",
+          "`verification/sgp4/FORMATS.md` describing `SGP4-VER.TLE` and each reference output file in `vendor/`: line structure, columns and units, how a satellite's block starts, how errors are reported, and known irregularities (including the five traps in the README)",
           "One short real excerpt from each file"
         ],
         "referenceNote": "Source: the vendored files and the output of `verify_sgp4.py`.",
@@ -658,8 +1026,8 @@
             "expected": "Start, stop and step time in minutes (for example satellite 20413: 1440.0, 4320.0, 120.00)"
           },
           {
-            "case": "C++ build output, as parsed by `verify_sgp4.py`",
-            "expected": "33 blocks, 32 distinct satellites, 666 state vectors"
+            "case": "Each reference file, as read by `verify_sgp4.reference()`",
+            "expected": "33 cases, 32 distinct satellites, 665 real states"
           }
         ],
         "verification": [
@@ -709,46 +1077,6 @@
         "skills": [
           "Python",
           "testing"
-        ],
-        "difficulty": "Intermediate",
-        "effort": "A few days",
-        "requirement": null
-      }
-    },
-    {
-      "id": "skybridge-12",
-      "repo": "skybridge",
-      "number": 12,
-      "title": "Verification: run the SGP4 harness against python-sgp4 and satellite.js",
-      "url": "https://github.com/ELION-Global/skybridge/issues/12",
-      "createdAt": "2026-12-02T17:35:48Z",
-      "updatedAt": "2026-12-04T08:08:42Z",
-      "comments": 0,
-      "assignees": [],
-      "labels": [
-        "help wanted",
-        "type: task",
-        "area: verification",
-        "team: flight-dynamics"
-      ],
-      "structured": true,
-      "fields": {
-        "summary": "The SGP4 verification proves a C++ build of Vallado's SGP4 against the official Fortran, MATLAB and Java outputs (within 0.12 mm over 666 state vectors on Linux CI). Engineers mostly use SGP4 through libraries; the same harness can verify the two most popular ones.",
-        "deliverable": [
-          "A driver for the `sgp4` Python package that writes output in the `out/tcppver.out` format (WGS-72, AFSPC mode, as the official driver uses)",
-          "The same for `satellite.js` (JavaScript)",
-          "A results table per library in the README, with library version and date run"
-        ],
-        "referenceNote": "",
-        "referenceRows": [],
-        "verification": [
-          "`verify_sgp4.py` compares each library's output unchanged and passes, or every disagreement is investigated and explained",
-          "Library bugs are reported upstream and linked"
-        ],
-        "skills": [
-          "Python",
-          "JavaScript",
-          "astrodynamics"
         ],
         "difficulty": "Intermediate",
         "effort": "A few days",
@@ -1224,35 +1552,6 @@
       }
     },
     {
-      "id": "elion-web-14",
-      "repo": "elion-web",
-      "number": 14,
-      "title": "Add a test asserting canonical URL and Open Graph metadata output",
-      "url": "https://github.com/ELION-Global/elion-web/issues/14",
-      "createdAt": "2026-08-24T14:30:53Z",
-      "updatedAt": "2026-12-04T08:08:53Z",
-      "comments": 0,
-      "assignees": [],
-      "labels": [
-        "good first issue",
-        "area: web",
-        "type: task",
-        "team: ground-segment"
-      ],
-      "structured": false,
-      "fields": {
-        "summary": "Add a test that guards the site's SEO/metadata output, so a future change can't silently break the canonical URL or social sharing tags.",
-        "deliverable": [],
-        "referenceNote": "",
-        "referenceRows": [],
-        "verification": [],
-        "skills": [],
-        "difficulty": "Starter",
-        "effort": null,
-        "requirement": null
-      }
-    },
-    {
       "id": "elion-web-13",
       "repo": "elion-web",
       "number": 13,
@@ -1343,6 +1642,7 @@
   ],
   "contributors": [
     "JISSAL-GIGI",
+    "jeremyjpj0916",
     "panosfrantzolas"
   ]
 }

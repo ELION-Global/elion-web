@@ -94,7 +94,7 @@ plus the gold **Join ELION** button.
   runner) and publishes the results as JSON. The page can then state, truthfully:
   *"Re-verified when this page was built, on <date>, from commit <sha>."*
 - Charts: position difference against time for each reference implementation, the
-  documented Lyddane case shown separately, and tolerance lines.
+  each reference compared in its own operation mode, and tolerance lines.
 
 ### 3.3 Work Units, not issues
 
@@ -141,7 +141,7 @@ plus the gold **Join ELION** button.
 |---|---|---|
 | **Orbit Planner** | Plan LEO → target orbit: Hohmann, then plane change, bi-elliptic and rendezvous as tools land; Δv waterfall and timeline | toolkit tools, each verified |
 | **Live Sky** | Watch the ISS, GPS and geostationary satellites in real time on a globe; click one for its altitude, speed and next pass | SGP4 **ported to TypeScript and verified with the same harness** against Fortran, MATLAB and Java (becoming a fourth verified implementation) |
-| **Verification dashboard** | Explore error plots, filter by satellite, see the three traps explained | SGP4 harness output |
+| **Verification dashboard** | Explore error plots, filter by satellite, see the five traps explained | SGP4 harness output |
 | **3D orbit viewer** | Rotate orbits in 3D, see inclination and plane changes | WebGL, loaded only on routes that need it |
 | **Mission Designer** (later) | Chain tools into a full mission (launch → parking orbit → transfer → rendezvous) with a Δv and propellant budget; save and share | toolkit + rocket equation |
 

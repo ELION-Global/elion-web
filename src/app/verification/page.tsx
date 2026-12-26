@@ -7,13 +7,15 @@ import { allVectorResults, toolkitCommit, vectorsForTool } from '@/lib/toolkit-s
 import { RelativeTime } from '@/components/ui/RelativeTime'
 import { Sgp4Chart } from '@/components/verification/Sgp4Chart'
 import { AgreementRuler } from '@/components/verification/AgreementRuler'
-import { HiddenLinePicture, LyddanePicture, TwinRunsPicture } from '@/components/verification/TrapPictures'
+import { ConformanceLadder } from '@/components/verification/ConformanceLadder'
+import { HiddenLinePicture, MalformedPicture, StaleRowPicture, TwinRunsPicture, TwoModesPicture } from '@/components/verification/TrapPictures'
+import { LADDER_URL } from '@/content/sgp4-findings'
 import sgp4 from '@/content/sgp4-verification.json'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Verification',
   description:
-    'How ELION checks its engineering tools: a harness for the official SGP4 test set (AIAA 2006-6753) that handles three traps in it, and every toolkit result checked against cited reference values on each build.',
+    'How ELION checks its engineering tools: a harness for the official SGP4 test set (AIAA 2006-6753) that handles five traps in it, and every toolkit result checked against cited reference values on each build.',
   path: '/verification',
 })
 
@@ -38,9 +40,8 @@ export default function VerificationPage() {
   const passed = vectors.filter((vector) => vector.pass).length
   const worst = Math.max(...sgp4.references.map((reference) => reference.maxPositionKm))
   const margin = Math.floor(sgp4.tolerance.positionKm / Math.max(worst, 1e-12))
-  const lyddane = sgp4.lyddaneCase
 
-  const traps = [
+  const traps: { picture: ReactNode; title: string; line: string; detail: string; href?: string }[] = [
     {
       picture: <TwinRunsPicture />,
       title: 'One satellite, listed twice',
@@ -49,10 +50,12 @@ export default function VerificationPage() {
         'Satellite 20413 is listed twice in the official file with identical element sets but two different time spans (1,440 to 4,320 minutes, then 1,844,000 to 1,845,100 minutes). Keying results by satellite number silently merges the two runs; the harness compares blocks in file order.',
     },
     {
-      picture: <LyddanePicture documentedAfter={lyddane.documentedAfterMinutes} firstJavaDifference={420} />,
-      title: 'A case built to show a known bug',
-      line: 'Here, a difference is the right answer.',
-      detail: `The official file marks satellite ${lyddane.satellite} as showing the Lyddane/AcTan quadrant bug beyond ${lyddane.documentedAfterMinutes} minutes. Here the Java reference differs from the build at 16 points, the earliest at 420 minutes; Fortran and MATLAB do not. Those points are reported separately and must all fall after ${lyddane.documentedAfterMinutes} minutes, or the check fails.`,
+      picture: <TwoModesPicture />,
+      title: 'Two official answers',
+      line: 'The files were run in two modes, and do not say so.',
+      detail:
+        'SGP4 has two operation modes. The Fortran and MATLAB files follow AFSPC mode; the Java file follows improved mode. Only satellite 23599 shows it: 16 rows from minute 420 on, up to 0.960 km apart. The harness compares each file with output made in its own mode, and needs no exceptions.',
+      href: '/verification/two-answers',
     },
     {
       picture: <HiddenLinePicture />,
@@ -60,6 +63,20 @@ export default function VerificationPage() {
       line: 'The last line of one file hides 24 extra rows.',
       detail:
         'The MATLAB reference ends with one unbroken 2,568-character line holding 24 rows of satellite 08195, duplicating every row already in the file except the epoch row. A parser that expects one row per line mis-reads it; the harness parses it separately and checks it against 08195.',
+    },
+    {
+      picture: <StaleRowPicture />,
+      title: 'A row that belongs to someone else',
+      line: 'Code that correctly reports an error looks wrong.',
+      detail:
+        'Satellite 33334 is built to fail at its starting point. All three files still print one row for it: satellite 33333’s last row, digit for digit, left over in the program that wrote the file. The harness removes it and expects no position for 33334.',
+    },
+    {
+      picture: <MalformedPicture />,
+      title: 'Input a strict reader rejects',
+      line: 'Four cases fail before any orbit is computed.',
+      detail:
+        'Five lines of satellites 33333, 33334 and 33335 carry wrong checksums, and 11801 has a blank field where a digit belongs. Neither is used in the computation. The harness repairs exactly those characters and nothing else.',
     },
   ]
 
@@ -69,14 +86,14 @@ export default function VerificationPage() {
         {/* 1. The headline: the traps, and the harness that handles them. */}
         <header className="mx-auto max-w-3xl text-center">
           <h1 className="text-4xl font-bold tracking-tight text-white text-balance sm:text-6xl">
-            The official satellite test has three traps.
+            The official satellite test has five traps.
           </h1>
-          <p className="mt-5 text-xl text-white/75 text-balance">We built a checker that catches all three.</p>
+          <p className="mt-5 text-xl text-white/75 text-balance">We built a checker that catches all five.</p>
         </header>
 
-        <ol className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-3">
+        <ol className="mt-14 flex flex-wrap justify-center gap-x-8 gap-y-14">
           {traps.map((trap, index) => (
-            <li key={trap.title} className="text-center">
+            <li key={trap.title} className="w-full text-center sm:w-[45%] lg:w-[30%]">
               <div className="mx-auto max-w-sm">{trap.picture}</div>
               <p className="mt-4 text-sm font-bold text-amber-300">{index + 1}</p>
               <h2 className="text-2xl font-bold text-white">{trap.title}</h2>
@@ -84,6 +101,13 @@ export default function VerificationPage() {
               <div className="mx-auto max-w-sm">
                 <More label="The full story">
                   <p>{trap.detail}</p>
+                  {trap.href && (
+                    <p>
+                      <Link href={trap.href} className="font-semibold text-amber-200 underline underline-offset-4 hover:text-amber-100">
+                        See both answers
+                      </Link>
+                    </p>
+                  )}
                 </More>
               </div>
             </li>
@@ -127,16 +151,17 @@ export default function VerificationPage() {
           <div className="mx-auto max-w-3xl">
             <More label="How the checker works">
               <p>
-                A portable driver builds David A. Vallado&apos;s SGP4 unmodified, then compares every state vector,
-                block by block, with each reference: position, velocity, row counts, and the step at which each of
-                the {sgp4.ourBuild.stoppedEarly.length} deliberately decaying or invalid cases stops. It runs on Linux
-                (GCC, on every change) and on Windows (MinGW-w64 GCC), which catches compiler and maths-library
-                differences.
+                A portable driver builds David A. Vallado&apos;s SGP4 unmodified and runs it in both modes. Every state
+                vector is compared, in file order, with each reference in that reference&apos;s own mode: position,
+                velocity, and the step at which each of the {sgp4.ourBuild.stoppedEarly.length} deliberately decaying or
+                invalid cases stops. It runs on Linux and Windows on every change, which catches compiler and
+                maths-library differences.
               </p>
               <p>
                 The build stops at exactly the same step as every reference ({sgp4.ourBuild.stateVectors} state vectors
-                from {sgp4.ourBuild.blocks} cases in total). Tolerance: {sgp4.tolerance.positionKm * 1e5} cm in position,
-                the limit of the digits the reference files publish.
+                from {sgp4.ourBuild.blocks} cases in total). Tolerance: {sgp4.tolerance.positionKm * 1e5} cm in position.
+                Correct builds differ by up to about 0.1 mm; the subtlest real mistake we measured, outdated gravity
+                constants, moves the worst case by 1.9 m. One centimetre sits between the two.
               </p>
             </More>
           </div>
@@ -188,7 +213,24 @@ export default function VerificationPage() {
           </div>
         </section>
 
-        {/* 4. Every tool, every build. */}
+        {/* 4. Other people's SGP4, through the same harness. */}
+        <section aria-labelledby="ladder-heading" className="mt-28">
+          <h2 id="ladder-heading" className="text-center text-3xl font-bold text-white sm:text-4xl">
+            Which libraries have been through it?
+          </h2>
+          <p className="mx-auto mb-10 mt-4 max-w-2xl text-center text-lg text-white/75 text-balance">
+            One dot per test case. A computer decides, not us. Three are waiting for someone.
+          </p>
+          <ConformanceLadder />
+          <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-white/60">
+            Results against reference files, not a ranking. Three of these four already test themselves.{' '}
+            <a href={LADDER_URL} className="underline underline-offset-4 hover:text-white">
+              Add yours
+            </a>
+          </p>
+        </section>
+
+        {/* 5. Every tool, every build. */}
         <section aria-labelledby="toolkit-heading" className="mt-28">
           <h2 id="toolkit-heading" className="text-center text-3xl font-bold text-white sm:text-4xl">
             Every tool is tested on every build.

@@ -4,7 +4,6 @@
 
 interface Row {
   satellite: string
-  lyddaneWindowOnly: boolean
   maxPositionKm: Record<string, number>
 }
 
@@ -75,14 +74,14 @@ export function Sgp4Chart({ rows, toleranceKm }: { rows: Row[]; toleranceKm: num
               >
                 <title>{`Satellite ${row.satellite} vs ${series.name}: ${
                   (row.maxPositionKm[series.name] ?? 0) === 0 ? 'identical' : `${((row.maxPositionKm[series.name] ?? 0) * 1e6).toFixed(2)} mm`
-                }${row.lyddaneWindowOnly ? ' (documented window only)' : ''}`}</title>
+                }`}</title>
               </circle>
             ))}
             <text
               x={x(index)}
               y={HEIGHT - MARGIN.bottom + 14}
               fontSize="9"
-              fill={row.lyddaneWindowOnly ? '#fbbf24' : '#7a8a99'}
+              fill="#7a8a99"
               textAnchor="end"
               transform={`rotate(-60 ${x(index)} ${HEIGHT - MARGIN.bottom + 14})`}
             >
@@ -98,7 +97,7 @@ export function Sgp4Chart({ rows, toleranceKm }: { rows: Row[]; toleranceKm: num
             vs {series.name}
           </span>
         ))}
-        <span className="text-silver-500">Satellite numbers along the bottom; amber label = the documented Lyddane case.</span>
+        <span className="text-silver-500">Satellite numbers along the bottom. Each file is compared in its own mode.</span>
       </figcaption>
     </figure>
   )

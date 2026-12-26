@@ -11,7 +11,7 @@ import test from 'node:test'
 import { parseTle, sgp4, sgp4init } from '../src/lib/sgp4.mjs'
 
 const VENDOR = new URL('../vendor/skybridge/verification/sgp4/vendor/', import.meta.url)
-const TOL_R = 1e-5 // km: the limit of the printed digits, as in the harness
+const TOL_R = 1e-5 // km: the harness's tolerance, justified in its README
 const TOL_V = 1e-8 // km/s
 const TRAILING = '(trailing duplicate)'
 const REFERENCES = [
