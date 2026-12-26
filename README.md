@@ -26,6 +26,8 @@ You do **not** need space expertise, and you do **not** need to be a programmer.
 
 **Claiming work is simple:** comment on the issue saying you'd like it. It's yours — no permission needed, no prior contribution history required. If you get stuck, say so on the issue; a half-finished attempt with a question is genuinely welcome.
 
+Working with an AI? Point it at [AGENTS.md](AGENTS.md).
+
 New to open source entirely? [START_HERE.md](START_HERE.md) explains how ELION is organized and walks through your first contribution.
 
 ## What ELION is building

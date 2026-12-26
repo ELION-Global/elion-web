@@ -24,6 +24,13 @@ You don't need to be an expert. Start here:
 - Propose improvements, take on a sub-area of a project, or help review others' work.
 - Reviewing pull requests thoughtfully is a first-class contribution.
 
+## 🤖 "I'd like to work with my AI"
+
+Good. Point it at [`AGENTS.md`](AGENTS.md) here, or at
+[SKYBRIDGE's](https://github.com/ELION-Global/skybridge/blob/main/AGENTS.md), and pick a task that a
+computer can check. The [conformance rungs](https://github.com/ELION-Global/skybridge/issues?q=is%3Aissue+is%3Aopen+label%3A%22conformance+rung%22)
+are made for this: one command says whether the result is right.
+
 ## 🔬 "I want to advise, lead, or bring research"  (professors, researchers, senior engineers)
 
 ELION needs experienced people to shape it, not just to file tickets. You can:

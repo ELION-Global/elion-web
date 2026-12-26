@@ -64,8 +64,10 @@ jobs:
         working-directory: vendor/skybridge/verification/sgp4
         run: |
           mkdir -p out
-          g++ -O2 -std=c++11 -Ivendor -o sgp4ver sgp4ver.cpp vendor/SGP4.cpp
-          ./sgp4ver vendor/SGP4-VER.TLE out/tcppver.out
+          python3 -m unittest test_checker
+          g++ -O2 -std=c++11 -Ivendor -o out/sgp4ver sgp4ver.cpp vendor/SGP4.cpp
+          ./out/sgp4ver vendor/SGP4-VER.TLE out/afspc.out afspc
+          ./out/sgp4ver vendor/SGP4-VER.TLE out/improved.out improved
           python3 verify_sgp4.py
           python3 export_results.py "$GITHUB_WORKSPACE/src/content/sgp4-verification.json" "GCC $(gcc -dumpfullversion) (Linux, website build)"
 

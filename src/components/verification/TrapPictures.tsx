@@ -1,4 +1,4 @@
-// Pictures for the three traps in the official SGP4 test set (AIAA 2006-6753).
+// Pictures for the five traps in the official SGP4 test set (AIAA 2006-6753).
 // Every number drawn here is from the official files; see the harness README
 // (vendor/skybridge/verification/sgp4/README.md) for the full account.
 
@@ -28,27 +28,18 @@ export function TwinRunsPicture() {
   )
 }
 
-/** Trap 2: case 23599, 0 to 720 minutes in 20-minute steps; Java differs from 420 minutes on. */
-export function LyddanePicture({ documentedAfter = 280.5, firstJavaDifference = 420 }: { documentedAfter?: number; firstJavaDifference?: number }) {
-  const end = 720
-  const step = 20
-  const left = 20
-  const width = 280
-  const x = (minutes: number) => left + (minutes / end) * width
-  const points = Array.from({ length: end / step + 1 }, (_, index) => index * step)
+/** Trap 2: the files follow two modes, and at satellite 23599 the answers part. */
+export function TwoModesPicture() {
   return (
-    <svg viewBox="0 0 320 200" className="h-auto w-full" role="img" aria-label={`Case 23599 runs from 0 to ${end} minutes. The known bug starts after ${documentedAfter} minutes; the Java reference differs only from ${firstJavaDifference} minutes on.`}>
-      <rect x={x(documentedAfter)} y="40" width={x(end) - x(documentedAfter)} height="100" rx="10" fill={ORANGE} opacity="0.14" />
-      <line x1={x(documentedAfter)} x2={x(documentedAfter)} y1="34" y2="146" stroke={ORANGE} strokeWidth="2" strokeDasharray="5 4" />
-      <text x={x(documentedAfter) + 6} y="30" fontSize="12" fill={ORANGE} fontWeight="700">bug zone</text>
-      <line x1={left} x2={left + width} y1="100" y2="100" stroke="#ffffff" strokeOpacity="0.3" strokeWidth="2" />
-      {points.map((minutes) => {
-        const differs = minutes >= firstJavaDifference
-        return <circle key={minutes} cx={x(minutes)} cy={differs ? 76 : 100} r="4.5" fill={differs ? ORANGE : GREEN} />
-      })}
-      <text x={left} y="172" fontSize="12" fill="#ffffff" fillOpacity="0.7">0 min</text>
-      <text x={x(documentedAfter)} y="172" fontSize="12" fill={ORANGE} textAnchor="middle">{documentedAfter}</text>
-      <text x={left + width} y="172" fontSize="12" fill="#ffffff" fillOpacity="0.7" textAnchor="end">{end} min</text>
+    <svg viewBox="0 0 320 200" className="h-auto w-full" role="img" aria-label="Two official answers for satellite 23599 run together, then split 0.96 kilometres apart.">
+      <path d="M 20 100 H 170" stroke="#ffffff" strokeWidth="4" strokeLinecap="round" />
+      <path d="M 170 100 C 200 100 200 56 230 56 H 300" fill="none" stroke={ORANGE} strokeWidth="4" strokeLinecap="round" />
+      <path d="M 170 100 C 200 100 200 144 230 144 H 300" fill="none" stroke={SKY} strokeWidth="4" strokeLinecap="round" />
+      <circle cx="170" cy="100" r="7" fill="#ffffff" />
+      <path d="M 286 68 V 132 M 280 74 L 286 66 L 292 74 M 280 126 L 286 134 L 292 126" fill="none" stroke="#ffffff" strokeOpacity="0.7" strokeWidth="2" />
+      <text x="276" y="105" textAnchor="end" fontSize="15" fill="#ffffff" fontWeight="700">0.96 km</text>
+      <text x="300" y="42" textAnchor="end" fontSize="13" fill={ORANGE} fontWeight="700">Fortran, MATLAB</text>
+      <text x="300" y="168" textAnchor="end" fontSize="13" fill={SKY} fontWeight="700">Java</text>
     </svg>
   )
 }
@@ -74,6 +65,41 @@ export function HiddenLinePicture() {
         <line key={index} x1={150 + index * 18} x2={150 + index * 18} y1="148" y2="164" stroke="#2a1a00" strokeOpacity="0.5" strokeWidth="2" />
       ))}
       <text x="230" y="130" textAnchor="middle" fontSize="13" fill={AMBER} fontWeight="700">24 rows, one line</text>
+    </svg>
+  )
+}
+
+/** Trap 4: satellite 33334's only row is satellite 33333's last row. */
+export function StaleRowPicture() {
+  const row = (y: number, width: number, fill: string, key?: string) => <rect key={key} x="104" y={y} width={width} height="8" rx="4" fill={fill} />
+  return (
+    <svg viewBox="0 0 320 200" className="h-auto w-full" role="img" aria-label="The only row printed for satellite 33334 is a copy of the last row of satellite 33333.">
+      <text x="24" y="46" fontSize="14" fill="#ffffff" fontWeight="700">33333</text>
+      {[32, 50, 68].map((y) => row(y, 150, 'rgba(255,255,255,0.35)', String(y)))}
+      {row(86, 150, AMBER)}
+      <path d="M 262 90 C 300 90 300 152 262 152 M 270 145 L 261 152 L 270 159" fill="none" stroke={AMBER} strokeWidth="2.5" strokeDasharray="5 4" />
+      <text x="24" y="157" fontSize="14" fill="#ffffff" fontWeight="700">33334</text>
+      {row(148, 150, AMBER)}
+      <text x="179" y="180" textAnchor="middle" fontSize="13" fill={AMBER} fontWeight="700">same row, copied</text>
+    </svg>
+  )
+}
+
+/** Trap 5: four of the 33 element sets are malformed. */
+export function MalformedPicture() {
+  const broken = new Set([6, 29, 30, 31]) // 11801, 33333, 33334 and 33335, in file order
+  return (
+    <svg viewBox="0 0 320 200" className="h-auto w-full" role="img" aria-label="Four of the 33 official element sets are malformed.">
+      {Array.from({ length: 33 }, (_, index) => {
+        const x = 38 + (index % 11) * 24.4
+        const y = 58 + Math.floor(index / 11) * 34
+        return broken.has(index) ? (
+          <path key={index} d={`M ${x - 7} ${y - 7} L ${x + 7} ${y + 7} M ${x + 7} ${y - 7} L ${x - 7} ${y + 7}`} stroke={ORANGE} strokeWidth="4" strokeLinecap="round" />
+        ) : (
+          <circle key={index} cx={x} cy={y} r="7" fill={GREEN} opacity="0.85" />
+        )
+      })}
+      <text x="160" y="170" textAnchor="middle" fontSize="13" fill={ORANGE} fontWeight="700">4 of 33 rejected by a strict parser</text>
     </svg>
   )
 }
