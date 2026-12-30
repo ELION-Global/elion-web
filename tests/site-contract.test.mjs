@@ -219,3 +219,9 @@ test('plain-language missions point at real work units and real seats', async ()
   const crew = await readSource('src/content/crew.ts')
   assert.equal((crew.match(/short: '/g) ?? []).length, 10, 'every seat has a short, plain name')
 })
+
+test('the test script names its files explicitly so Node 20 and 22 discover the same suite', async () => {
+  const { scripts } = JSON.parse(await readSource('package.json'))
+
+  assert.match(scripts.test, /^node --test tests\/\*\.test\.mjs$/)
+})
